@@ -1,0 +1,479 @@
+{
+  "schema_version": 2,
+  "units": "mm",
+  "layers": {
+    "OUTLINE": 7,
+    "NOTE": 4,
+    "GUIDE": 9
+  },
+  "operations": [
+    {
+      "op": "rectangle",
+      "id": "plate",
+      "corner": [
+        0,
+        0
+      ],
+      "width": 120,
+      "height": 80,
+      "layer": "OUTLINE"
+    },
+    {
+      "op": "circle",
+      "id": "bore",
+      "center": [
+        60,
+        40
+      ],
+      "radius": 15,
+      "layer": "OUTLINE"
+    },
+    {
+      "op": "hatch",
+      "id": "section_fill",
+      "outer": [
+        [
+          0,
+          0
+        ],
+        [
+          35,
+          0
+        ],
+        [
+          35,
+          80
+        ],
+        [
+          0,
+          80
+        ]
+      ],
+      "holes": [
+        [
+          [
+            10,
+            25
+          ],
+          [
+            25,
+            25
+          ],
+          [
+            25,
+            55
+          ],
+          [
+            10,
+            55
+          ]
+        ]
+      ],
+      "pattern": "ANSI31",
+      "scale": 2,
+      "angle_deg": 0,
+      "layer": "GUIDE"
+    },
+    {
+      "op": "xline",
+      "id": "guide",
+      "base": [
+        0,
+        40,
+        0
+      ],
+      "through": [
+        120,
+        40,
+        0
+      ],
+      "layer": "GUIDE"
+    },
+    {
+      "op": "ray",
+      "id": "ray",
+      "base": [
+        0,
+        0,
+        0
+      ],
+      "through": [
+        9,
+        9,
+        0
+      ],
+      "layer": "GUIDE"
+    },
+    {
+      "op": "point",
+      "id": "datum_point",
+      "position": [
+        60,
+        40,
+        0
+      ],
+      "layer": "GUIDE"
+    },
+    {
+      "op": "mtext",
+      "id": "title",
+      "position": [
+        0,
+        105
+      ],
+      "width": 120,
+      "height": 4,
+      "text": "SECTION VIEW\nAll dimensions in mm.",
+      "layer": "NOTE"
+    },
+    {
+      "op": "leader",
+      "id": "leader",
+      "vertices": [
+        [
+          70,
+          50,
+          0
+        ],
+        [
+          100,
+          66,
+          0
+        ],
+        [
+          122,
+          66,
+          0
+        ]
+      ],
+      "arrow": true,
+      "layer": "NOTE"
+    },
+    {
+      "op": "table",
+      "id": "parts",
+      "position": [
+        142,
+        82
+      ],
+      "row_height": 8,
+      "col_width": 34,
+      "cells": [
+        [
+          "PARTS",
+          ""
+        ],
+        [
+          "ITEM",
+          "QTY"
+        ],
+        [
+          "PLATE",
+          "1"
+        ],
+        [
+          "INSERT",
+          "4"
+        ]
+      ],
+      "layer": "NOTE"
+    },
+    {
+      "op": "tolerance",
+      "id": "tolerance",
+      "text": "%%v%%v0.05%%vA",
+      "position": [
+        88,
+        95
+      ],
+      "direction": [
+        1,
+        0
+      ],
+      "layer": "NOTE"
+    },
+    {
+      "op": "dim_rotated",
+      "id": "overall",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        120,
+        0
+      ],
+      "label_at": [
+        60,
+        -17
+      ],
+      "angle_deg": 0,
+      "layer": "NOTE"
+    },
+    {
+      "op": "dim_radial",
+      "id": "bore_rad",
+      "center": [
+        60,
+        40
+      ],
+      "chord": [
+        75,
+        40
+      ],
+      "leader": 8,
+      "layer": "NOTE"
+    },
+    {
+      "op": "dim_diametric",
+      "id": "bore_dia",
+      "chord": [
+        60,
+        55
+      ],
+      "far_chord": [
+        60,
+        25
+      ],
+      "leader": 7,
+      "layer": "NOTE"
+    },
+    {
+      "op": "dim_angular",
+      "id": "angle_dim",
+      "vertex": [
+        0,
+        0
+      ],
+      "start": [
+        12,
+        0
+      ],
+      "end": [
+        0,
+        12
+      ],
+      "label_at": [
+        8,
+        8
+      ],
+      "layer": "NOTE"
+    },
+    {
+      "op": "dim_threepoint",
+      "id": "three_dimension",
+      "vertex": [
+        120,
+        0
+      ],
+      "start": [
+        103,
+        0
+      ],
+      "end": [
+        120,
+        16
+      ],
+      "label_at": [
+        105,
+        13
+      ],
+      "layer": "NOTE"
+    },
+    {
+      "op": "dim_ordinate",
+      "id": "ordinate",
+      "point": [
+        60,
+        40
+      ],
+      "leader_end": [
+        77,
+        84
+      ],
+      "x_axis": true,
+      "layer": "NOTE"
+    },
+    {
+      "op": "dim_arc",
+      "id": "arc_dimension",
+      "center": [
+        60,
+        40
+      ],
+      "start": [
+        75,
+        40
+      ],
+      "end": [
+        60,
+        55
+      ],
+      "label_at": [
+        78,
+        58
+      ],
+      "layer": "NOTE"
+    },
+    {
+      "op": "dim_jogged",
+      "id": "jog_dimension",
+      "center": [
+        60,
+        40
+      ],
+      "chord": [
+        45,
+        40
+      ],
+      "override": [
+        55,
+        40
+      ],
+      "jog": [
+        50,
+        40
+      ],
+      "angle_deg": 45,
+      "layer": "NOTE"
+    },
+    {
+      "op": "line",
+      "id": "base_line",
+      "start": [
+        0,
+        -35
+      ],
+      "end": [
+        120,
+        -35
+      ]
+    },
+    {
+      "op": "offset",
+      "id": "offset_line",
+      "source": "base_line",
+      "distance": 5
+    },
+    {
+      "op": "polyline",
+      "id": "segments",
+      "vertices": [
+        [
+          142,
+          12
+        ],
+        [
+          185,
+          12
+        ],
+        [
+          185,
+          28
+        ],
+        [
+          155,
+          28
+        ]
+      ],
+      "closed": false
+    },
+    {
+      "op": "explode",
+      "id": "exploded_segments",
+      "source": "segments"
+    },
+    {
+      "op": "flat_fill",
+      "id": "symbol",
+      "vertices": [
+        [
+          14,
+          -49
+        ],
+        [
+          17,
+          -54
+        ],
+        [
+          11,
+          -54
+        ]
+      ]
+    },
+    {
+      "op": "trace",
+      "id": "band",
+      "vertices": [
+        [
+          30,
+          -52
+        ],
+        [
+          58,
+          -52
+        ],
+        [
+          58,
+          -48
+        ],
+        [
+          30,
+          -48
+        ]
+      ]
+    },
+    {
+      "op": "arc",
+      "id": "guide_arc",
+      "center": [
+        146,
+        -32
+      ],
+      "radius": 12,
+      "start_deg": 0,
+      "end_deg": 125,
+      "layer": "GUIDE"
+    },
+    {
+      "op": "ellipse",
+      "id": "guide_ellipse",
+      "center": [
+        190,
+        -35
+      ],
+      "major_axis": [
+        18,
+        0
+      ],
+      "ratio": 0.5,
+      "layer": "GUIDE"
+    }
+  ],
+  "outputs": [
+    "plate",
+    "bore",
+    "section_fill",
+    "guide",
+    "ray",
+    "datum_point",
+    "title",
+    "leader",
+    "parts",
+    "tolerance",
+    "overall",
+    "bore_rad",
+    "bore_dia",
+    "angle_dim",
+    "three_dimension",
+    "ordinate",
+    "arc_dimension",
+    "jog_dimension",
+    "offset_line",
+    "exploded_segments",
+    "symbol",
+    "band",
+    "guide_arc",
+    "guide_ellipse"
+  ]
+}

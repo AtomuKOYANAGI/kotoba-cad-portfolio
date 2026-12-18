@@ -1,0 +1,116 @@
+{
+  "schema_version": 2,
+  "units": "mm",
+  "layers": {
+    "OUTLINE": 7,
+    "NOTES": 4
+  },
+  "operations": [
+    {
+      "op": "rectangle",
+      "id": "plate",
+      "corner": [
+        0,
+        0
+      ],
+      "width": 120,
+      "height": 80,
+      "layer": "OUTLINE"
+    },
+    {
+      "op": "circle",
+      "id": "h1",
+      "center": [
+        10,
+        10
+      ],
+      "radius": 3,
+      "layer": "OUTLINE"
+    },
+    {
+      "op": "circle",
+      "id": "h2",
+      "center": [
+        110,
+        10
+      ],
+      "radius": 3,
+      "layer": "OUTLINE"
+    },
+    {
+      "op": "circle",
+      "id": "h3",
+      "center": [
+        110,
+        70
+      ],
+      "radius": 3,
+      "layer": "OUTLINE"
+    },
+    {
+      "op": "circle",
+      "id": "h4",
+      "center": [
+        10,
+        70
+      ],
+      "radius": 3,
+      "layer": "OUTLINE"
+    },
+    {
+      "op": "dimension",
+      "id": "width",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        120,
+        0
+      ],
+      "label_at": [
+        60,
+        -15
+      ],
+      "layer": "NOTES"
+    },
+    {
+      "op": "dimension",
+      "id": "height",
+      "start": [
+        0,
+        0
+      ],
+      "end": [
+        0,
+        80
+      ],
+      "label_at": [
+        -15,
+        40
+      ],
+      "layer": "NOTES"
+    },
+    {
+      "op": "text",
+      "id": "label",
+      "text": "4 x DIA 6",
+      "position": [
+        63,
+        88
+      ],
+      "height": 4,
+      "layer": "NOTES"
+    }
+  ],
+  "outputs": [
+    "plate",
+    "h1",
+    "h2",
+    "h3",
+    "h4",
+    "width",
+    "height",
+    "label"
+  ]
+}

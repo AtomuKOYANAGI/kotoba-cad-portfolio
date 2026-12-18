@@ -1,0 +1,118 @@
+{
+  "schema_version": 2,
+  "units": "mm",
+  "layers": {
+    "BODY": 151
+  },
+  "operations": [
+    {
+      "op": "cylinder",
+      "id": "blank",
+      "center": [
+        0,
+        0,
+        8
+      ],
+      "radius": 52,
+      "height": 16
+    },
+    {
+      "op": "cylinder",
+      "id": "bore",
+      "center": [
+        0,
+        0,
+        8
+      ],
+      "radius": 18,
+      "height": 18
+    },
+    {
+      "op": "cylinder",
+      "id": "hole",
+      "center": [
+        0,
+        0,
+        8
+      ],
+      "radius": 4,
+      "height": 18
+    },
+    {
+      "op": "instance",
+      "id": "hole_e",
+      "source": "hole",
+      "translation": [
+        37,
+        0,
+        0
+      ],
+      "rotate_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "instance",
+      "id": "hole_n",
+      "source": "hole",
+      "translation": [
+        0,
+        37,
+        0
+      ],
+      "rotate_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "instance",
+      "id": "hole_w",
+      "source": "hole",
+      "translation": [
+        -37,
+        0,
+        0
+      ],
+      "rotate_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "instance",
+      "id": "hole_s",
+      "source": "hole",
+      "translation": [
+        0,
+        -37,
+        0
+      ],
+      "rotate_deg": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "op": "difference",
+      "id": "flange",
+      "base": "blank",
+      "tools": [
+        "bore",
+        "hole_e",
+        "hole_n",
+        "hole_w",
+        "hole_s"
+      ],
+      "layer": "BODY"
+    }
+  ],
+  "outputs": [
+    "flange"
+  ]
+}

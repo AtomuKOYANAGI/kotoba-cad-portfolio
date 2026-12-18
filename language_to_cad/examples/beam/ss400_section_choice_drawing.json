@@ -1,0 +1,45 @@
+{
+  "schema_version": 2,
+  "units": "mm",
+  "operations": [
+    {
+      "id": "outer",
+      "op": "box",
+      "center": [
+        100.0,
+        0,
+        0
+      ],
+      "size": [
+        200.0,
+        9.0,
+        20.0
+      ]
+    },
+    {
+      "id": "hole",
+      "op": "box",
+      "center": [
+        100.0,
+        0,
+        0
+      ],
+      "size": [
+        202.0,
+        7.0,
+        18.0
+      ]
+    },
+    {
+      "id": "cantilever",
+      "op": "difference",
+      "base": "outer",
+      "tools": [
+        "hole"
+      ]
+    }
+  ],
+  "outputs": [
+    "cantilever"
+  ]
+}

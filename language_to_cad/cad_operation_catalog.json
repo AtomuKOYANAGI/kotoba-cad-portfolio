@@ -1,0 +1,1577 @@
+{
+  "schema_version": 2,
+  "units": "mm",
+  "angle_units": "deg",
+  "api_method_count": 62,
+  "api_methods": [
+    "3DSolid.Boolean",
+    "Add3DFace",
+    "Add3DMesh",
+    "Add3DPoly",
+    "AddArc",
+    "AddBox",
+    "AddCircle",
+    "AddCone",
+    "AddCylinder",
+    "AddDim3PointAngular",
+    "AddDimAligned",
+    "AddDimAngular",
+    "AddDimArc",
+    "AddDimDiametric",
+    "AddDimOrdinate",
+    "AddDimRadial",
+    "AddDimRadialLarge",
+    "AddDimRotated",
+    "AddEllipse",
+    "AddEllipticalCone",
+    "AddEllipticalCylinder",
+    "AddExtrudedSolid",
+    "AddExtrudedSolidAlongPath",
+    "AddHatch",
+    "AddLeader",
+    "AddLightWeightPolyline",
+    "AddLine",
+    "AddMText",
+    "AddPoint",
+    "AddPolyfaceMesh",
+    "AddRay",
+    "AddRegion",
+    "AddRevolvedSolid",
+    "AddSolid",
+    "AddSphere",
+    "AddSpline",
+    "AddTable",
+    "AddText",
+    "AddTolerance",
+    "AddTorus",
+    "AddTrace",
+    "AddWedge",
+    "AddXline",
+    "AppendInnerLoop",
+    "AppendOuterLoop",
+    "ArrayPolar",
+    "ArrayRectangular",
+    "Blocks.Add",
+    "CheckInterference",
+    "Evaluate",
+    "Explode",
+    "InsertBlock",
+    "Mirror",
+    "Mirror3D",
+    "Move",
+    "Offset",
+    "Rotate",
+    "Rotate3D",
+    "ScaleEntity",
+    "SectionSolid",
+    "SetText",
+    "SliceSolid"
+  ],
+  "api_references": {
+    "3DSolid.Boolean": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-5D961150-1635-45ED-99CC-3C0222FDB2C3.htm",
+    "Add3DFace": "https://help.autodesk.com/cloudhelp/2026/JPN/AutoCAD-ActiveX-Reference/files/GUID-E125323B-7DC2-4174-AEA9-DAAEA0E683D9.htm",
+    "Add3DMesh": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-3E5F11B9-C9A8-499E-8213-9624991453C6.htm",
+    "Add3DPoly": "https://help.autodesk.com/cloudhelp/2026/DEU/AutoCAD-ActiveX-Reference/files/GUID-21D7283A-552F-4DD8-BB4D-AEA1632186B9.htm",
+    "AddArc": "https://help.autodesk.com/cloudhelp/2026/KOR/AutoCAD-LT-ActiveX-Reference/files/GUID-864A7E1F-D221-4C83-A4DB-F60C8E56FED6.htm",
+    "AddBox": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-DE469E81-8531-415C-9D22-7041A42838DD.htm",
+    "AddCircle": "https://help.autodesk.com/cloudhelp/2026/PTB/AutoCAD-LT-ActiveX-Reference/files/GUID-837C702F-91A7-445B-8713-3099B94664BE.htm",
+    "AddCone": "https://help.autodesk.com/cloudhelp/2026/CHS/AutoCAD-LT-ActiveX-Reference/files/GUID-95CCDBE3-C787-4FF5-AE5F-A94B0F2DF505.htm",
+    "AddCylinder": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-5ED77A58-6AC2-4EF1-8E31-97F4889D3973.htm",
+    "AddDim3PointAngular": "https://help.autodesk.com/cloudhelp/2026/DEU/AutoCAD-ActiveX-Reference/files/GUID-16DBF5D3-5D7B-4302-9363-43827C9ACFDF.htm",
+    "AddDimAligned": "https://help.autodesk.com/cloudhelp/2026/DEU/AutoCAD-ActiveX-Reference/files/GUID-9F5CE147-3787-4DD9-8028-8E89BF02A357.htm",
+    "AddDimAngular": "https://help.autodesk.com/cloudhelp/2026/DEU/AutoCAD-ActiveX-Reference/files/GUID-F02BBAFD-69C8-4CAC-8CCF-73949F04B43B.htm",
+    "AddDimArc": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-DE0565FC-FF23-423A-A8F2-B43E4000D817.htm",
+    "AddDimDiametric": "https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-LT-ActiveX-Reference/files/GUID-A713EB17-E229-48E7-BFA3-AF7DE13B09BF.htm",
+    "AddDimOrdinate": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-EC499091-4A07-4B31-9B85-6A35A6009E3E.htm",
+    "AddDimRadial": "https://help.autodesk.com/cloudhelp/2026/ITA/AutoCAD-LT-ActiveX-Reference/files/GUID-4DAA2BF5-9658-477E-8A1B-1D27831BA2E5.htm",
+    "AddDimRadialLarge": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-44C17784-3AA5-4D09-86D4-ED501702052D.htm",
+    "AddDimRotated": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-FE41C4DC-4717-41AC-9C07-6531CB9332E2.htm",
+    "AddEllipse": "https://help.autodesk.com/cloudhelp/2024/FRA/AutoCAD-LT-ActiveX-Reference/files/GUID-2A02344B-FDE0-4ECF-99BA-2595CA8F1E0D.htm",
+    "AddEllipticalCone": "https://help.autodesk.com/cloudhelp/2026/CHS/AutoCAD-LT-ActiveX-Reference/files/GUID-B43AD9D6-2D31-4212-B174-439038148963.htm",
+    "AddEllipticalCylinder": "https://help.autodesk.com/cloudhelp/2026/CHS/AutoCAD-LT-ActiveX-Reference/files/GUID-A1519C47-3C14-43BD-98FA-520E4142967B.htm",
+    "AddExtrudedSolid": "https://help.autodesk.com/cloudhelp/2026/CHS/AutoCAD-LT-ActiveX-Reference/files/GUID-B9DEA4C5-EDAA-4CC6-93B0-394D5991A0E6.htm",
+    "AddExtrudedSolidAlongPath": "https://help.autodesk.com/cloudhelp/2026/KOR/AutoCAD-LT-ActiveX-Reference/files/GUID-2EDFD984-A178-4F1D-8F97-351E141D3DA4.htm",
+    "AddHatch": "https://help.autodesk.com/cloudhelp/2026/DEU/AutoCAD-ActiveX-Reference/files/GUID-BAF2BEDD-489A-42D1-92B1-698DC9DAE675.htm",
+    "AddLeader": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-A8D8174C-FA79-4010-8A4D-636385BEA34B.htm",
+    "AddLightWeightPolyline": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-2003E0A1-5FB5-48A7-8CDA-2804F7C61C1C.htm",
+    "AddLine": "https://help.autodesk.com/cloudhelp/2026/DEU/AutoCAD-LT-ActiveX-Reference/files/GUID-26C95029-14BB-40B9-9987-49EFC980CB9D.htm",
+    "AddMText": "https://help.autodesk.com/cloudhelp/2026/DEU/AutoCAD-ActiveX-Reference/files/GUID-0A441CDB-21D3-4AA3-A616-7FF4DA8925D2.htm",
+    "AddPoint": "https://help.autodesk.com/cloudhelp/2026/JPN/AutoCAD-ActiveX-Reference/files/GUID-265E706F-78E4-48C6-B1AB-66FD794BF230.htm",
+    "AddPolyfaceMesh": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-038F2B2B-5FD8-43DA-A2EA-B05C13D9A3B2.htm",
+    "AddRay": "https://help.autodesk.com/cloudhelp/2026/JPN/AutoCAD-ActiveX-Reference/files/GUID-0B34B2D9-AC2E-4DAE-9599-DB2BD495760F.htm",
+    "AddRegion": "https://help.autodesk.com/cloudhelp/2020/ENU/AutoCAD-ActiveX-Reference/files/GUID-74C8765E-EB4A-4773-ADD4-6C0F318FE6BE.htm",
+    "AddRevolvedSolid": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-C23158D9-F68B-44C6-B323-8196D8D5224D.htm",
+    "AddSolid": "https://help.autodesk.com/cloudhelp/2026/PTB/AutoCAD-LT-ActiveX-Reference/files/GUID-89646E6C-DCD5-441B-AEF0-E4721089E607.htm",
+    "AddSphere": "https://help.autodesk.com/cloudhelp/2026/CHS/AutoCAD-LT-ActiveX-Reference/files/GUID-A80673FC-C26A-4CC8-9893-219154FFE59F.htm",
+    "AddSpline": "https://help.autodesk.com/cloudhelp/2026/KOR/AutoCAD-LT-ActiveX-Reference/files/GUID-EC965FD6-4807-4BE8-8CD6-D1213BFB8D64.htm",
+    "AddTable": "https://help.autodesk.com/cloudhelp/2026/DEU/AutoCAD-ActiveX-Reference/files/GUID-A5A767A8-98D0-40B4-89D1-1F0E5AC52EB7.htm",
+    "AddText": "https://help.autodesk.com/cloudhelp/2026/PTB/AutoCAD-LT-ActiveX-Reference/files/GUID-9D3A7DE5-4219-42D8-A2A2-20C723F01ABC.htm",
+    "AddTolerance": "https://help.autodesk.com/cloudhelp/2023/ESP/AutoCAD-ActiveX-Reference/files/GUID-9957DA00-ED1B-47EF-B133-B6BE25FB442E.htm",
+    "AddTorus": "https://help.autodesk.com/cloudhelp/2026/ESP/AutoCAD-ActiveX-Reference/files/GUID-B805DC80-DEA9-4BE5-98E5-CB6DBA669068.htm",
+    "AddTrace": "https://help.autodesk.com/cloudhelp/2026/KOR/AutoCAD-LT-ActiveX-Reference/files/GUID-DA77477E-E3F7-4479-8C9E-597DAEAC5580.htm",
+    "AddWedge": "https://help.autodesk.com/cloudhelp/2026/CHS/AutoCAD-LT-ActiveX-Reference/files/GUID-9C1BFD64-9BA2-41FD-BF33-A4AD90A5A031.htm",
+    "AddXline": "https://help.autodesk.com/cloudhelp/2026/JPN/AutoCAD-ActiveX-Reference/files/GUID-53485293-880E-49B7-93C9-8C93E6F56625.htm",
+    "AppendInnerLoop": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-C746F485-3882-4E89-B6CE-B4553E0DB458.htm",
+    "AppendOuterLoop": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-4CA06494-CDFF-46FA-9E1D-A0E8220F69F4.htm",
+    "ArrayPolar": "https://help.autodesk.com/cloudhelp/2026/ITA/AutoCAD-LT-ActiveX-Reference/files/GUID-34726D12-C973-47E4-86A1-DBD410FE1477.htm",
+    "ArrayRectangular": "https://help.autodesk.com/cloudhelp/2026/ITA/AutoCAD-LT-ActiveX-Reference/files/GUID-D8F15232-7297-4C90-86A4-0A0887D4938B.htm",
+    "Blocks.Add": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-6DB6EFDF-C393-4BD0-9E59-A57BCDA3456F.htm",
+    "CheckInterference": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-D22E6F22-B774-48B1-8A85-01F81F1C80E4.htm",
+    "Evaluate": "https://help.autodesk.com/cloudhelp/2026/DEU/AutoCAD-ActiveX-Reference/files/GUID-04E0FB2D-919A-46A0-A715-541A4AA8CB1A.htm",
+    "Explode": "https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-ActiveX-Reference/files/GUID-6D96780F-3EC6-447C-B341-0FE815BE9979.htm",
+    "InsertBlock": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT-ActiveX-Reference/files/GUID-17F86FDD-B7FC-4F43-9F16-B4958F73A66D.htm",
+    "Mirror": "https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-LT-ActiveX-Reference/files/GUID-F89941D6-676B-43C0-8D92-9AFDAFB03780.htm",
+    "Mirror3D": "https://help.autodesk.com/cloudhelp/2026/DEU/AutoCAD-ActiveX-Reference/files/GUID-0862213C-8E61-40EA-B182-3C7CE5D7A1EE.htm",
+    "Move": "https://help.autodesk.com/cloudhelp/2026/DEU/AutoCAD-ActiveX-Reference/files/GUID-FF65DF24-D646-4DC2-894D-095E426DC2C1.htm",
+    "Offset": "https://help.autodesk.com/cloudhelp/2026/DEU/AutoCAD-ActiveX-Reference/files/GUID-50EF273A-7552-4D6B-8523-BB956334D08A.htm",
+    "Rotate": "https://help.autodesk.com/cloudhelp/2024/ENU/AutoCAD-ActiveX-Reference/files/GUID-A060558E-092C-403D-8A63-276BAB901F5C.htm",
+    "Rotate3D": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX/files/GUID-3FEB0A3C-E4B1-40DF-A4DF-CAB22F1E2A92.htm",
+    "ScaleEntity": "https://help.autodesk.com/cloudhelp/2027/ENU/AutoCAD-ActiveX-Reference/files/GUID-F5A968AB-47BC-4D86-A04D-5985FF217596.htm",
+    "SectionSolid": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-ActiveX-Reference/files/GUID-FB1253E1-770C-4685-8EE4-81D241F405D8.htm",
+    "SetText": "https://help.autodesk.com/cloudhelp/2026/DEU/AutoCAD-ActiveX-Reference/files/GUID-74DEEE3D-10F5-4D0A-85D2-67899C8B20E2.htm",
+    "SliceSolid": "https://help.autodesk.com/cloudhelp/2026/CHS/AutoCAD-LT-ActiveX-Reference/files/GUID-52ABF745-C98C-4315-9871-4247D048E3A5.htm"
+  },
+  "operations": [
+    {
+      "op": "line",
+      "japanese": "線分",
+      "category": "2D・曲線",
+      "result": "curve",
+      "activex": "AddLine",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "start",
+          "japanese": "始点",
+          "type": "xy"
+        },
+        {
+          "key": "end",
+          "japanese": "終点",
+          "type": "xy"
+        }
+      ]
+    },
+    {
+      "op": "polyline",
+      "japanese": "ポリライン",
+      "category": "2D・曲線",
+      "result": "curve",
+      "activex": "AddLightWeightPolyline",
+      "aliases": [
+        "折れ線"
+      ],
+      "parameters": [
+        {
+          "key": "vertices",
+          "japanese": "頂点",
+          "type": "points"
+        },
+        {
+          "key": "closed",
+          "japanese": "閉じる",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "op": "rectangle",
+      "japanese": "長方形",
+      "category": "2D・曲線",
+      "result": "curve",
+      "activex": "AddLightWeightPolyline",
+      "aliases": [
+        "矩形"
+      ],
+      "parameters": [
+        {
+          "key": "corner",
+          "japanese": "左下",
+          "type": "xy"
+        },
+        {
+          "key": "width",
+          "japanese": "幅",
+          "type": "length"
+        },
+        {
+          "key": "height",
+          "japanese": "高さ",
+          "type": "length"
+        }
+      ]
+    },
+    {
+      "op": "circle",
+      "japanese": "円",
+      "category": "2D・曲線",
+      "result": "curve",
+      "activex": "AddCircle",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "中心",
+          "type": "xy"
+        },
+        {
+          "key": "radius",
+          "japanese": "半径",
+          "type": "length"
+        }
+      ]
+    },
+    {
+      "op": "arc",
+      "japanese": "円弧",
+      "category": "2D・曲線",
+      "result": "curve",
+      "activex": "AddArc",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "中心",
+          "type": "xy"
+        },
+        {
+          "key": "radius",
+          "japanese": "半径",
+          "type": "length"
+        },
+        {
+          "key": "start_deg",
+          "japanese": "始角",
+          "type": "angle"
+        },
+        {
+          "key": "end_deg",
+          "japanese": "終角",
+          "type": "angle"
+        }
+      ]
+    },
+    {
+      "op": "ellipse",
+      "japanese": "楕円",
+      "category": "2D・曲線",
+      "result": "curve",
+      "activex": "AddEllipse",
+      "aliases": [
+        "だ円"
+      ],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "中心",
+          "type": "xy"
+        },
+        {
+          "key": "major_axis",
+          "japanese": "長軸ベクトル",
+          "type": "xy"
+        },
+        {
+          "key": "ratio",
+          "japanese": "短長軸比",
+          "type": "ratio"
+        }
+      ]
+    },
+    {
+      "op": "text",
+      "japanese": "文字",
+      "category": "注記",
+      "result": "annotation",
+      "activex": "AddText",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "text",
+          "japanese": "内容",
+          "type": "text"
+        },
+        {
+          "key": "position",
+          "japanese": "位置",
+          "type": "xy"
+        },
+        {
+          "key": "height",
+          "japanese": "文字高",
+          "type": "length"
+        }
+      ]
+    },
+    {
+      "op": "dimension",
+      "japanese": "平行寸法",
+      "category": "寸法",
+      "result": "annotation",
+      "activex": "AddDimAligned",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "start",
+          "japanese": "始点",
+          "type": "xy"
+        },
+        {
+          "key": "end",
+          "japanese": "終点",
+          "type": "xy"
+        },
+        {
+          "key": "label_at",
+          "japanese": "寸法線位置",
+          "type": "xy"
+        }
+      ]
+    },
+    {
+      "op": "box",
+      "japanese": "直方体",
+      "category": "3D",
+      "result": "solid",
+      "activex": "AddBox",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "中心",
+          "type": "xyz"
+        },
+        {
+          "key": "size",
+          "japanese": "サイズ",
+          "type": "size"
+        }
+      ]
+    },
+    {
+      "op": "cylinder",
+      "japanese": "円柱",
+      "category": "3D",
+      "result": "solid",
+      "activex": "AddCylinder",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "中心",
+          "type": "xyz"
+        },
+        {
+          "key": "radius",
+          "japanese": "半径",
+          "type": "length"
+        },
+        {
+          "key": "height",
+          "japanese": "高さ",
+          "type": "length"
+        }
+      ]
+    },
+    {
+      "op": "sphere",
+      "japanese": "球",
+      "category": "3D",
+      "result": "solid",
+      "activex": "AddSphere",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "中心",
+          "type": "xyz"
+        },
+        {
+          "key": "radius",
+          "japanese": "半径",
+          "type": "length"
+        }
+      ]
+    },
+    {
+      "op": "cone",
+      "japanese": "円錐",
+      "category": "3D",
+      "result": "solid",
+      "activex": "AddCone",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "中心",
+          "type": "xyz"
+        },
+        {
+          "key": "radius",
+          "japanese": "底面半径",
+          "type": "length"
+        },
+        {
+          "key": "height",
+          "japanese": "高さ",
+          "type": "length"
+        }
+      ]
+    },
+    {
+      "op": "extrude",
+      "japanese": "押し出し",
+      "category": "3D",
+      "result": "solid",
+      "activex": "AddRegion, AddExtrudedSolid",
+      "aliases": [
+        "押出",
+        "押出し"
+      ],
+      "parameters": [
+        {
+          "key": "profile",
+          "japanese": "断面",
+          "type": "profile"
+        },
+        {
+          "key": "height",
+          "japanese": "高さ",
+          "type": "length"
+        }
+      ]
+    },
+    {
+      "op": "difference",
+      "japanese": "差",
+      "category": "ブール演算",
+      "result": "solid",
+      "activex": "3DSolid.Boolean (acSubtraction)",
+      "aliases": [
+        "切削",
+        "穴加工",
+        "くり抜き",
+        "差分"
+      ],
+      "parameters": [
+        {
+          "key": "base",
+          "japanese": "母材",
+          "type": "ref"
+        },
+        {
+          "key": "tools",
+          "japanese": "工具",
+          "type": "refs"
+        }
+      ]
+    },
+    {
+      "op": "union",
+      "japanese": "和",
+      "category": "ブール演算",
+      "result": "solid",
+      "activex": "3DSolid.Boolean (acUnion)",
+      "aliases": [
+        "合成",
+        "結合"
+      ],
+      "parameters": [
+        {
+          "key": "solids",
+          "japanese": "立体",
+          "type": "refs"
+        }
+      ]
+    },
+    {
+      "op": "intersection",
+      "japanese": "積",
+      "category": "ブール演算",
+      "result": "solid",
+      "activex": "CheckInterference",
+      "aliases": [
+        "共通部"
+      ],
+      "parameters": [
+        {
+          "key": "solids",
+          "japanese": "立体",
+          "type": "refs"
+        }
+      ]
+    },
+    {
+      "op": "instance",
+      "japanese": "配置",
+      "category": "組立",
+      "result": "solid",
+      "activex": "Rotate3D, Move",
+      "aliases": [
+        "インスタンス",
+        "複製配置"
+      ],
+      "parameters": [
+        {
+          "key": "source",
+          "japanese": "部品",
+          "type": "ref"
+        },
+        {
+          "key": "translation",
+          "japanese": "移動",
+          "type": "xyz"
+        },
+        {
+          "key": "rotate_deg",
+          "japanese": "回転角",
+          "type": "angles"
+        }
+      ]
+    },
+    {
+      "op": "point",
+      "japanese": "点",
+      "category": "2D・曲線",
+      "result": "point",
+      "activex": "AddPoint",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "position",
+          "japanese": "位置",
+          "type": "xyz"
+        }
+      ]
+    },
+    {
+      "op": "ray",
+      "japanese": "半直線",
+      "category": "2D・曲線",
+      "result": "curve",
+      "activex": "AddRay",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "base",
+          "japanese": "基点",
+          "type": "xyz"
+        },
+        {
+          "key": "through",
+          "japanese": "通過点",
+          "type": "xyz"
+        }
+      ]
+    },
+    {
+      "op": "xline",
+      "japanese": "構築直線",
+      "category": "2D・曲線",
+      "result": "curve",
+      "activex": "AddXline",
+      "aliases": [
+        "補助直線"
+      ],
+      "parameters": [
+        {
+          "key": "base",
+          "japanese": "基点",
+          "type": "xyz"
+        },
+        {
+          "key": "through",
+          "japanese": "通過点",
+          "type": "xyz"
+        }
+      ]
+    },
+    {
+      "op": "polyline3d",
+      "japanese": "3Dポリライン",
+      "category": "2D・曲線",
+      "result": "curve",
+      "activex": "Add3DPoly",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "vertices",
+          "japanese": "頂点",
+          "type": "points3"
+        },
+        {
+          "key": "closed",
+          "japanese": "閉じる",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "op": "spline",
+      "japanese": "スプライン",
+      "category": "2D・曲線",
+      "result": "curve",
+      "activex": "AddSpline",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "vertices",
+          "japanese": "頂点",
+          "type": "points3"
+        },
+        {
+          "key": "start_tangent",
+          "japanese": "始点接線",
+          "type": "vector3"
+        },
+        {
+          "key": "end_tangent",
+          "japanese": "終点接線",
+          "type": "vector3"
+        }
+      ]
+    },
+    {
+      "op": "face",
+      "japanese": "3D面",
+      "category": "面・メッシュ",
+      "result": "surface",
+      "activex": "Add3DFace",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "vertices",
+          "japanese": "頂点",
+          "type": "face3"
+        }
+      ]
+    },
+    {
+      "op": "flat_fill",
+      "japanese": "塗りつぶし面",
+      "category": "面・メッシュ",
+      "result": "surface",
+      "activex": "AddSolid",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "vertices",
+          "japanese": "頂点",
+          "type": "face2"
+        }
+      ]
+    },
+    {
+      "op": "trace",
+      "japanese": "トレース",
+      "category": "面・メッシュ",
+      "result": "surface",
+      "activex": "AddTrace",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "vertices",
+          "japanese": "頂点",
+          "type": "quad2"
+        }
+      ]
+    },
+    {
+      "op": "grid_mesh",
+      "japanese": "格子メッシュ",
+      "category": "面・メッシュ",
+      "result": "mesh",
+      "activex": "Add3DMesh",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "vertices",
+          "japanese": "頂点",
+          "type": "points3"
+        },
+        {
+          "key": "rows",
+          "japanese": "行数",
+          "type": "count"
+        },
+        {
+          "key": "columns",
+          "japanese": "列数",
+          "type": "count"
+        }
+      ]
+    },
+    {
+      "op": "polyface",
+      "japanese": "ポリフェースメッシュ",
+      "category": "面・メッシュ",
+      "result": "mesh",
+      "activex": "AddPolyfaceMesh",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "vertices",
+          "japanese": "頂点",
+          "type": "points3"
+        },
+        {
+          "key": "faces",
+          "japanese": "面",
+          "type": "indices"
+        }
+      ]
+    },
+    {
+      "op": "region",
+      "japanese": "領域",
+      "category": "面・メッシュ",
+      "result": "region",
+      "activex": "AddLightWeightPolyline, AddRegion",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "profile",
+          "japanese": "断面",
+          "type": "profile"
+        }
+      ]
+    },
+    {
+      "op": "hatch",
+      "japanese": "ハッチング",
+      "category": "注記",
+      "result": "annotation",
+      "activex": "AddLightWeightPolyline, AddHatch, AppendOuterLoop, AppendInnerLoop, Evaluate",
+      "aliases": [
+        "面ハッチ"
+      ],
+      "parameters": [
+        {
+          "key": "outer",
+          "japanese": "外周",
+          "type": "profile"
+        },
+        {
+          "key": "holes",
+          "japanese": "内周",
+          "type": "profiles"
+        },
+        {
+          "key": "pattern",
+          "japanese": "パターン",
+          "type": "pattern"
+        },
+        {
+          "key": "scale",
+          "japanese": "尺度",
+          "type": "factor"
+        },
+        {
+          "key": "angle_deg",
+          "japanese": "角度",
+          "type": "angle"
+        }
+      ]
+    },
+    {
+      "op": "mtext",
+      "japanese": "複数行文字",
+      "category": "注記",
+      "result": "annotation",
+      "activex": "AddMText",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "position",
+          "japanese": "位置",
+          "type": "xy"
+        },
+        {
+          "key": "width",
+          "japanese": "幅",
+          "type": "length"
+        },
+        {
+          "key": "height",
+          "japanese": "文字高",
+          "type": "length"
+        },
+        {
+          "key": "text",
+          "japanese": "内容",
+          "type": "multitext"
+        }
+      ]
+    },
+    {
+      "op": "leader",
+      "japanese": "引出線",
+      "category": "注記",
+      "result": "annotation",
+      "activex": "AddLeader",
+      "aliases": [
+        "引き出し線"
+      ],
+      "parameters": [
+        {
+          "key": "vertices",
+          "japanese": "頂点",
+          "type": "leader_points"
+        },
+        {
+          "key": "arrow",
+          "japanese": "矢印",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "op": "table",
+      "japanese": "表",
+      "category": "注記",
+      "result": "annotation",
+      "activex": "AddTable, SetText",
+      "aliases": [
+        "集計表"
+      ],
+      "parameters": [
+        {
+          "key": "position",
+          "japanese": "位置",
+          "type": "xy"
+        },
+        {
+          "key": "row_height",
+          "japanese": "行高",
+          "type": "length"
+        },
+        {
+          "key": "col_width",
+          "japanese": "列幅",
+          "type": "length"
+        },
+        {
+          "key": "cells",
+          "japanese": "セル",
+          "type": "table"
+        }
+      ]
+    },
+    {
+      "op": "tolerance",
+      "japanese": "幾何公差枠",
+      "category": "注記",
+      "result": "annotation",
+      "activex": "AddTolerance",
+      "aliases": [
+        "GD&T"
+      ],
+      "parameters": [
+        {
+          "key": "text",
+          "japanese": "内容",
+          "type": "text"
+        },
+        {
+          "key": "position",
+          "japanese": "位置",
+          "type": "xy"
+        },
+        {
+          "key": "direction",
+          "japanese": "方向",
+          "type": "vector2"
+        }
+      ]
+    },
+    {
+      "op": "dim_rotated",
+      "japanese": "回転寸法",
+      "category": "寸法",
+      "result": "annotation",
+      "activex": "AddDimRotated",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "start",
+          "japanese": "始点",
+          "type": "xy"
+        },
+        {
+          "key": "end",
+          "japanese": "終点",
+          "type": "xy"
+        },
+        {
+          "key": "label_at",
+          "japanese": "寸法線位置",
+          "type": "xy"
+        },
+        {
+          "key": "angle_deg",
+          "japanese": "角度",
+          "type": "angle"
+        }
+      ]
+    },
+    {
+      "op": "dim_radial",
+      "japanese": "半径寸法",
+      "category": "寸法",
+      "result": "annotation",
+      "activex": "AddDimRadial",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "中心",
+          "type": "xy"
+        },
+        {
+          "key": "chord",
+          "japanese": "円周点",
+          "type": "xy"
+        },
+        {
+          "key": "leader",
+          "japanese": "引出線長",
+          "type": "nonnegative"
+        }
+      ]
+    },
+    {
+      "op": "dim_diametric",
+      "japanese": "直径寸法",
+      "category": "寸法",
+      "result": "annotation",
+      "activex": "AddDimDiametric",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "chord",
+          "japanese": "直径始点",
+          "type": "xy"
+        },
+        {
+          "key": "far_chord",
+          "japanese": "直径終点",
+          "type": "xy"
+        },
+        {
+          "key": "leader",
+          "japanese": "引出線長",
+          "type": "nonnegative"
+        }
+      ]
+    },
+    {
+      "op": "dim_angular",
+      "japanese": "角度寸法",
+      "category": "寸法",
+      "result": "annotation",
+      "activex": "AddDimAngular",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "vertex",
+          "japanese": "頂点",
+          "type": "xy"
+        },
+        {
+          "key": "start",
+          "japanese": "始点",
+          "type": "xy"
+        },
+        {
+          "key": "end",
+          "japanese": "終点",
+          "type": "xy"
+        },
+        {
+          "key": "label_at",
+          "japanese": "寸法線位置",
+          "type": "xy"
+        }
+      ]
+    },
+    {
+      "op": "dim_threepoint",
+      "japanese": "3点角度寸法",
+      "category": "寸法",
+      "result": "annotation",
+      "activex": "AddDim3PointAngular",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "vertex",
+          "japanese": "頂点",
+          "type": "xy"
+        },
+        {
+          "key": "start",
+          "japanese": "始点",
+          "type": "xy"
+        },
+        {
+          "key": "end",
+          "japanese": "終点",
+          "type": "xy"
+        },
+        {
+          "key": "label_at",
+          "japanese": "寸法線位置",
+          "type": "xy"
+        }
+      ]
+    },
+    {
+      "op": "dim_ordinate",
+      "japanese": "座標寸法",
+      "category": "寸法",
+      "result": "annotation",
+      "activex": "AddDimOrdinate",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "point",
+          "japanese": "計測点",
+          "type": "xy"
+        },
+        {
+          "key": "leader_end",
+          "japanese": "引出端",
+          "type": "xy"
+        },
+        {
+          "key": "x_axis",
+          "japanese": "X座標",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "op": "dim_arc",
+      "japanese": "弧長寸法",
+      "category": "寸法",
+      "result": "annotation",
+      "activex": "AddDimArc",
+      "aliases": [
+        "弧の長さ寸法"
+      ],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "円弧中心",
+          "type": "xy"
+        },
+        {
+          "key": "start",
+          "japanese": "始点",
+          "type": "xy"
+        },
+        {
+          "key": "end",
+          "japanese": "終点",
+          "type": "xy"
+        },
+        {
+          "key": "label_at",
+          "japanese": "寸法線位置",
+          "type": "xy"
+        }
+      ]
+    },
+    {
+      "op": "dim_jogged",
+      "japanese": "折り曲げ半径寸法",
+      "category": "寸法",
+      "result": "annotation",
+      "activex": "AddDimRadialLarge",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "円弧中心",
+          "type": "xy"
+        },
+        {
+          "key": "chord",
+          "japanese": "円周点",
+          "type": "xy"
+        },
+        {
+          "key": "override",
+          "japanese": "仮中心",
+          "type": "xy"
+        },
+        {
+          "key": "jog",
+          "japanese": "折点",
+          "type": "xy"
+        },
+        {
+          "key": "angle_deg",
+          "japanese": "角度",
+          "type": "angle"
+        }
+      ]
+    },
+    {
+      "op": "wedge",
+      "japanese": "くさび",
+      "category": "3D",
+      "result": "solid",
+      "activex": "AddWedge",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "中心",
+          "type": "xyz"
+        },
+        {
+          "key": "size",
+          "japanese": "サイズ",
+          "type": "size"
+        }
+      ]
+    },
+    {
+      "op": "torus",
+      "japanese": "トーラス",
+      "category": "3D",
+      "result": "solid",
+      "activex": "AddTorus",
+      "aliases": [
+        "リング"
+      ],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "中心",
+          "type": "xyz"
+        },
+        {
+          "key": "radius",
+          "japanese": "中心半径",
+          "type": "length"
+        },
+        {
+          "key": "tube",
+          "japanese": "管半径",
+          "type": "length"
+        }
+      ]
+    },
+    {
+      "op": "elliptical_cylinder",
+      "japanese": "楕円柱",
+      "category": "3D",
+      "result": "solid",
+      "activex": "AddEllipticalCylinder",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "中心",
+          "type": "xyz"
+        },
+        {
+          "key": "major",
+          "japanese": "長半径",
+          "type": "length"
+        },
+        {
+          "key": "minor",
+          "japanese": "短半径",
+          "type": "length"
+        },
+        {
+          "key": "height",
+          "japanese": "高さ",
+          "type": "length"
+        }
+      ]
+    },
+    {
+      "op": "elliptical_cone",
+      "japanese": "楕円錐",
+      "category": "3D",
+      "result": "solid",
+      "activex": "AddEllipticalCone",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "center",
+          "japanese": "中心",
+          "type": "xyz"
+        },
+        {
+          "key": "major",
+          "japanese": "長半径",
+          "type": "length"
+        },
+        {
+          "key": "minor",
+          "japanese": "短半径",
+          "type": "length"
+        },
+        {
+          "key": "height",
+          "japanese": "高さ",
+          "type": "length"
+        }
+      ]
+    },
+    {
+      "op": "revolve",
+      "japanese": "回転体",
+      "category": "3D",
+      "result": "solid",
+      "activex": "AddLightWeightPolyline, AddRegion, AddRevolvedSolid",
+      "aliases": [
+        "旋削"
+      ],
+      "parameters": [
+        {
+          "key": "profile",
+          "japanese": "断面",
+          "type": "profile"
+        },
+        {
+          "key": "axis_point",
+          "japanese": "軸上点",
+          "type": "xy"
+        },
+        {
+          "key": "axis",
+          "japanese": "軸方向",
+          "type": "vector2"
+        },
+        {
+          "key": "angle_deg",
+          "japanese": "角度",
+          "type": "angle"
+        }
+      ]
+    },
+    {
+      "op": "sweep",
+      "japanese": "経路押し出し",
+      "category": "3D",
+      "result": "solid",
+      "activex": "AddLightWeightPolyline, AddRegion, AddLine, Add3DPoly, AddExtrudedSolidAlongPath",
+      "aliases": [
+        "スイープ"
+      ],
+      "parameters": [
+        {
+          "key": "profile",
+          "japanese": "断面",
+          "type": "profile"
+        },
+        {
+          "key": "path",
+          "japanese": "経路",
+          "type": "points3"
+        }
+      ]
+    },
+    {
+      "op": "scale",
+      "japanese": "等倍尺度変更",
+      "category": "変形",
+      "result": "inherits",
+      "activex": "ScaleEntity",
+      "aliases": [
+        "等方スケール"
+      ],
+      "parameters": [
+        {
+          "key": "source",
+          "japanese": "元図形",
+          "type": "ref"
+        },
+        {
+          "key": "base",
+          "japanese": "基点",
+          "type": "xyz"
+        },
+        {
+          "key": "factor",
+          "japanese": "倍率",
+          "type": "factor"
+        }
+      ]
+    },
+    {
+      "op": "mirror",
+      "japanese": "2D鏡像",
+      "category": "変形",
+      "result": "inherits",
+      "activex": "Mirror",
+      "aliases": [
+        "ミラー"
+      ],
+      "parameters": [
+        {
+          "key": "source",
+          "japanese": "元図形",
+          "type": "ref"
+        },
+        {
+          "key": "start",
+          "japanese": "始点",
+          "type": "xy"
+        },
+        {
+          "key": "end",
+          "japanese": "終点",
+          "type": "xy"
+        }
+      ]
+    },
+    {
+      "op": "mirror3d",
+      "japanese": "3D鏡像",
+      "category": "変形",
+      "result": "inherits",
+      "activex": "Mirror3D",
+      "aliases": [
+        "対称複製"
+      ],
+      "parameters": [
+        {
+          "key": "source",
+          "japanese": "元図形",
+          "type": "ref"
+        },
+        {
+          "key": "plane",
+          "japanese": "平面上の3点",
+          "type": "plane"
+        }
+      ]
+    },
+    {
+      "op": "rotate",
+      "japanese": "回転",
+      "category": "変形",
+      "result": "inherits",
+      "activex": "Rotate",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "source",
+          "japanese": "元図形",
+          "type": "ref"
+        },
+        {
+          "key": "base",
+          "japanese": "基点",
+          "type": "xyz"
+        },
+        {
+          "key": "angle_deg",
+          "japanese": "角度",
+          "type": "angle"
+        }
+      ]
+    },
+    {
+      "op": "move",
+      "japanese": "移動",
+      "category": "変形",
+      "result": "inherits",
+      "activex": "Move",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "source",
+          "japanese": "元図形",
+          "type": "ref"
+        },
+        {
+          "key": "translation",
+          "japanese": "変位",
+          "type": "xyz"
+        }
+      ]
+    },
+    {
+      "op": "offset",
+      "japanese": "オフセット",
+      "category": "変形",
+      "result": "group",
+      "activex": "Offset",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "source",
+          "japanese": "元図形",
+          "type": "ref"
+        },
+        {
+          "key": "distance",
+          "japanese": "距離",
+          "type": "nonzero"
+        }
+      ]
+    },
+    {
+      "op": "explode",
+      "japanese": "分解",
+      "category": "変形",
+      "result": "group",
+      "activex": "Explode",
+      "aliases": [],
+      "parameters": [
+        {
+          "key": "source",
+          "japanese": "元図形",
+          "type": "ref"
+        }
+      ]
+    },
+    {
+      "op": "rect_array",
+      "japanese": "矩形配列",
+      "category": "組立",
+      "result": "group",
+      "activex": "ArrayRectangular",
+      "aliases": [
+        "パターン配列"
+      ],
+      "parameters": [
+        {
+          "key": "source",
+          "japanese": "元図形",
+          "type": "ref"
+        },
+        {
+          "key": "counts",
+          "japanese": "行列層数",
+          "type": "counts"
+        },
+        {
+          "key": "spacing",
+          "japanese": "行列層間隔",
+          "type": "xyz"
+        }
+      ]
+    },
+    {
+      "op": "polar_array",
+      "japanese": "円形配列",
+      "category": "組立",
+      "result": "group",
+      "activex": "ArrayPolar",
+      "aliases": [
+        "繰り返し"
+      ],
+      "parameters": [
+        {
+          "key": "source",
+          "japanese": "元図形",
+          "type": "ref"
+        },
+        {
+          "key": "base",
+          "japanese": "基点",
+          "type": "xyz"
+        },
+        {
+          "key": "count",
+          "japanese": "個数",
+          "type": "count"
+        },
+        {
+          "key": "angle_deg",
+          "japanese": "角度",
+          "type": "angle"
+        }
+      ]
+    },
+    {
+      "op": "section",
+      "japanese": "断面領域",
+      "category": "3D",
+      "result": "region",
+      "activex": "SectionSolid",
+      "aliases": [
+        "断面抽出"
+      ],
+      "parameters": [
+        {
+          "key": "source",
+          "japanese": "立体",
+          "type": "ref"
+        },
+        {
+          "key": "plane",
+          "japanese": "平面上の3点",
+          "type": "plane"
+        }
+      ]
+    },
+    {
+      "op": "slice",
+      "japanese": "立体切断",
+      "category": "3D",
+      "result": "solid",
+      "activex": "SliceSolid",
+      "aliases": [
+        "半割り"
+      ],
+      "parameters": [
+        {
+          "key": "source",
+          "japanese": "立体",
+          "type": "ref"
+        },
+        {
+          "key": "plane",
+          "japanese": "平面上の3点",
+          "type": "plane"
+        },
+        {
+          "key": "negative",
+          "japanese": "負側を残す",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "op": "block_insert",
+      "japanese": "ブロック挿入",
+      "category": "組立",
+      "result": "block",
+      "activex": "Blocks.Add, InsertBlock",
+      "aliases": [
+        "ブロック"
+      ],
+      "parameters": [
+        {
+          "key": "members",
+          "japanese": "ブロック構成",
+          "type": "refs"
+        },
+        {
+          "key": "position",
+          "japanese": "位置",
+          "type": "xyz"
+        },
+        {
+          "key": "factor",
+          "japanese": "倍率",
+          "type": "factor"
+        },
+        {
+          "key": "angle_deg",
+          "japanese": "角度",
+          "type": "angle"
+        }
+      ]
+    }
+  ]
+}

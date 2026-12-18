@@ -1,0 +1,177 @@
+{
+  "workflow": "cantilever_stock_selection",
+  "catalog_version": 1,
+  "status": "feasible",
+  "objective": "min_mass_from_eligible_stock",
+  "input": {
+    "length_mm": 200.0,
+    "load": {
+      "kind": "uniform_full_span",
+      "total_force_n": 100.0
+    },
+    "material": {
+      "name": "SS400",
+      "youngs_modulus_mpa": 205000.0,
+      "poisson_ratio": 0.3,
+      "density_kg_m3": 7850.0
+    },
+    "section": {
+      "width_mm": {
+        "min": 5.0,
+        "max": 50.0,
+        "step": 1.0
+      },
+      "height_mm": {
+        "min": 5.0,
+        "max": 50.0,
+        "step": 1.0
+      }
+    },
+    "limits": {
+      "tip_deflection_mm": 0.2,
+      "bending_stress_mpa": 43.0
+    }
+  },
+  "installation": {
+    "envelope_mm": {
+      "length": 210.0,
+      "width": 20.0,
+      "height": 20.0
+    },
+    "min_wall_thickness_mm": 1.0,
+    "keep_outs": [
+      {
+        "id": "neighbor",
+        "min_mm": [
+          30.0,
+          3.5,
+          9.5
+        ],
+        "max_mm": [
+          45.0,
+          4.5,
+          10.5
+        ]
+      }
+    ]
+  },
+  "screening_policy": {
+    "minimum_span_over_max_section_dimension": 10,
+    "maximum_tip_deflection_over_span": 0.01,
+    "note_ja": "本実装の予備設計に用いる判定境界。適用範囲外の候補は別解析が必要。根元の応力は公称曲げ応力。",
+    "beam_assumptions_source": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/71034688fba0ff26d25653a4bd236a4a_MIT2_080JF13_Lecture2.pdf"
+  },
+  "assumptions": [
+    "梁は世界座標のX方向、固定端の断面中心は原点。障害物は軸平行の直方体。体積が重なる場合に干渉と判定。",
+    "断面は公称寸法の一定断面。矩形中空の角丸は省略。片端完全固定・静的横荷重・微小変形。",
+    "注文の幅・高さ範囲内で、在庫表に列挙した寸法だけを候補にする。"
+  ],
+  "excluded_checks": [
+    "局部座屈",
+    "固定部の詳細",
+    "荷重導入部の局所応力",
+    "ねじり",
+    "加工代・寸法公差",
+    "組立時の経路と可動域"
+  ],
+  "lowest_unchecked_candidate_mass_kg": null,
+  "candidates": [
+    {
+      "stock_id": "DEMO-SOLID",
+      "section_family": "solid_rectangular",
+      "material": "SS400",
+      "available_length_mm": 300.0,
+      "width_mm": 5.0,
+      "height_mm": 19.0,
+      "calculation_id": "timoshenko_cowper",
+      "mass_kg": 0.14915,
+      "tip_deflection_mm": 0.17225672518570936,
+      "bending_deflection_mm": 0.1706854799995733,
+      "shear_deflection_mm": 0.0015712451861360718,
+      "root_nominal_bending_stress_mpa": 33.2409972299169,
+      "status": "pass",
+      "reasons": []
+    },
+    {
+      "stock_id": "DEMO-RHS",
+      "section_family": "rectangular_hollow",
+      "material": "SS400",
+      "available_length_mm": 300.0,
+      "width_mm": 9.0,
+      "height_mm": 20.0,
+      "wall_thickness_mm": 1.0,
+      "calculation_id": "rectangular_hollow_effective_shear_area",
+      "status": "rejected_by_constraints",
+      "reasons": [
+        "keep_out:neighbor"
+      ]
+    },
+    {
+      "stock_id": "DEMO-CHS",
+      "section_family": "circular_hollow",
+      "material": "SS400",
+      "available_length_mm": 300.0,
+      "width_mm": 20.0,
+      "height_mm": 20.0,
+      "wall_thickness_mm": 1.0,
+      "outer_diameter_mm": 20.0,
+      "calculation_id": "annular_hutchinson",
+      "mass_kg": 0.09371370885658353,
+      "tip_deflection_mm": 0.18434576159982868,
+      "bending_deflection_mm": 0.18060263473289354,
+      "shear_deflection_mm": 0.003743126866935173,
+      "root_nominal_bending_stress_mpa": 37.02354012024317,
+      "status": "pass",
+      "reasons": []
+    },
+    {
+      "stock_id": "DEMO-SHORT",
+      "section_family": "circular_hollow",
+      "material": "SS400",
+      "available_length_mm": 180.0,
+      "width_mm": 20.0,
+      "height_mm": 20.0,
+      "wall_thickness_mm": 1.0,
+      "outer_diameter_mm": 20.0,
+      "calculation_id": "annular_hutchinson",
+      "status": "rejected_by_constraints",
+      "reasons": [
+        "stock_too_short"
+      ]
+    },
+    {
+      "stock_id": "DEMO-OVERSIZE",
+      "section_family": "circular_hollow",
+      "material": "SS400",
+      "available_length_mm": 300.0,
+      "width_mm": 22.0,
+      "height_mm": 22.0,
+      "wall_thickness_mm": 1.0,
+      "outer_diameter_mm": 22.0,
+      "calculation_id": "annular_hutchinson",
+      "status": "rejected_by_constraints",
+      "reasons": [
+        "outside_installation_envelope",
+        "keep_out:neighbor"
+      ]
+    }
+  ],
+  "selected": {
+    "stock_id": "DEMO-CHS",
+    "section_family": "circular_hollow",
+    "material": "SS400",
+    "available_length_mm": 300.0,
+    "width_mm": 20.0,
+    "height_mm": 20.0,
+    "wall_thickness_mm": 1.0,
+    "outer_diameter_mm": 20.0,
+    "calculation_id": "annular_hutchinson",
+    "mass_kg": 0.09371370885658353,
+    "tip_deflection_mm": 0.18434576159982868,
+    "bending_deflection_mm": 0.18060263473289354,
+    "shear_deflection_mm": 0.003743126866935173,
+    "root_nominal_bending_stress_mpa": 37.02354012024317,
+    "status": "pass",
+    "reasons": []
+  }
+}

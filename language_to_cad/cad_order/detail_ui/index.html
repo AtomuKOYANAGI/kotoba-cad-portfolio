@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>詳細化ワークスペース · Language to AutoCAD</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">Aa</span>
+      <div>
+        <span class="product">LANGUAGE TO AUTOCAD</span>
+        <h1>詳細化ワークスペース</h1>
+      </div>
+    </div>
+    <div class="header-details">
+      <span id="source" class="source-name"></span>
+      <span id="status" class="status" role="status">準備中</span>
+    </div>
+  </header>
+
+  <main>
+    <aside class="panel chat" aria-label="詳細化チャット">
+      <div class="panel-heading">
+        <h2>詳細化チャット</h2>
+        <span class="quiet">入力履歴</span>
+      </div>
+      <ol class="conversation" id="conversation" aria-label="メッセージ"></ol>
+      <section class="composer">
+        <div class="shortcuts" aria-label="チャット操作">
+          <button data-message="寸法は任せる" type="button" disabled>寸法を任せる</button>
+          <button data-message="/review" type="button" disabled>再レビュー</button>
+          <button data-message="/finish" type="button" disabled>確定を確認</button>
+          <button data-message="/quit" type="button" disabled>終了</button>
+        </div>
+        <div id="confirm" class="confirmation" hidden>
+          <button type="button" class="primary" id="approve">はい</button>
+          <button type="button" id="decline">いいえ</button>
+        </div>
+        <form id="composer">
+          <label class="sr-only" for="message">メッセージを入力</label>
+          <textarea id="message" rows="2" maxlength="4000" placeholder="変更内容を入力…" disabled></textarea>
+          <button type="submit" class="primary" id="send" disabled>送信</button>
+        </form>
+        <p id="notice" class="notice" role="status" hidden></p>
+        <div class="round-actions" id="round-actions" hidden>
+          <button type="button" id="resume" class="primary" hidden>詳細化を再開</button>
+          <button type="button" id="close">ローカル画面を閉じる</button>
+        </div>
+      </section>
+    </aside>
+
+    <section class="workspace" aria-labelledby="preview-title">
+      <div class="workspace-heading">
+        <div>
+          <h2 id="preview-title">3Dプレビュー</h2>
+          <p id="basis" class="quiet">現在の作図データを表示</p>
+        </div>
+        <div class="view-tools">
+          <label id="pose-label" hidden>姿勢 <select id="pose"></select></label>
+          <label>部品 <select id="part" disabled><option value="">全体</option></select></label>
+          <button type="button" id="isometric">斜視</button>
+          <button type="button" id="top">上面</button>
+          <div class="zoom">
+            <button type="button" id="zoom-out" aria-label="縮小">−</button>
+            <button type="button" id="zoom-in" aria-label="拡大">+</button>
+          </div>
+        </div>
+      </div>
+      <div id="preview-error" class="warning" role="status" hidden></div>
+      <div class="views">
+        <article class="panel view">
+          <div class="view-title"><h3>更新前</h3><span class="view-label">基準</span></div>
+          <div class="viewport">
+            <canvas id="before" aria-label="更新前の3Dモデル"></canvas>
+            <div class="empty-view" id="before-empty">形状を読み込み中</div>
+          </div>
+        </article>
+        <article class="panel view proposal">
+          <div class="view-title"><h3>変更案</h3><span id="revision" class="view-label">確認前</span></div>
+          <div class="viewport">
+            <canvas id="after" aria-label="変更案の3Dモデル"></canvas>
+            <div class="empty-view" id="after-empty">詳細化レビューを実行中</div>
+          </div>
+        </article>
+      </div>
+      <div class="view-caption quiet"><span>ドラッグで回転 · ホイールで拡大／縮小</span><span>mm</span></div>
+      <section class="panel changes">
+        <div class="panel-heading">
+          <h3>反映候補</h3>
+          <span class="badge" id="count">0 件</span>
+        </div>
+        <p id="no-changes" class="quiet">レビューが終わると、ここに変更内容が表示されます。</p>
+        <ul id="changes"></ul>
+      </section>
+      <section id="result" class="panel result" aria-live="polite" hidden></section>
+    </section>
+  </main>
+</body>
+</html>

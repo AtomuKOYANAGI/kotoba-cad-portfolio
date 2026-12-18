@@ -1,0 +1,512 @@
+{
+  "schema_version": 2,
+  "units": "mm",
+  "layers": {
+    "SOLIDS": 151,
+    "SECTIONS": 30,
+    "WIRES": 7
+  },
+  "operations": [
+    {
+      "op": "wedge",
+      "id": "wedge",
+      "center": [
+        0,
+        0,
+        6
+      ],
+      "size": [
+        28,
+        18,
+        12
+      ],
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "torus",
+      "id": "torus",
+      "center": [
+        60,
+        0,
+        5
+      ],
+      "radius": 16,
+      "tube": 4,
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "elliptical_cylinder",
+      "id": "elliptic_cyl",
+      "center": [
+        110,
+        0,
+        8
+      ],
+      "major": 18,
+      "minor": 10,
+      "height": 16,
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "elliptical_cone",
+      "id": "elliptic_cone",
+      "center": [
+        158,
+        0,
+        10
+      ],
+      "major": 18,
+      "minor": 11,
+      "height": 20,
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "revolve",
+      "id": "shaft",
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          11,
+          0
+        ],
+        [
+          11,
+          15
+        ],
+        [
+          7,
+          15
+        ],
+        [
+          7,
+          43
+        ],
+        [
+          0,
+          43
+        ]
+      ],
+      "axis_point": [
+        0,
+        0
+      ],
+      "axis": [
+        0,
+        1
+      ],
+      "angle_deg": 360
+    },
+    {
+      "op": "move",
+      "id": "moved_shaft",
+      "source": "shaft",
+      "translation": [
+        0,
+        67,
+        0
+      ],
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "sweep",
+      "id": "swept",
+      "profile": [
+        [
+          56,
+          50
+        ],
+        [
+          64,
+          50
+        ],
+        [
+          64,
+          58
+        ],
+        [
+          56,
+          58
+        ]
+      ],
+      "path": [
+        [
+          60,
+          54,
+          0
+        ],
+        [
+          60,
+          54,
+          22
+        ],
+        [
+          73,
+          54,
+          45
+        ]
+      ],
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "box",
+      "id": "stock",
+      "center": [
+        115,
+        50,
+        10
+      ],
+      "size": [
+        28,
+        24,
+        20
+      ],
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "slice",
+      "id": "slice",
+      "source": "stock",
+      "plane": [
+        [
+          115,
+          50,
+          8
+        ],
+        [
+          125,
+          50,
+          8
+        ],
+        [
+          115,
+          60,
+          8
+        ]
+      ],
+      "negative": true,
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "section",
+      "id": "section",
+      "source": "stock",
+      "plane": [
+        [
+          115,
+          50,
+          15
+        ],
+        [
+          125,
+          50,
+          15
+        ],
+        [
+          115,
+          60,
+          15
+        ]
+      ],
+      "layer": "SECTIONS"
+    },
+    {
+      "op": "region",
+      "id": "area",
+      "profile": [
+        [
+          147,
+          38
+        ],
+        [
+          176,
+          38
+        ],
+        [
+          176,
+          69
+        ],
+        [
+          147,
+          69
+        ]
+      ],
+      "layer": "SECTIONS"
+    },
+    {
+      "op": "polyline3d",
+      "id": "path",
+      "vertices": [
+        [
+          7,
+          135,
+          0
+        ],
+        [
+          16,
+          145,
+          12
+        ],
+        [
+          26,
+          135,
+          19
+        ]
+      ],
+      "closed": false,
+      "layer": "WIRES"
+    },
+    {
+      "op": "spline",
+      "id": "spline",
+      "vertices": [
+        [
+          34,
+          125,
+          0
+        ],
+        [
+          44,
+          130,
+          6
+        ],
+        [
+          56,
+          125,
+          10
+        ],
+        [
+          65,
+          135,
+          16
+        ]
+      ],
+      "start_tangent": [
+        1,
+        1,
+        0
+      ],
+      "end_tangent": [
+        1,
+        1,
+        0
+      ],
+      "layer": "WIRES"
+    },
+    {
+      "op": "face",
+      "id": "face",
+      "vertices": [
+        [
+          74,
+          125,
+          0
+        ],
+        [
+          91,
+          125,
+          3
+        ],
+        [
+          76,
+          139,
+          6
+        ]
+      ],
+      "layer": "WIRES"
+    },
+    {
+      "op": "grid_mesh",
+      "id": "mesh",
+      "vertices": [
+        [
+          104,
+          125,
+          0
+        ],
+        [
+          104,
+          140,
+          5
+        ],
+        [
+          118,
+          125,
+          7
+        ],
+        [
+          118,
+          140,
+          14
+        ]
+      ],
+      "rows": 2,
+      "columns": 2,
+      "layer": "WIRES"
+    },
+    {
+      "op": "polyface",
+      "id": "polyface",
+      "vertices": [
+        [
+          135,
+          125,
+          0
+        ],
+        [
+          152,
+          125,
+          0
+        ],
+        [
+          143,
+          141,
+          0
+        ],
+        [
+          141,
+          133,
+          14
+        ]
+      ],
+      "faces": [
+        [
+          1,
+          3,
+          2
+        ],
+        [
+          1,
+          2,
+          4
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        [
+          3,
+          1,
+          4
+        ]
+      ],
+      "layer": "WIRES"
+    },
+    {
+      "op": "cone",
+      "id": "cone",
+      "center": [
+        215,
+        0,
+        12
+      ],
+      "radius": 14,
+      "height": 24,
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "sphere",
+      "id": "sphere",
+      "center": [
+        260,
+        0,
+        12
+      ],
+      "radius": 12,
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "box",
+      "id": "join_left",
+      "center": [
+        195,
+        50,
+        8
+      ],
+      "size": [
+        18,
+        20,
+        16
+      ]
+    },
+    {
+      "op": "box",
+      "id": "join_right",
+      "center": [
+        208,
+        50,
+        8
+      ],
+      "size": [
+        18,
+        20,
+        16
+      ]
+    },
+    {
+      "op": "union",
+      "id": "joined",
+      "solids": [
+        "join_left",
+        "join_right"
+      ],
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "box",
+      "id": "common_box",
+      "center": [
+        259,
+        50,
+        12
+      ],
+      "size": [
+        20,
+        20,
+        24
+      ]
+    },
+    {
+      "op": "sphere",
+      "id": "common_sphere",
+      "center": [
+        265,
+        50,
+        12
+      ],
+      "radius": 12
+    },
+    {
+      "op": "intersection",
+      "id": "common",
+      "solids": [
+        "common_box",
+        "common_sphere"
+      ],
+      "layer": "SOLIDS"
+    }
+  ],
+  "outputs": [
+    "wedge",
+    "torus",
+    "elliptic_cyl",
+    "elliptic_cone",
+    "moved_shaft",
+    "swept",
+    "slice",
+    "section",
+    "area",
+    "path",
+    "spline",
+    "face",
+    "mesh",
+    "polyface",
+    "cone",
+    "sphere",
+    "joined",
+    "common"
+  ]
+}

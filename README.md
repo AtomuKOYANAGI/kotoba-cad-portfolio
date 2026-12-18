@@ -35,3 +35,9 @@
 生成済みのモデルに対して、外部LLM（Groq）との対話で寸法の変更案を作り、利用者が確認・承認して反映できます。下図は模擬応答を使い、中央の箱の幅を70 mmから60 mm、高さを24 mmから18 mmに変更した再現例です。
 
 ![対話で中央の箱を小さくした編集前後。](before-after.png)
+
+## ソースコード
+
+アプリ本体のソースコードは [language_to_cad](language_to_cad/) にあります。日本語の注文から作図JSONを作る処理、Pythonによる検証、片持ち梁とロボットアームの設計計算、AutoCAD ActiveXでの作図、Groqとの連携、テストを含みます。使い方は [language_to_cad/README.md](language_to_cad/README.md) を参照してください。
+
+JSONの生成と検証はPython 3.10以上の標準ライブラリだけで動きます。DWG出力にはWindows版AutoCAD 2026とpywin32が必要です。Groqを使う機能では、APIキーを環境変数 `GROQ_API_KEY` に設定します。キーはリポジトリに含めていません。

@@ -1,0 +1,1163 @@
+{
+  "schema_version": 2,
+  "units": "mm",
+  "layers": {
+    "BASE": 8,
+    "UPRIGHT": 151,
+    "LINKS": 160,
+    "MOTORS": 8,
+    "PIN": 30,
+    "FASTENERS": 7,
+    "TOOL": 140
+  },
+  "operations": [
+    {
+      "id": "base_blank",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        7.0
+      ],
+      "radius": 75.0,
+      "height": 14
+    },
+    {
+      "id": "base_cutter_1",
+      "op": "cylinder",
+      "center": [
+        43.1335136523794,
+        43.13351365237939,
+        7.0
+      ],
+      "radius": 4.0,
+      "height": 16
+    },
+    {
+      "id": "base_cutter_2",
+      "op": "cylinder",
+      "center": [
+        -43.13351365237939,
+        43.1335136523794,
+        7.0
+      ],
+      "radius": 4.0,
+      "height": 16
+    },
+    {
+      "id": "base_cutter_3",
+      "op": "cylinder",
+      "center": [
+        -43.133513652379406,
+        -43.13351365237939,
+        7.0
+      ],
+      "radius": 4.0,
+      "height": 16
+    },
+    {
+      "id": "base_cutter_4",
+      "op": "cylinder",
+      "center": [
+        43.133513652379385,
+        -43.133513652379406,
+        7.0
+      ],
+      "radius": 4.0,
+      "height": 16
+    },
+    {
+      "id": "mounting_base",
+      "op": "difference",
+      "base": "base_blank",
+      "tools": [
+        "base_cutter_1",
+        "base_cutter_2",
+        "base_cutter_3",
+        "base_cutter_4"
+      ],
+      "layer": "BASE"
+    },
+    {
+      "id": "turntable",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        21.0
+      ],
+      "radius": 40,
+      "height": 14,
+      "layer": "MOTORS"
+    },
+    {
+      "id": "support_blank_1",
+      "op": "box",
+      "center": [
+        0,
+        -35,
+        49.0
+      ],
+      "size": [
+        46,
+        8,
+        98.0
+      ]
+    },
+    {
+      "id": "support_cutter_raw_1",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 7.15,
+      "height": 10
+    },
+    {
+      "id": "support_cutter_1",
+      "op": "instance",
+      "source": "support_cutter_raw_1",
+      "translation": [
+        0.0,
+        -35.0,
+        82.0
+      ],
+      "rotate_deg": [
+        90,
+        -0.0,
+        0
+      ]
+    },
+    {
+      "id": "support_part_1",
+      "op": "difference",
+      "base": "support_blank_1",
+      "tools": [
+        "support_cutter_1"
+      ]
+    },
+    {
+      "id": "shoulder_support_1",
+      "op": "instance",
+      "source": "support_part_1",
+      "translation": [
+        0.0,
+        0.0,
+        28.0
+      ],
+      "rotate_deg": [
+        0,
+        -0.0,
+        -12
+      ],
+      "layer": "UPRIGHT"
+    },
+    {
+      "id": "support_blank_2",
+      "op": "box",
+      "center": [
+        0,
+        35,
+        49.0
+      ],
+      "size": [
+        46,
+        8,
+        98.0
+      ]
+    },
+    {
+      "id": "support_cutter_raw_2",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 7.15,
+      "height": 10
+    },
+    {
+      "id": "support_cutter_2",
+      "op": "instance",
+      "source": "support_cutter_raw_2",
+      "translation": [
+        0.0,
+        35.0,
+        82.0
+      ],
+      "rotate_deg": [
+        90,
+        -0.0,
+        0
+      ]
+    },
+    {
+      "id": "support_part_2",
+      "op": "difference",
+      "base": "support_blank_2",
+      "tools": [
+        "support_cutter_2"
+      ]
+    },
+    {
+      "id": "shoulder_support_2",
+      "op": "instance",
+      "source": "support_part_2",
+      "translation": [
+        0.0,
+        0.0,
+        28.0
+      ],
+      "rotate_deg": [
+        0,
+        -0.0,
+        -12
+      ],
+      "layer": "UPRIGHT"
+    },
+    {
+      "id": "upper_blank",
+      "op": "box",
+      "center": [
+        87.5,
+        0,
+        0
+      ],
+      "size": [
+        203.3,
+        8,
+        28.3
+      ]
+    },
+    {
+      "id": "upper_cutter",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 7.15,
+      "height": 10
+    },
+    {
+      "id": "upper_bore_1",
+      "op": "instance",
+      "source": "upper_cutter",
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate_deg": [
+        90,
+        -0.0,
+        0
+      ]
+    },
+    {
+      "id": "upper_bore_2",
+      "op": "instance",
+      "source": "upper_cutter",
+      "translation": [
+        175.0,
+        0.0,
+        0.0
+      ],
+      "rotate_deg": [
+        90,
+        -0.0,
+        0
+      ]
+    },
+    {
+      "id": "upper_plate",
+      "op": "difference",
+      "base": "upper_blank",
+      "tools": [
+        "upper_bore_1",
+        "upper_bore_2"
+      ]
+    },
+    {
+      "id": "upper_side_1",
+      "op": "instance",
+      "source": "upper_plate",
+      "translation": [
+        -4.989880579626224,
+        -23.475542417611337,
+        110.0
+      ],
+      "rotate_deg": [
+        0,
+        -55,
+        -12
+      ],
+      "layer": "LINKS"
+    },
+    {
+      "id": "upper_side_2",
+      "op": "instance",
+      "source": "upper_plate",
+      "translation": [
+        4.989880579626224,
+        23.475542417611337,
+        110.0
+      ],
+      "rotate_deg": [
+        0,
+        -55,
+        -12
+      ],
+      "layer": "LINKS"
+    },
+    {
+      "id": "upper_brace_raw_1",
+      "op": "box",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        11,
+        40,
+        15
+      ]
+    },
+    {
+      "id": "upper_brace_1",
+      "op": "instance",
+      "source": "upper_brace_raw_1",
+      "translation": [
+        27.49107833765689,
+        -5.843409088053576,
+        150.1384501701606
+      ],
+      "rotate_deg": [
+        0,
+        -55,
+        -12
+      ],
+      "layer": "UPRIGHT"
+    },
+    {
+      "id": "upper_brace_raw_2",
+      "op": "box",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        11,
+        40,
+        15
+      ]
+    },
+    {
+      "id": "upper_brace_2",
+      "op": "instance",
+      "source": "upper_brace_raw_2",
+      "translation": [
+        70.691344296832,
+        -15.025909083566336,
+        213.21315758041297
+      ],
+      "rotate_deg": [
+        0,
+        -55,
+        -12
+      ],
+      "layer": "UPRIGHT"
+    },
+    {
+      "id": "forearm_blank",
+      "op": "box",
+      "center": [
+        70.0,
+        0,
+        0
+      ],
+      "size": [
+        168.3,
+        8,
+        28.3
+      ]
+    },
+    {
+      "id": "forearm_cutter",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 7.15,
+      "height": 10
+    },
+    {
+      "id": "forearm_bore_1",
+      "op": "instance",
+      "source": "forearm_cutter",
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate_deg": [
+        90,
+        -0.0,
+        0
+      ]
+    },
+    {
+      "id": "forearm_bore_2",
+      "op": "instance",
+      "source": "forearm_cutter",
+      "translation": [
+        140.0,
+        0.0,
+        0.0
+      ],
+      "rotate_deg": [
+        90,
+        -0.0,
+        0
+      ]
+    },
+    {
+      "id": "forearm_plate",
+      "op": "difference",
+      "base": "forearm_blank",
+      "tools": [
+        "forearm_bore_1",
+        "forearm_bore_2"
+      ]
+    },
+    {
+      "id": "forearm_side_1",
+      "op": "instance",
+      "source": "forearm_plate",
+      "translation": [
+        95.27165896304025,
+        -34.56338458189319,
+        253.35160775057358
+      ],
+      "rotate_deg": [
+        0,
+        18,
+        -12
+      ],
+      "layer": "LINKS"
+    },
+    {
+      "id": "forearm_side_2",
+      "op": "instance",
+      "source": "forearm_plate",
+      "translation": [
+        101.09318630593752,
+        -7.175251761346633,
+        253.35160775057358
+      ],
+      "rotate_deg": [
+        0,
+        18,
+        -12
+      ],
+      "layer": "LINKS"
+    },
+    {
+      "id": "forearm_brace_raw_1",
+      "op": "box",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        11,
+        20,
+        15
+      ]
+    },
+    {
+      "id": "forearm_brace_1",
+      "op": "instance",
+      "source": "forearm_brace_raw_1",
+      "translation": [
+        134.64914969788205,
+        -28.620560291573906,
+        241.23814157107563
+      ],
+      "rotate_deg": [
+        0,
+        18,
+        -12
+      ],
+      "layer": "UPRIGHT"
+    },
+    {
+      "id": "forearm_brace_raw_2",
+      "op": "box",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        11,
+        20,
+        15
+      ]
+    },
+    {
+      "id": "forearm_brace_2",
+      "op": "instance",
+      "source": "forearm_brace_raw_2",
+      "translation": [
+        191.95400651178556,
+        -40.80108362293018,
+        222.20269471757888
+      ],
+      "rotate_deg": [
+        0,
+        18,
+        -12
+      ],
+      "layer": "UPRIGHT"
+    },
+    {
+      "id": "shoulder_hub_blank",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 21,
+      "height": 34
+    },
+    {
+      "id": "shoulder_hub_cutter",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 7.15,
+      "height": 36
+    },
+    {
+      "id": "shoulder_hub_part",
+      "op": "difference",
+      "base": "shoulder_hub_blank",
+      "tools": [
+        "shoulder_hub_cutter"
+      ]
+    },
+    {
+      "id": "shoulder_motor",
+      "op": "instance",
+      "source": "shoulder_hub_part",
+      "translation": [
+        0.0,
+        0.0,
+        110.0
+      ],
+      "rotate_deg": [
+        90,
+        -55,
+        -12
+      ],
+      "layer": "MOTORS"
+    },
+    {
+      "id": "shoulder_pin_part",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 7.0,
+      "height": 82
+    },
+    {
+      "id": "shoulder_pin",
+      "op": "instance",
+      "source": "shoulder_pin_part",
+      "translation": [
+        0.0,
+        0.0,
+        110.0
+      ],
+      "rotate_deg": [
+        90,
+        -55,
+        -12
+      ],
+      "layer": "PIN"
+    },
+    {
+      "id": "shoulder_cap_part",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 10.0,
+      "height": 3
+    },
+    {
+      "id": "shoulder_cap_1",
+      "op": "instance",
+      "source": "shoulder_cap_part",
+      "translation": [
+        -8.836246859754771,
+        -41.57127303118674,
+        110.0
+      ],
+      "rotate_deg": [
+        90,
+        -55,
+        -12
+      ],
+      "layer": "FASTENERS"
+    },
+    {
+      "id": "shoulder_cap_2",
+      "op": "instance",
+      "source": "shoulder_cap_part",
+      "translation": [
+        8.836246859754771,
+        41.57127303118674,
+        110.0
+      ],
+      "rotate_deg": [
+        90,
+        -55,
+        -12
+      ],
+      "layer": "FASTENERS"
+    },
+    {
+      "id": "elbow_hub_blank",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 17,
+      "height": 20
+    },
+    {
+      "id": "elbow_hub_cutter",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 7.15,
+      "height": 22
+    },
+    {
+      "id": "elbow_hub_part",
+      "op": "difference",
+      "base": "elbow_hub_blank",
+      "tools": [
+        "elbow_hub_cutter"
+      ]
+    },
+    {
+      "id": "elbow_motor",
+      "op": "instance",
+      "source": "elbow_hub_part",
+      "translation": [
+        98.18242263448889,
+        -20.869318171619913,
+        253.35160775057358
+      ],
+      "rotate_deg": [
+        90,
+        18,
+        -12
+      ],
+      "layer": "MOTORS"
+    },
+    {
+      "id": "elbow_pin_part",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 7.0,
+      "height": 60
+    },
+    {
+      "id": "elbow_pin",
+      "op": "instance",
+      "source": "elbow_pin_part",
+      "translation": [
+        98.18242263448889,
+        -20.869318171619913,
+        253.35160775057358
+      ],
+      "rotate_deg": [
+        90,
+        18,
+        -12
+      ],
+      "layer": "PIN"
+    },
+    {
+      "id": "elbow_cap_part",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 10.0,
+      "height": 3
+    },
+    {
+      "id": "elbow_cap_1",
+      "op": "instance",
+      "source": "elbow_cap_part",
+      "translation": [
+        91.63320437372947,
+        -51.680967594734796,
+        253.35160775057358
+      ],
+      "rotate_deg": [
+        90,
+        18,
+        -12
+      ],
+      "layer": "FASTENERS"
+    },
+    {
+      "id": "elbow_cap_2",
+      "op": "instance",
+      "source": "elbow_cap_part",
+      "translation": [
+        104.7316408952483,
+        9.942331251494966,
+        253.35160775057358
+      ],
+      "rotate_deg": [
+        90,
+        18,
+        -12
+      ],
+      "layer": "FASTENERS"
+    },
+    {
+      "id": "wrist_hub_blank",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 13,
+      "height": 16
+    },
+    {
+      "id": "wrist_hub_cutter",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 7.15,
+      "height": 18
+    },
+    {
+      "id": "wrist_hub_part",
+      "op": "difference",
+      "base": "wrist_hub_blank",
+      "tools": [
+        "wrist_hub_cutter"
+      ]
+    },
+    {
+      "id": "wrist_motor",
+      "op": "instance",
+      "source": "wrist_hub_part",
+      "translation": [
+        228.4207335751787,
+        -48.552325742884165,
+        210.08922853808093
+      ],
+      "rotate_deg": [
+        90,
+        18.0,
+        -12
+      ],
+      "layer": "MOTORS"
+    },
+    {
+      "id": "wrist_pin_part",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 7.0,
+      "height": 38
+    },
+    {
+      "id": "wrist_pin",
+      "op": "instance",
+      "source": "wrist_pin_part",
+      "translation": [
+        228.4207335751787,
+        -48.552325742884165,
+        210.08922853808093
+      ],
+      "rotate_deg": [
+        90,
+        18.0,
+        -12
+      ],
+      "layer": "PIN"
+    },
+    {
+      "id": "wrist_cap_part",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 10.0,
+      "height": 3
+    },
+    {
+      "id": "wrist_cap_1",
+      "op": "instance",
+      "source": "wrist_cap_part",
+      "translation": [
+        224.15854391341463,
+        -68.60435155792717,
+        210.08922853808093
+      ],
+      "rotate_deg": [
+        90,
+        18.0,
+        -12
+      ],
+      "layer": "FASTENERS"
+    },
+    {
+      "id": "wrist_cap_2",
+      "op": "instance",
+      "source": "wrist_cap_part",
+      "translation": [
+        232.68292323694277,
+        -28.500299927841148,
+        210.08922853808093
+      ],
+      "rotate_deg": [
+        90,
+        18.0,
+        -12
+      ],
+      "layer": "FASTENERS"
+    },
+    {
+      "id": "jaw_part",
+      "op": "box",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "size": [
+        39,
+        9,
+        12
+      ]
+    },
+    {
+      "id": "gripper_bridge_blank",
+      "op": "box",
+      "center": [
+        20,
+        0,
+        0
+      ],
+      "size": [
+        18,
+        60,
+        19
+      ]
+    },
+    {
+      "id": "gripper_hub_relief_blank",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 13.2,
+      "height": 62
+    },
+    {
+      "id": "gripper_hub_relief",
+      "op": "instance",
+      "source": "gripper_hub_relief_blank",
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotate_deg": [
+        90,
+        -0.0,
+        0
+      ]
+    },
+    {
+      "id": "forearm_relief_1",
+      "op": "box",
+      "center": [
+        7.075,
+        -14,
+        0
+      ],
+      "size": [
+        14.65,
+        8.4,
+        28.7
+      ]
+    },
+    {
+      "id": "forearm_relief_2",
+      "op": "box",
+      "center": [
+        7.075,
+        14,
+        0
+      ],
+      "size": [
+        14.65,
+        8.4,
+        28.7
+      ]
+    },
+    {
+      "id": "gripper_bridge_part",
+      "op": "difference",
+      "base": "gripper_bridge_blank",
+      "tools": [
+        "gripper_hub_relief",
+        "forearm_relief_1",
+        "forearm_relief_2"
+      ]
+    },
+    {
+      "id": "gripper_bridge",
+      "op": "instance",
+      "source": "gripper_bridge_part",
+      "translation": [
+        228.4207335751787,
+        -48.552325742884165,
+        210.08922853808093
+      ],
+      "rotate_deg": [
+        0,
+        18.0,
+        -12
+      ],
+      "layer": "TOOL"
+    },
+    {
+      "id": "gripper_jaw_1",
+      "op": "instance",
+      "source": "jaw_part",
+      "translation": [
+        269.90055099032116,
+        -75.26009352148517,
+        195.10190431089597
+      ],
+      "rotate_deg": [
+        0,
+        18.0,
+        -12
+      ],
+      "layer": "TOOL"
+    },
+    {
+      "id": "gripper_jaw_2",
+      "op": "instance",
+      "source": "jaw_part",
+      "translation": [
+        277.17746016894273,
+        -41.02492749580197,
+        195.10190431089597
+      ],
+      "rotate_deg": [
+        0,
+        18.0,
+        -12
+      ],
+      "layer": "TOOL"
+    },
+    {
+      "id": "gripper_fastener_part_1",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 2,
+      "height": 3
+    },
+    {
+      "id": "gripper_fastener_1",
+      "op": "instance",
+      "source": "gripper_fastener_part_1",
+      "translation": [
+        247.6429321749435,
+        -70.52909059512649,
+        214.06149333545372
+      ],
+      "rotate_deg": [
+        0,
+        18.0,
+        -12
+      ],
+      "layer": "FASTENERS"
+    },
+    {
+      "id": "gripper_fastener_part_2",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 2,
+      "height": 3
+    },
+    {
+      "id": "gripper_fastener_2",
+      "op": "instance",
+      "source": "gripper_fastener_part_2",
+      "translation": [
+        252.29430042282527,
+        -71.51776943695737,
+        212.516408363579
+      ],
+      "rotate_deg": [
+        0,
+        18.0,
+        -12
+      ],
+      "layer": "FASTENERS"
+    },
+    {
+      "id": "gripper_fastener_part_3",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 2,
+      "height": 3
+    },
+    {
+      "id": "gripper_fastener_3",
+      "op": "instance",
+      "source": "gripper_fastener_part_3",
+      "translation": [
+        254.91984135356506,
+        -36.29392456944329,
+        214.06149333545372
+      ],
+      "rotate_deg": [
+        0,
+        18.0,
+        -12
+      ],
+      "layer": "FASTENERS"
+    },
+    {
+      "id": "gripper_fastener_part_4",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 2,
+      "height": 3
+    },
+    {
+      "id": "gripper_fastener_4",
+      "op": "instance",
+      "source": "gripper_fastener_part_4",
+      "translation": [
+        259.57120960144687,
+        -37.28260341127416,
+        212.516408363579
+      ],
+      "rotate_deg": [
+        0,
+        18.0,
+        -12
+      ],
+      "layer": "FASTENERS"
+    }
+  ],
+  "outputs": [
+    "mounting_base",
+    "turntable",
+    "shoulder_support_1",
+    "shoulder_support_2",
+    "upper_side_1",
+    "upper_side_2",
+    "upper_brace_1",
+    "upper_brace_2",
+    "forearm_side_1",
+    "forearm_side_2",
+    "forearm_brace_1",
+    "forearm_brace_2",
+    "shoulder_motor",
+    "shoulder_pin",
+    "shoulder_cap_1",
+    "shoulder_cap_2",
+    "elbow_motor",
+    "elbow_pin",
+    "elbow_cap_1",
+    "elbow_cap_2",
+    "wrist_motor",
+    "wrist_pin",
+    "wrist_cap_1",
+    "wrist_cap_2",
+    "gripper_bridge",
+    "gripper_jaw_1",
+    "gripper_jaw_2",
+    "gripper_fastener_1",
+    "gripper_fastener_2",
+    "gripper_fastener_3",
+    "gripper_fastener_4"
+  ]
+}

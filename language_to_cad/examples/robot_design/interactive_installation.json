@@ -1,0 +1,9 @@
+{
+  "task_version": 1,
+  "fixture": {"mounting_pcd_mm": 122, "hole_diameter_mm": 8},
+  "joint_limits_deg": {"base": [-90, 90], "shoulder": [-60, 85], "elbow": [-130, 100]},
+  "design_factor": 1.5,
+  "max_step_deg": 5,
+  "keep_outs": [{"id": "divider", "min_mm": [235, -16, 0], "max_mm": [325, 16, 210]}],
+  "overhead_clearance_mm": 65
+}

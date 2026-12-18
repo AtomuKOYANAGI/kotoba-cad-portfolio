@@ -1,0 +1,5 @@
+# AutoCAD Mechanical 2026を起動して図面を開き、--active-drawing で実行する。
+呼出 {"対象":"アプリ","メソッド":"拡張機能を取得","引数":["AcadmAuto.AcadmApplication"],"結果":"mechanical"}
+呼出 {"対象":"mechanical","メソッド":"DocumentFromHost","ライブラリ":"AcadmAuto","引数":[{"$ref":"document"}],"結果":"mechanical_document"}
+呼出 {"対象":"アプリ","メソッド":"拡張機能を取得","引数":["SymBBAuto.McadSymbolBBMgr"],"結果":"symbol_manager"}
+型確認 {"対象":"symbol_manager","メンバー":"BOMMgr","結果":"bom_signature"}

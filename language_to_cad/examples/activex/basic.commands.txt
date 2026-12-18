@@ -1,0 +1,6 @@
+# WindowsのAutoCAD 2026で、円と線分を作り、外接ボックスを読み取る。
+呼出 {"対象":"モデル空間","メソッド":"円を追加","引数":[{"$variant":"ARRAY|R8","value":[30,25,0]},15],"結果":"circle"}
+設定 {"対象":"circle","プロパティ":"Color","引数":[1]}
+呼出 {"対象":"モデル空間","メソッド":"線分を追加","引数":[{"$variant":"ARRAY|R8","value":[0,0,0]},{"$variant":"ARRAY|R8","value":[60,50,0]}],"結果":"line"}
+呼出 {"対象":"circle","メソッド":"外接ボックス","引数":[{"$variant":"BYREF|VARIANT","value":null,"out":"minimum"},{"$variant":"BYREF|VARIANT","value":null,"out":"maximum"}]}
+呼出 {"対象":"アプリ","メソッド":"全体表示"}

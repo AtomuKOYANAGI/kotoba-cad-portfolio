@@ -1,0 +1,75 @@
+{
+  "schema_version": 2,
+  "units": "mm",
+  "layers": {
+    "BODY": 151
+  },
+  "operations": [
+    {
+      "op": "extrude",
+      "id": "blank",
+      "profile": [
+        [
+          0,
+          0
+        ],
+        [
+          70,
+          0
+        ],
+        [
+          70,
+          14
+        ],
+        [
+          16,
+          14
+        ],
+        [
+          16,
+          60
+        ],
+        [
+          0,
+          60
+        ]
+      ],
+      "height": 10
+    },
+    {
+      "op": "cylinder",
+      "id": "cut_a",
+      "center": [
+        8,
+        42,
+        5
+      ],
+      "radius": 3,
+      "height": 12
+    },
+    {
+      "op": "cylinder",
+      "id": "cut_b",
+      "center": [
+        50,
+        7,
+        5
+      ],
+      "radius": 3,
+      "height": 12
+    },
+    {
+      "op": "difference",
+      "id": "bracket",
+      "base": "blank",
+      "tools": [
+        "cut_a",
+        "cut_b"
+      ],
+      "layer": "BODY"
+    }
+  ],
+  "outputs": [
+    "bracket"
+  ]
+}

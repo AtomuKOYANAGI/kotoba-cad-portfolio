@@ -1,0 +1,17 @@
+{
+  "catalog_version": 1,
+  "hardware_density_kg_m3": 7850,
+  "mounts": [
+    {"id": "DEMO-MOUNT-MATCH", "diameter_mm": 150, "thickness_mm": 14, "mounting_pcd_mm": 122, "hole_diameter_mm": 8, "shoulder_height_mm": 110},
+    {"id": "DEMO-MOUNT-OTHER", "diameter_mm": 160, "thickness_mm": 12, "mounting_pcd_mm": 130, "hole_diameter_mm": 8, "shoulder_height_mm": 110}
+  ],
+  "link_sets": [
+    {"id": "DEMO-PLATES-SLIM", "thickness_mm": 6, "shaft_mm": 12, "density_kg_m3": 7850, "allow_bending_mpa": 120, "upper_lengths_mm": [150, 175], "forearm_lengths_mm": [135]},
+    {"id": "DEMO-PLATES-THICK", "thickness_mm": 8, "shaft_mm": 14, "density_kg_m3": 7850, "allow_bending_mpa": 120, "upper_lengths_mm": [185], "forearm_lengths_mm": [145]}
+  ],
+  "joint_sets": [
+    {"id": "DEMO-JOINTS-LOW", "shaft_mm": 12, "shoulder_hold_nm": 3, "elbow_hold_nm": 3, "shoulder_drive_kg": 0.20, "elbow_drive_kg": 0.16},
+    {"id": "DEMO-JOINTS-LIGHT", "shaft_mm": 12, "shoulder_hold_nm": 12, "elbow_hold_nm": 8, "shoulder_drive_kg": 0.30, "elbow_drive_kg": 0.22},
+    {"id": "DEMO-JOINTS-LARGE", "shaft_mm": 14, "shoulder_hold_nm": 20, "elbow_hold_nm": 12, "shoulder_drive_kg": 0.45, "elbow_drive_kg": 0.30}
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "catalog_version": 1,
+  "workflows": [
+    {
+      "id": "rectangular_cantilever",
+      "label_ja": "矩形断面の片持ち梁",
+      "design_command": "beam-design",
+      "order_command": "beam-order",
+      "objective": "min_mass_on_specified_dimension_grid",
+      "assumptions": ["一定の中実矩形断面", "均質・等方・線形弾性", "片端完全固定", "静的な横荷重", "微小変形"],
+      "load_cases": {
+        "tip_point": {
+          "label_ja": "自由端の集中荷重・先端集中荷重・点荷重",
+          "load_value": "total_force_n",
+          "root_moment_factor": "1",
+          "bending_divisor": "3",
+          "shear_divisor": "1"
+        },
+        "uniform_full_span": {
+          "label_ja": "全長の等分布荷重・一様分布荷重",
+          "load_value": "total_force_n",
+          "root_moment_factor": "0.5",
+          "bending_divisor": "8",
+          "shear_divisor": "2"
+        }
+      },
+      "models": [
+        {
+          "id": "euler_bernoulli",
+          "use": "bending_deflection_reference",
+          "formulas": ["I = b*h^3/12", "delta_b = F*L^3/(bending_divisor*E*I)", "sigma_b = root_moment_factor*F*L*h/(2*I)"],
+          "source": "https://courses.grainger.illinois.edu/tam251/fa2017/BeamDeflectionTables.pdf"
+        },
+        {
+          "id": "timoshenko_cowper",
+          "use": "screening_and_constraint_evaluation",
+          "formulas": ["A = b*h", "G = E/(2*(1+nu))", "k = 10*(1+nu)/(12+11*nu)", "delta_s = F*L/(shear_divisor*k*G*A)", "delta_tip = delta_b+delta_s"],
+          "sources": ["https://doi.org/10.1115/1.3625046", "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030651/"]
+        }
+      ],
+      "screening_policy": {
+        "minimum_span_over_max_section_dimension": 10,
+        "maximum_tip_deflection_over_span": 0.01,
+        "note_ja": "本実装の予備設計に用いる判定境界。適用範囲外の候補は別解析が必要。根元の応力は公称曲げ応力。",
+        "beam_assumptions_source": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/71034688fba0ff26d25653a4bd236a4a_MIT2_080JF13_Lecture2.pdf"
+      },
+      "section_comparison": {
+        "id": "rectangular_section_comparison",
+        "label_ja": "中実矩形と矩形中空の片持ち梁断面比較",
+        "wall_thickness_mm": [1, 2, 3, 4, 5],
+        "hollow_model": {
+          "id": "rectangular_hollow_effective_shear_area",
+          "formulas": [
+            "bi = b - 2*t; hi = h - 2*t",
+            "A = b*h - bi*hi",
+            "I = (b*h^3 - bi*hi^3)/12",
+            "As_z = A*h/(b+h)",
+            "G = E/(2*(1+nu))",
+            "delta_s = F*L/(shear_divisor*G*As_z)"
+          ],
+          "source": "https://help.scia.net/19.1/cs/pvt/csscharacteristicstb/rectangular_hollow_section.htm"
+        },
+        "assumptions": ["一定の中実矩形断面または均一肉厚の矩形中空断面", "中空断面は角丸を省いた理想断面"],
+        "excluded_checks": ["局部座屈", "固定部の詳細", "荷重導入部の局所応力", "ねじり"],
+        "drawing": {"outer_operation": "box", "inner_operation": "box", "cutting_operation": "difference"}
+      },
+      "stock_selection": {
+        "id": "cantilever_stock_selection",
+        "label_ja": "取り付け空間と周辺部品を考慮した片持ち梁の在庫断面選定",
+        "objective": "min_mass_from_eligible_stock",
+        "families": {
+          "solid_rectangular": {
+            "label_ja": "中実矩形", "dimensions_mm": ["width_mm", "height_mm"],
+            "model_id": "timoshenko_cowper", "autocad_methods": ["AddBox"]
+          },
+          "rectangular_hollow": {
+            "label_ja": "矩形中空", "dimensions_mm": ["width_mm", "height_mm", "wall_thickness_mm"],
+            "model_id": "rectangular_hollow_effective_shear_area", "autocad_methods": ["AddBox", "Boolean"]
+          },
+          "circular_hollow": {
+            "label_ja": "円形中空・円管", "dimensions_mm": ["outer_diameter_mm", "wall_thickness_mm"],
+            "model_id": "annular_hutchinson", "poisson_ratio_policy": "0 <= nu < 0.5", "autocad_methods": ["AddCylinder", "Boolean", "Rotate3D", "Move"],
+            "model": {
+              "formulas": ["A = pi*(Ro^2-Ri^2)", "I = pi*(Ro^4-Ri^4)/4", "As = k_Hutchinson*A"],
+              "sources": ["https://doi.org/10.1115/1.1349417", "https://etd.lib.metu.edu.tr/upload/12613602/index.pdf"],
+              "autocad_source": "https://help.autodesk.com/cloudhelp/2026/JPN/AutoCAD-ActiveX-Reference/files/GUID-5ED77A58-6AC2-4EF1-8E31-97F4889D3973.htm"
+            }
+          }
+        },
+        "inputs": ["profiles", "envelope_mm", "min_wall_thickness_mm", "keep_outs"],
+        "assumptions": [
+          "梁は世界座標のX方向、固定端の断面中心は原点。障害物は軸平行の直方体。体積が重なる場合に干渉と判定。",
+          "断面は公称寸法の一定断面。矩形中空の角丸は省略。片端完全固定・静的横荷重・微小変形。",
+          "注文の幅・高さ範囲内で、在庫表に列挙した寸法だけを候補にする。"
+        ],
+        "excluded_checks": ["局部座屈", "固定部の詳細", "荷重導入部の局所応力", "ねじり", "加工代・寸法公差", "組立時の経路と可動域"]
+      },
+      "drawing": {"schema_version": 2, "operation": "box", "axes": ["length_x", "width_y", "height_z"]}
+    }
+  ]
+}

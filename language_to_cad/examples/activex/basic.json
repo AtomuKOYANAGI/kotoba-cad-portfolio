@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "steps": [
+    {
+      "op": "call",
+      "target": "model_space",
+      "member": "AddCircle",
+      "args": [
+        {
+          "$variant": "ARRAY|R8",
+          "value": [
+            30,
+            25,
+            0
+          ]
+        },
+        15
+      ],
+      "result": "circle"
+    },
+    {
+      "op": "put",
+      "target": "circle",
+      "member": "Color",
+      "args": [
+        1
+      ]
+    },
+    {
+      "op": "call",
+      "target": "model_space",
+      "member": "AddLine",
+      "args": [
+        {
+          "$variant": "ARRAY|R8",
+          "value": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "$variant": "ARRAY|R8",
+          "value": [
+            60,
+            50,
+            0
+          ]
+        }
+      ],
+      "result": "line"
+    },
+    {
+      "op": "call",
+      "target": "circle",
+      "member": "GetBoundingBox",
+      "args": [
+        {
+          "$variant": "BYREF|VARIANT",
+          "value": null,
+          "out": "minimum"
+        },
+        {
+          "$variant": "BYREF|VARIANT",
+          "value": null,
+          "out": "maximum"
+        }
+      ]
+    },
+    {
+      "op": "call",
+      "target": "app",
+      "member": "ZoomExtents"
+    }
+  ]
+}

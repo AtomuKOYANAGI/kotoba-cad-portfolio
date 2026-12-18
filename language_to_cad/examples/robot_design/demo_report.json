@@ -1,0 +1,1111 @@
+{
+  "workflow": "catalog_3r_pick_and_place",
+  "status": "feasible_in_checked_catalog",
+  "input": {
+    "pick_mm": [
+      260.0,
+      -120.0,
+      170.0
+    ],
+    "place_mm": [
+      260.0,
+      120.0,
+      170.0
+    ],
+    "payload": {
+      "mass_kg": 0.5,
+      "size_mm": [
+        30.0,
+        26.0,
+        20.0
+      ]
+    },
+    "fixture": {
+      "mounting_pcd_mm": 122.0,
+      "hole_diameter_mm": 8.0
+    },
+    "waypoint_options_mm": [],
+    "overhead_clearance_mm": 65.0,
+    "keep_outs": [
+      {
+        "id": "divider",
+        "min_mm": [
+          235.0,
+          -16.0,
+          0.0
+        ],
+        "max_mm": [
+          325.0,
+          16.0,
+          210.0
+        ]
+      }
+    ],
+    "joint_limits_deg": {
+      "base": [
+        -90.0,
+        90.0
+      ],
+      "shoulder": [
+        -60.0,
+        85.0
+      ],
+      "elbow": [
+        -130.0,
+        100.0
+      ]
+    },
+    "design_factor": 1.5
+  },
+  "selection_rule": "minimum_arm_mass_then_joint_travel",
+  "checks": {
+    "collision": "B-rep positive intersection volume at sampled poses",
+    "collision_volume_tolerance_mm3": 0.001,
+    "max_sample_step_deg": 5.0,
+    "strength": "gravity-only holding torque and nominal two-plate net-section bending",
+    "torque_between_samples": "upper bound from the gravity moment coefficients"
+  },
+  "scope": [
+    "固定3軸、搬送中の荷物は工具座標に固定",
+    "工具中心の位置を指定、工具姿勢は逆運動学の解に従う",
+    "候補経由点と関節角補間を使用",
+    "把持保持・接合部の強度・加減速・疲労・製造公差は未評価"
+  ],
+  "route_options": [
+    {
+      "kind": "direct",
+      "tool_waypoints_mm": [
+        [
+          260.0,
+          -120.0,
+          170.0
+        ],
+        [
+          260.0,
+          120.0,
+          170.0
+        ]
+      ]
+    },
+    {
+      "kind": "above_obstacles",
+      "tool_waypoints_mm": [
+        [
+          260.0,
+          -120.0,
+          170.0
+        ],
+        [
+          260.0,
+          -120.0,
+          275.0
+        ],
+        [
+          260.0,
+          120.0,
+          275.0
+        ],
+        [
+          260.0,
+          120.0,
+          170.0
+        ]
+      ]
+    }
+  ],
+  "candidate_count": 18,
+  "passing_candidate_count": 3,
+  "candidates": [
+    {
+      "mount_id": "DEMO-MOUNT-MATCH",
+      "link_set_id": "DEMO-PLATES-SLIM",
+      "joint_set_id": "DEMO-JOINTS-LOW",
+      "upper_length_mm": 150.0,
+      "forearm_length_mm": 135.0,
+      "plate_thickness_mm": 6.0,
+      "shaft_mm": 12.0,
+      "arm_mass_kg": 4.662214672204034,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "holding_torque_exceeded",
+          "joint": "shoulder",
+          "required_nm": 5.371502896210901,
+          "rating_nm": 3.0,
+          "joint_angles_deg": [
+            -24.77514056883192,
+            -28.5167585532362,
+            68.93307845030171
+          ]
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-MATCH",
+      "link_set_id": "DEMO-PLATES-SLIM",
+      "joint_set_id": "DEMO-JOINTS-LOW",
+      "upper_length_mm": 175.0,
+      "forearm_length_mm": 135.0,
+      "plate_thickness_mm": 6.0,
+      "shaft_mm": 12.0,
+      "arm_mass_kg": 4.724151172204034,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "holding_torque_exceeded",
+          "joint": "shoulder",
+          "required_nm": 5.666259329069024,
+          "rating_nm": 3.0,
+          "joint_angles_deg": [
+            -24.77514056883192,
+            -31.06380556270193,
+            78.82823730446061
+          ]
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-MATCH",
+      "link_set_id": "DEMO-PLATES-SLIM",
+      "joint_set_id": "DEMO-JOINTS-LIGHT",
+      "upper_length_mm": 150.0,
+      "forearm_length_mm": 135.0,
+      "plate_thickness_mm": 6.0,
+      "shaft_mm": 12.0,
+      "arm_mass_kg": 4.822214672204033,
+      "status": "pass",
+      "joint_travel_deg": 107.84794765831622,
+      "waypoint_option": 1,
+      "route_kind": "above_obstacles",
+      "rejected_path_examples": [
+        {
+          "reason": "keep_out_interference",
+          "parts": [
+            "gripper_bridge",
+            "keep_out:divider"
+          ],
+          "common_volume_mm3": 808.427895,
+          "joint_angles_deg": [
+            -9.910056227532767,
+            -28.5167585532362,
+            68.93307845030171
+          ]
+        },
+        {
+          "reason": "keep_out_interference",
+          "parts": [
+            "forearm_side_2",
+            "keep_out:divider"
+          ],
+          "common_volume_mm3": 325.19635,
+          "joint_angles_deg": [
+            -4.955028113766385,
+            5.865860946575339,
+            41.63527760248958
+          ]
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-MATCH",
+      "link_set_id": "DEMO-PLATES-SLIM",
+      "joint_set_id": "DEMO-JOINTS-LIGHT",
+      "upper_length_mm": 175.0,
+      "forearm_length_mm": 135.0,
+      "plate_thickness_mm": 6.0,
+      "shaft_mm": 12.0,
+      "arm_mass_kg": 4.8841511722040325,
+      "status": "pass",
+      "joint_travel_deg": 104.12460132708784,
+      "waypoint_option": 1,
+      "route_kind": "above_obstacles",
+      "rejected_path_examples": [
+        {
+          "reason": "keep_out_interference",
+          "parts": [
+            "gripper_bridge",
+            "keep_out:divider"
+          ],
+          "common_volume_mm3": 572.630074,
+          "joint_angles_deg": [
+            -9.910056227532767,
+            -31.06380556270193,
+            78.82823730446061
+          ]
+        },
+        {
+          "reason": "keep_out_interference",
+          "parts": [
+            "forearm_side_2",
+            "keep_out:divider"
+          ],
+          "common_volume_mm3": 140.85982,
+          "joint_angles_deg": [
+            -7.742231427759975,
+            25.23947900693905,
+            -24.633824157643943
+          ]
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-MATCH",
+      "link_set_id": "DEMO-PLATES-SLIM",
+      "joint_set_id": "DEMO-JOINTS-LARGE",
+      "upper_length_mm": 150.0,
+      "forearm_length_mm": 135.0,
+      "plate_thickness_mm": 6.0,
+      "shaft_mm": 14.0,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "joint_bore_mismatch"
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-MATCH",
+      "link_set_id": "DEMO-PLATES-SLIM",
+      "joint_set_id": "DEMO-JOINTS-LARGE",
+      "upper_length_mm": 175.0,
+      "forearm_length_mm": 135.0,
+      "plate_thickness_mm": 6.0,
+      "shaft_mm": 14.0,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "joint_bore_mismatch"
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-MATCH",
+      "link_set_id": "DEMO-PLATES-THICK",
+      "joint_set_id": "DEMO-JOINTS-LOW",
+      "upper_length_mm": 185.0,
+      "forearm_length_mm": 145.0,
+      "plate_thickness_mm": 8.0,
+      "shaft_mm": 12.0,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "joint_bore_mismatch"
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-MATCH",
+      "link_set_id": "DEMO-PLATES-THICK",
+      "joint_set_id": "DEMO-JOINTS-LIGHT",
+      "upper_length_mm": 185.0,
+      "forearm_length_mm": 145.0,
+      "plate_thickness_mm": 8.0,
+      "shaft_mm": 12.0,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "joint_bore_mismatch"
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-MATCH",
+      "link_set_id": "DEMO-PLATES-THICK",
+      "joint_set_id": "DEMO-JOINTS-LARGE",
+      "upper_length_mm": 185.0,
+      "forearm_length_mm": 145.0,
+      "plate_thickness_mm": 8.0,
+      "shaft_mm": 14.0,
+      "arm_mass_kg": 5.738254262256853,
+      "status": "pass",
+      "joint_travel_deg": 101.46461062406433,
+      "waypoint_option": 1,
+      "route_kind": "above_obstacles",
+      "rejected_path_examples": [
+        {
+          "reason": "keep_out_interference",
+          "parts": [
+            "gripper_bridge",
+            "keep_out:divider"
+          ],
+          "common_volume_mm3": 466.144769,
+          "joint_angles_deg": [
+            -9.910056227532767,
+            -34.70998844572594,
+            85.62933107854523
+          ]
+        },
+        {
+          "reason": "keep_out_interference",
+          "parts": [
+            "forearm_side_2",
+            "keep_out:divider"
+          ],
+          "common_volume_mm3": 427.715824,
+          "joint_angles_deg": [
+            -7.786472750204318,
+            26.46202530700461,
+            -26.912075481828502
+          ]
+        },
+        {
+          "reason": "keep_out_interference",
+          "parts": [
+            "forearm_side_1",
+            "keep_out:divider"
+          ],
+          "common_volume_mm3": 5.191512,
+          "joint_angles_deg": [
+            5.308958693321127,
+            22.092899003916344,
+            14.553233896317565
+          ]
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-OTHER",
+      "link_set_id": "DEMO-PLATES-SLIM",
+      "joint_set_id": "DEMO-JOINTS-LOW",
+      "upper_length_mm": 150.0,
+      "forearm_length_mm": 135.0,
+      "plate_thickness_mm": 6.0,
+      "shaft_mm": 12.0,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "mounting_pattern_mismatch"
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-OTHER",
+      "link_set_id": "DEMO-PLATES-SLIM",
+      "joint_set_id": "DEMO-JOINTS-LOW",
+      "upper_length_mm": 175.0,
+      "forearm_length_mm": 135.0,
+      "plate_thickness_mm": 6.0,
+      "shaft_mm": 12.0,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "mounting_pattern_mismatch"
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-OTHER",
+      "link_set_id": "DEMO-PLATES-SLIM",
+      "joint_set_id": "DEMO-JOINTS-LIGHT",
+      "upper_length_mm": 150.0,
+      "forearm_length_mm": 135.0,
+      "plate_thickness_mm": 6.0,
+      "shaft_mm": 12.0,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "mounting_pattern_mismatch"
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-OTHER",
+      "link_set_id": "DEMO-PLATES-SLIM",
+      "joint_set_id": "DEMO-JOINTS-LIGHT",
+      "upper_length_mm": 175.0,
+      "forearm_length_mm": 135.0,
+      "plate_thickness_mm": 6.0,
+      "shaft_mm": 12.0,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "mounting_pattern_mismatch"
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-OTHER",
+      "link_set_id": "DEMO-PLATES-SLIM",
+      "joint_set_id": "DEMO-JOINTS-LARGE",
+      "upper_length_mm": 150.0,
+      "forearm_length_mm": 135.0,
+      "plate_thickness_mm": 6.0,
+      "shaft_mm": 14.0,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "mounting_pattern_mismatch"
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-OTHER",
+      "link_set_id": "DEMO-PLATES-SLIM",
+      "joint_set_id": "DEMO-JOINTS-LARGE",
+      "upper_length_mm": 175.0,
+      "forearm_length_mm": 135.0,
+      "plate_thickness_mm": 6.0,
+      "shaft_mm": 14.0,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "mounting_pattern_mismatch"
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-OTHER",
+      "link_set_id": "DEMO-PLATES-THICK",
+      "joint_set_id": "DEMO-JOINTS-LOW",
+      "upper_length_mm": 185.0,
+      "forearm_length_mm": 145.0,
+      "plate_thickness_mm": 8.0,
+      "shaft_mm": 12.0,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "mounting_pattern_mismatch"
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-OTHER",
+      "link_set_id": "DEMO-PLATES-THICK",
+      "joint_set_id": "DEMO-JOINTS-LIGHT",
+      "upper_length_mm": 185.0,
+      "forearm_length_mm": 145.0,
+      "plate_thickness_mm": 8.0,
+      "shaft_mm": 12.0,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "mounting_pattern_mismatch"
+        }
+      ]
+    },
+    {
+      "mount_id": "DEMO-MOUNT-OTHER",
+      "link_set_id": "DEMO-PLATES-THICK",
+      "joint_set_id": "DEMO-JOINTS-LARGE",
+      "upper_length_mm": 185.0,
+      "forearm_length_mm": 145.0,
+      "plate_thickness_mm": 8.0,
+      "shaft_mm": 14.0,
+      "status": "rejected",
+      "reasons": [
+        {
+          "reason": "mounting_pattern_mismatch"
+        }
+      ]
+    }
+  ],
+  "selected": {
+    "mount_id": "DEMO-MOUNT-MATCH",
+    "link_set_id": "DEMO-PLATES-SLIM",
+    "joint_set_id": "DEMO-JOINTS-LIGHT",
+    "upper_length_mm": 150.0,
+    "forearm_length_mm": 135.0,
+    "plate_thickness_mm": 6.0,
+    "shaft_mm": 12.0,
+    "arm_mass_kg": 4.822214672204033,
+    "status": "pass",
+    "joint_travel_deg": 107.84794765831622,
+    "waypoint_option": 1,
+    "route_kind": "above_obstacles",
+    "rejected_path_examples": [
+      {
+        "reason": "keep_out_interference",
+        "parts": [
+          "gripper_bridge",
+          "keep_out:divider"
+        ],
+        "common_volume_mm3": 808.427895,
+        "joint_angles_deg": [
+          -9.910056227532767,
+          -28.5167585532362,
+          68.93307845030171
+        ]
+      },
+      {
+        "reason": "keep_out_interference",
+        "parts": [
+          "forearm_side_2",
+          "keep_out:divider"
+        ],
+        "common_volume_mm3": 325.19635,
+        "joint_angles_deg": [
+          -4.955028113766385,
+          5.865860946575339,
+          41.63527760248958
+        ]
+      }
+    ]
+  },
+  "path": {
+    "route_kind": "above_obstacles",
+    "waypoint_option": 1,
+    "required_tool_waypoints_mm": [
+      [
+        260.0,
+        -120.0,
+        170.0
+      ],
+      [
+        260.0,
+        -120.0,
+        275.0
+      ],
+      [
+        260.0,
+        120.0,
+        275.0
+      ],
+      [
+        260.0,
+        120.0,
+        170.0
+      ]
+    ],
+    "total_joint_travel_deg": 107.84794765831622,
+    "static_loads": {
+      "shoulder": {
+        "gravity_torque_upper_bound_nm": 3.4241146786431513,
+        "factor_applied_torque_nm": 5.136172017964727,
+        "holding_rating_nm": 12.0,
+        "factor_applied_nominal_bending_mpa": 4.135839758063471,
+        "bending_limit_mpa": 120.0
+      },
+      "elbow": {
+        "gravity_torque_upper_bound_nm": 1.8326345458520106,
+        "factor_applied_torque_nm": 2.748951818778016,
+        "holding_rating_nm": 8.0,
+        "factor_applied_nominal_bending_mpa": 2.2135598623521586,
+        "bending_limit_mpa": 120.0
+      }
+    },
+    "samples": [
+      {
+        "joint_angles_deg": [
+          -24.77514056883192,
+          52.18462867680904,
+          -68.93307845030171
+        ],
+        "tool_center_mm": [
+          260.0,
+          -120.0,
+          169.9999999999999
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.3029802515211477,
+          1.6847150453343518
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          -24.77514056883192,
+          52.49313407889472,
+          -64.38344497566635
+        ],
+        "tool_center_mm": [
+          263.28359222145707,
+          -121.51550410221095,
+          187.1661996151819
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.328602646092888,
+          1.7215879275235726
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          -24.77514056883192,
+          52.80163948098039,
+          -59.833811501031
+        ],
+        "tool_center_mm": [
+          265.2688635338768,
+          -122.43178316948162,
+          204.62947345666265
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.3418086241410085,
+          1.746090983873205
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          -24.77514056883192,
+          53.11014488306607,
+          -55.284178026395644
+        ],
+        "tool_center_mm": [
+          265.93737796406117,
+          -122.74032829110516,
+          222.26785238901107
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.3424224556487796,
+          1.7580481568408284
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          -24.77514056883192,
+          53.41865028515175,
+          -50.734544551760294
+        ],
+        "tool_center_mm": [
+          265.2801435195699,
+          -122.43698931672455,
+          239.95808433560603
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.330358555691138,
+          1.7573735326344253
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          -24.77514056883192,
+          53.72715568723742,
+          -46.18491107712494
+        ],
+        "tool_center_mm": [
+          263.2976769187542,
+          -121.52200473173271,
+          257.5765197593655
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.3056221017265637,
+          1.744071958513789
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          -24.77514056883192,
+          54.0356610893231,
+          -41.63527760248958
+        ],
+        "tool_center_mm": [
+          259.99999999999994,
+          -119.99999999999997,
+          275.00000000000006
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.268308998759328,
+          1.7182390079623493
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          -19.820112455065534,
+          54.0356610893231,
+          -41.63527760248958
+        ],
+        "tool_center_mm": [
+          269.3931835436853,
+          -97.09434927017242,
+          275.00000000000006
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.268308998759328,
+          1.7182390079623493
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          -14.865084341299152,
+          54.0356610893231,
+          -41.63527760248958
+        ],
+        "tool_center_mm": [
+          276.77281489823827,
+          -73.46297661615358,
+          275.00000000000006
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.268308998759328,
+          1.7182390079623493
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          -9.910056227532767,
+          54.0356610893231,
+          -41.63527760248958
+        ],
+        "tool_center_mm": [
+          282.0837357531421,
+          -49.282512350239266,
+          275.00000000000006
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.268308998759328,
+          1.7182390079623493
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          -4.955028113766385,
+          54.0356610893231,
+          -41.63527760248958
+        ],
+        "tool_center_mm": [
+          285.2862501659345,
+          -24.73369091461701,
+          275.00000000000006
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.268308998759328,
+          1.7182390079623493
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          0.0,
+          54.0356610893231,
+          -41.63527760248958
+        ],
+        "tool_center_mm": [
+          286.356421265527,
+          0.0,
+          275.00000000000006
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.268308998759328,
+          1.7182390079623493
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          4.955028113766385,
+          54.0356610893231,
+          -41.63527760248958
+        ],
+        "tool_center_mm": [
+          285.2862501659345,
+          24.73369091461701,
+          275.00000000000006
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.268308998759328,
+          1.7182390079623493
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          9.910056227532767,
+          54.0356610893231,
+          -41.63527760248958
+        ],
+        "tool_center_mm": [
+          282.0837357531421,
+          49.282512350239266,
+          275.00000000000006
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.268308998759328,
+          1.7182390079623493
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          14.865084341299148,
+          54.0356610893231,
+          -41.63527760248958
+        ],
+        "tool_center_mm": [
+          276.77281489823827,
+          73.46297661615357,
+          275.00000000000006
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.268308998759328,
+          1.7182390079623493
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          19.820112455065537,
+          54.0356610893231,
+          -41.63527760248958
+        ],
+        "tool_center_mm": [
+          269.3931835436853,
+          97.09434927017243,
+          275.00000000000006
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.268308998759328,
+          1.7182390079623493
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          24.77514056883192,
+          54.0356610893231,
+          -41.63527760248958
+        ],
+        "tool_center_mm": [
+          259.99999999999994,
+          119.99999999999997,
+          275.00000000000006
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.268308998759328,
+          1.7182390079623493
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          24.77514056883192,
+          53.72715568723742,
+          -46.18491107712494
+        ],
+        "tool_center_mm": [
+          263.2976769187542,
+          121.52200473173271,
+          257.5765197593655
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.3056221017265637,
+          1.744071958513789
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          24.77514056883192,
+          53.41865028515175,
+          -50.73454455176029
+        ],
+        "tool_center_mm": [
+          265.2801435195699,
+          122.43698931672455,
+          239.95808433560606
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.330358555691138,
+          1.7573735326344253
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          24.77514056883192,
+          53.11014488306607,
+          -55.284178026395644
+        ],
+        "tool_center_mm": [
+          265.93737796406117,
+          122.74032829110516,
+          222.26785238901107
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.3424224556487796,
+          1.7580481568408284
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          24.77514056883192,
+          52.80163948098039,
+          -59.83381150103099
+        ],
+        "tool_center_mm": [
+          265.2688635338768,
+          122.43178316948162,
+          204.6294734566627
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.3418086241410085,
+          1.746090983873205
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          24.77514056883192,
+          52.49313407889472,
+          -64.38344497566635
+        ],
+        "tool_center_mm": [
+          263.28359222145707,
+          121.51550410221095,
+          187.1661996151819
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.328602646092888,
+          1.7215879275235726
+        ]
+      },
+      {
+        "joint_angles_deg": [
+          24.77514056883192,
+          52.18462867680904,
+          -68.93307845030171
+        ],
+        "tool_center_mm": [
+          260.0,
+          120.0,
+          169.9999999999999
+        ],
+        "gravity_torques_nm": [
+          0.0,
+          3.3029802515211477,
+          1.6847150453343518
+        ]
+      }
+    ]
+  },
+  "bom": {
+    "mount_id": "DEMO-MOUNT-MATCH",
+    "link_set_id": "DEMO-PLATES-SLIM",
+    "joint_set_id": "DEMO-JOINTS-LIGHT",
+    "arm_parts": [
+      {
+        "drawing_id": "mounting_base",
+        "mass_kg": 1.9199966024527517
+      },
+      {
+        "drawing_id": "turntable",
+        "mass_kg": 0.5524176522072292
+      },
+      {
+        "drawing_id": "shoulder_support_1",
+        "mass_kg": 0.20456364196858717
+      },
+      {
+        "drawing_id": "shoulder_support_2",
+        "mass_kg": 0.20456364196858717
+      },
+      {
+        "drawing_id": "upper_side_1",
+        "mass_kg": 0.20719498293717445
+      },
+      {
+        "drawing_id": "upper_side_2",
+        "mass_kg": 0.20719498293717445
+      },
+      {
+        "drawing_id": "upper_brace_1",
+        "mass_kg": 0.0544005
+      },
+      {
+        "drawing_id": "upper_brace_2",
+        "mass_kg": 0.0544005
+      },
+      {
+        "drawing_id": "forearm_side_1",
+        "mass_kg": 0.18861403293717438
+      },
+      {
+        "drawing_id": "forearm_side_2",
+        "mass_kg": 0.18861403293717438
+      },
+      {
+        "drawing_id": "forearm_brace_1",
+        "mass_kg": 0.0284955
+      },
+      {
+        "drawing_id": "forearm_brace_2",
+        "mass_kg": 0.0284955
+      },
+      {
+        "drawing_id": "shoulder_motor",
+        "mass_kg": 0.3
+      },
+      {
+        "drawing_id": "shoulder_pin",
+        "mass_kg": 0.072800754880167
+      },
+      {
+        "drawing_id": "shoulder_cap_1",
+        "mass_kg": 0.005992745066355211
+      },
+      {
+        "drawing_id": "shoulder_cap_2",
+        "mass_kg": 0.005992745066355211
+      },
+      {
+        "drawing_id": "elbow_motor",
+        "mass_kg": 0.22
+      },
+      {
+        "drawing_id": "elbow_pin",
+        "mass_kg": 0.053268845034268514
+      },
+      {
+        "drawing_id": "elbow_cap_1",
+        "mass_kg": 0.005992745066355211
+      },
+      {
+        "drawing_id": "elbow_cap_2",
+        "mass_kg": 0.005992745066355211
+      },
+      {
+        "drawing_id": "wrist_motor",
+        "mass_kg": 0.05176054755172418
+      },
+      {
+        "drawing_id": "wrist_pin",
+        "mass_kg": 0.033736935188370065
+      },
+      {
+        "drawing_id": "wrist_cap_1",
+        "mass_kg": 0.005992745066355205
+      },
+      {
+        "drawing_id": "wrist_cap_2",
+        "mass_kg": 0.005992745066355205
+      },
+      {
+        "drawing_id": "gripper_bridge",
+        "mass_kg": 0.14842739669364585
+      },
+      {
+        "drawing_id": "gripper_jaw_1",
+        "mass_kg": 0.0330642
+      },
+      {
+        "drawing_id": "gripper_jaw_2",
+        "mass_kg": 0.0330642
+      },
+      {
+        "drawing_id": "gripper_fastener_1",
+        "mass_kg": 0.000295938027968159
+      },
+      {
+        "drawing_id": "gripper_fastener_2",
+        "mass_kg": 0.000295938027968159
+      },
+      {
+        "drawing_id": "gripper_fastener_3",
+        "mass_kg": 0.000295938027968159
+      },
+      {
+        "drawing_id": "gripper_fastener_4",
+        "mass_kg": 0.000295938027968159
+      }
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 2,
+  "units": "mm",
+  "operation_count": 84,
+  "output_count": 31,
+  "operations_by_type": {
+    "cylinder": 27,
+    "difference": 9,
+    "box": 12,
+    "instance": 36
+  },
+  "build_steps": 102,
+  "outputs": [
+    "mounting_base",
+    "turntable",
+    "shoulder_support_1",
+    "shoulder_support_2",
+    "upper_side_1",
+    "upper_side_2",
+    "upper_brace_1",
+    "upper_brace_2",
+    "forearm_side_1",
+    "forearm_side_2",
+    "forearm_brace_1",
+    "forearm_brace_2",
+    "shoulder_motor",
+    "shoulder_pin",
+    "shoulder_cap_1",
+    "shoulder_cap_2",
+    "elbow_motor",
+    "elbow_pin",
+    "elbow_cap_1",
+    "elbow_cap_2",
+    "wrist_motor",
+    "wrist_pin",
+    "wrist_cap_1",
+    "wrist_cap_2",
+    "gripper_bridge",
+    "gripper_jaw_1",
+    "gripper_jaw_2",
+    "gripper_fastener_1",
+    "gripper_fastener_2",
+    "gripper_fastener_3",
+    "gripper_fastener_4"
+  ],
+  "joints": {
+    "shoulder": [
+      0,
+      0,
+      110
+    ],
+    "elbow": [
+      98.18242263448889,
+      -20.869318171619913,
+      253.35160775057358
+    ],
+    "wrist": [
+      228.4207335751787,
+      -48.552325742884165,
+      210.08922853808093
+    ]
+  },
+  "tool_center_mm": [
+    291.6793417463709,
+    -61.99835799178395,
+    189.07607292058452
+  ],
+  "joint_angles_deg": [
+    -12,
+    55,
+    -73
+  ]
+}

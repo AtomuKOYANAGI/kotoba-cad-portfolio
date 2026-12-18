@@ -1,0 +1,16 @@
+{
+  "spec_version": 1,
+  "length_mm": 1000,
+  "load": {"kind": "uniform_full_span", "total_force_n": 100},
+  "material": {
+    "name": "動作確認用の仮想材料",
+    "youngs_modulus_mpa": 200000,
+    "poisson_ratio": 0.25,
+    "density_kg_m3": 8000
+  },
+  "section": {
+    "width_mm": {"min": 20, "max": 40, "step": 5},
+    "height_mm": {"min": 30, "max": 60, "step": 5}
+  },
+  "limits": {"tip_deflection_mm": 0.2, "bending_stress_mpa": 40}
+}

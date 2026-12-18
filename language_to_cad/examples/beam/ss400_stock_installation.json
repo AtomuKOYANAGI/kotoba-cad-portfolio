@@ -1,0 +1,15 @@
+{
+  "stock_version": 1,
+  "profiles": [
+    {"id": "DEMO-SOLID", "family": "solid_rectangular", "material": "SS400", "available_length_mm": 300, "width_mm": 5, "height_mm": 19},
+    {"id": "DEMO-RHS", "family": "rectangular_hollow", "material": "SS400", "available_length_mm": 300, "width_mm": 9, "height_mm": 20, "wall_thickness_mm": 1},
+    {"id": "DEMO-CHS", "family": "circular_hollow", "material": "SS400", "available_length_mm": 300, "outer_diameter_mm": 20, "wall_thickness_mm": 1},
+    {"id": "DEMO-SHORT", "family": "circular_hollow", "material": "SS400", "available_length_mm": 180, "outer_diameter_mm": 20, "wall_thickness_mm": 1},
+    {"id": "DEMO-OVERSIZE", "family": "circular_hollow", "material": "SS400", "available_length_mm": 300, "outer_diameter_mm": 22, "wall_thickness_mm": 1}
+  ],
+  "envelope_mm": {"length": 210, "width": 20, "height": 20},
+  "min_wall_thickness_mm": 1,
+  "keep_outs": [
+    {"id": "neighbor", "min_mm": [30, 3.5, 9.5], "max_mm": [45, 4.5, 10.5]}
+  ]
+}

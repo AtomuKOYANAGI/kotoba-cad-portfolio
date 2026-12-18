@@ -1,0 +1,169 @@
+{
+  "workflow": "rectangular_section_comparison",
+  "catalog_version": 1,
+  "status": "feasible_lighter_candidates_need_analysis",
+  "objective": "min_mass_on_specified_dimension_grid",
+  "input": {
+    "length_mm": 200.0,
+    "load": {
+      "kind": "uniform_full_span",
+      "total_force_n": 100.0
+    },
+    "material": {
+      "name": "SS400",
+      "youngs_modulus_mpa": 205000.0,
+      "poisson_ratio": 0.3,
+      "density_kg_m3": 7850.0
+    },
+    "section": {
+      "width_mm": {
+        "min": 5.0,
+        "max": 50.0,
+        "step": 1.0
+      },
+      "height_mm": {
+        "min": 5.0,
+        "max": 50.0,
+        "step": 1.0
+      }
+    },
+    "limits": {
+      "tip_deflection_mm": 0.2,
+      "bending_stress_mpa": 43.0
+    }
+  },
+  "wall_thickness_mm": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "screening_policy": {
+    "minimum_span_over_max_section_dimension": 10,
+    "maximum_tip_deflection_over_span": 0.01,
+    "note_ja": "本実装の予備設計に用いる判定境界。適用範囲外の候補は別解析が必要。根元の応力は公称曲げ応力。",
+    "beam_assumptions_source": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/71034688fba0ff26d25653a4bd236a4a_MIT2_080JF13_Lecture2.pdf"
+  },
+  "assumptions": [
+    "一定の中実矩形断面または均一肉厚の矩形中空断面",
+    "中空断面は角丸を省いた理想断面"
+  ],
+  "excluded_checks": [
+    "局部座屈",
+    "固定部の詳細",
+    "荷重導入部の局所応力",
+    "ねじり"
+  ],
+  "alternatives": {
+    "solid_rectangular": {
+      "workflow": "rectangular_cantilever",
+      "catalog_version": 1,
+      "status": "feasible_lighter_candidates_need_analysis",
+      "objective": "min_mass_on_specified_dimension_grid",
+      "input": {
+        "length_mm": 200.0,
+        "load": {
+          "kind": "uniform_full_span",
+          "total_force_n": 100.0
+        },
+        "material": {
+          "name": "SS400",
+          "youngs_modulus_mpa": 205000.0,
+          "poisson_ratio": 0.3,
+          "density_kg_m3": 7850.0
+        },
+        "section": {
+          "width_mm": {
+            "min": 5.0,
+            "max": 50.0,
+            "step": 1.0
+          },
+          "height_mm": {
+            "min": 5.0,
+            "max": 50.0,
+            "step": 1.0
+          }
+        },
+        "limits": {
+          "tip_deflection_mm": 0.2,
+          "bending_stress_mpa": 43.0
+        }
+      },
+      "model": "timoshenko_cowper",
+      "screening_policy": {
+        "minimum_span_over_max_section_dimension": 10,
+        "maximum_tip_deflection_over_span": 0.01,
+        "note_ja": "本実装の予備設計に用いる判定境界。適用範囲外の候補は別解析が必要。根元の応力は公称曲げ応力。",
+        "beam_assumptions_source": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/71034688fba0ff26d25653a4bd236a4a_MIT2_080JF13_Lecture2.pdf"
+      },
+      "counts": {
+        "total": 2116,
+        "pass": 107,
+        "fail": 119,
+        "needs_analysis": 1890,
+        "outside_span_rule": 1860,
+        "outside_small_deflection_rule": 30
+      },
+      "lowest_unchecked_candidate_mass_kg": 0.03925,
+      "selected": {
+        "width_mm": 5.0,
+        "height_mm": 19.0,
+        "mass_kg": 0.14915,
+        "tip_deflection_mm": 0.17225672518570936,
+        "bending_deflection_mm": 0.1706854799995733,
+        "shear_deflection_mm": 0.0015712451861360718,
+        "root_nominal_bending_stress_mpa": 33.2409972299169
+      },
+      "stress_limit_applied": true
+    },
+    "rectangular_hollow": {
+      "model": {
+        "id": "rectangular_hollow_effective_shear_area",
+        "formulas": [
+          "bi = b - 2*t; hi = h - 2*t",
+          "A = b*h - bi*hi",
+          "I = (b*h^3 - bi*hi^3)/12",
+          "As_z = A*h/(b+h)",
+          "G = E/(2*(1+nu))",
+          "delta_s = F*L/(shear_divisor*G*As_z)"
+        ],
+        "source": "https://help.scia.net/19.1/cs/pvt/csscharacteristicstb/rectangular_hollow_section.htm"
+      },
+      "status": "feasible_lighter_candidates_need_analysis",
+      "counts": {
+        "total": 9532,
+        "invalid_geometry": 1048,
+        "pass": 393,
+        "fail": 484,
+        "needs_analysis": 8655,
+        "outside_span_rule": 8580,
+        "outside_small_deflection_rule": 75
+      },
+      "lowest_unchecked_candidate_mass_kg": 0.02512,
+      "selected": {
+        "width_mm": 9.0,
+        "height_mm": 20.0,
+        "mass_kg": 0.08478,
+        "tip_deflection_mm": 0.19116729358209672,
+        "bending_deflection_mm": 0.18776169285942282,
+        "shear_deflection_mm": 0.0034056007226738933,
+        "root_nominal_bending_stress_mpa": 38.49114703618168,
+        "wall_thickness_mm": 1.0
+      }
+    }
+  },
+  "selected": {
+    "section_family": "rectangular_hollow",
+    "width_mm": 9.0,
+    "height_mm": 20.0,
+    "mass_kg": 0.08478,
+    "tip_deflection_mm": 0.19116729358209672,
+    "bending_deflection_mm": 0.18776169285942282,
+    "shear_deflection_mm": 0.0034056007226738933,
+    "root_nominal_bending_stress_mpa": 38.49114703618168,
+    "wall_thickness_mm": 1.0
+  },
+  "mass_reduction_vs_solid_pct": 43.1578947368421,
+  "lowest_unchecked_candidate_mass_kg": 0.02512
+}

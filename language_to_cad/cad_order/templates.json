@@ -1,0 +1,26 @@
+[
+  {
+    "id": "circle_at_origin",
+    "label": "原点を中心とする円",
+    "patterns": ["原点を中心(?:に|として)[、,]?(?P<size_type>直径|半径)(?P<size>@)の?円"],
+    "parameters": {"size": "円の直径または半径"}
+  },
+  {
+    "id": "rectangle_at_origin",
+    "label": "原点を左下とする長方形",
+    "patterns": [
+      "原点を左下(?:に|として)[、,]?幅(?P<width>@)[、,]?高さ(?P<height>@)の?長方形",
+      "原点を左下(?:に|として)[、,]?(?P<width>@)×(?P<height>@)の?長方形"
+    ],
+    "parameters": {"width": "幅", "height": "高さ"}
+  },
+  {
+    "id": "four_hole_plate_at_origin",
+    "label": "四隅に円形の穴があるプレート",
+    "patterns": [
+      "原点を左下(?:に|として)[、,]?幅(?P<width>@)[、,]?高さ(?P<height>@)の?(?:長方形(?:の)?)?プレート[。、,]四隅に直径(?P<diameter>@)の?(?:貫通穴|穴)[。、,]辺から穴中心までの距離(?:は|を)?(?P<inset>@)",
+      "原点を左下(?:に|として)[、,]?(?P<width>@)×(?P<height>@)の?(?:長方形(?:の)?)?プレート[。、,]四隅に直径(?P<diameter>@)の?(?:貫通穴|穴)[。、,]辺から穴中心までの距離(?:は|を)?(?P<inset>@)"
+    ],
+    "parameters": {"width": "幅", "height": "高さ", "diameter": "穴の直径", "inset": "隣り合う2辺それぞれから穴中心までの距離"}
+  }
+]

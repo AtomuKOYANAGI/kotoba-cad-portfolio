@@ -1,0 +1,41 @@
+{
+  "schema_version": 3,
+  "steps": [
+    {
+      "op": "call",
+      "target": "app",
+      "member": "GetInterfaceObject",
+      "args": [
+        "AcadmAuto.AcadmApplication"
+      ],
+      "result": "mechanical"
+    },
+    {
+      "op": "call",
+      "target": "mechanical",
+      "member": "DocumentFromHost",
+      "library": "AcadmAuto",
+      "args": [
+        {
+          "$ref": "document"
+        }
+      ],
+      "result": "mechanical_document"
+    },
+    {
+      "op": "call",
+      "target": "app",
+      "member": "GetInterfaceObject",
+      "args": [
+        "SymBBAuto.McadSymbolBBMgr"
+      ],
+      "result": "symbol_manager"
+    },
+    {
+      "op": "inspect",
+      "target": "symbol_manager",
+      "member": "BOMMgr",
+      "result": "bom_signature"
+    }
+  ]
+}

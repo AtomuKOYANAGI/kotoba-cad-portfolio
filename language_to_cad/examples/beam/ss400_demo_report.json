@@ -1,0 +1,61 @@
+{
+  "workflow": "rectangular_cantilever",
+  "catalog_version": 1,
+  "status": "feasible_lighter_candidates_need_analysis",
+  "objective": "min_mass_on_specified_dimension_grid",
+  "input": {
+    "length_mm": 200.0,
+    "load": {
+      "kind": "uniform_full_span",
+      "total_force_n": 100.0
+    },
+    "material": {
+      "name": "SS400",
+      "youngs_modulus_mpa": 205000.0,
+      "poisson_ratio": 0.3,
+      "density_kg_m3": 7850.0
+    },
+    "section": {
+      "width_mm": {
+        "min": 5.0,
+        "max": 50.0,
+        "step": 1.0
+      },
+      "height_mm": {
+        "min": 5.0,
+        "max": 50.0,
+        "step": 1.0
+      }
+    },
+    "limits": {
+      "tip_deflection_mm": 0.2,
+      "bending_stress_mpa": 43.0
+    }
+  },
+  "model": "timoshenko_cowper",
+  "screening_policy": {
+    "minimum_span_over_max_section_dimension": 10,
+    "maximum_tip_deflection_over_span": 0.01,
+    "note_ja": "本実装の予備設計に用いる判定境界。適用範囲外の候補は別解析が必要。根元の応力は公称曲げ応力。",
+    "beam_assumptions_source": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/71034688fba0ff26d25653a4bd236a4a_MIT2_080JF13_Lecture2.pdf"
+  },
+  "counts": {
+    "total": 2116,
+    "pass": 107,
+    "fail": 119,
+    "needs_analysis": 1890,
+    "outside_span_rule": 1860,
+    "outside_small_deflection_rule": 30
+  },
+  "lowest_unchecked_candidate_mass_kg": 0.03925,
+  "selected": {
+    "width_mm": 5.0,
+    "height_mm": 19.0,
+    "mass_kg": 0.14915,
+    "tip_deflection_mm": 0.17225672518570936,
+    "bending_deflection_mm": 0.1706854799995733,
+    "shear_deflection_mm": 0.0015712451861360718,
+    "root_nominal_bending_stress_mpa": 33.2409972299169
+  },
+  "stress_limit_applied": true
+}

@@ -1,0 +1,209 @@
+{
+  "schema_version": 2,
+  "units": "mm",
+  "layers": {
+    "SOLIDS": 151,
+    "TAGS": 4
+  },
+  "operations": [
+    {
+      "op": "cylinder",
+      "id": "roller",
+      "center": [
+        0,
+        0,
+        7
+      ],
+      "radius": 7,
+      "height": 14
+    },
+    {
+      "op": "rect_array",
+      "id": "roller_grid",
+      "source": "roller",
+      "counts": [
+        2,
+        3,
+        1
+      ],
+      "spacing": [
+        23,
+        26,
+        0
+      ],
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "cylinder",
+      "id": "bolt",
+      "center": [
+        133,
+        8,
+        6
+      ],
+      "radius": 3,
+      "height": 12
+    },
+    {
+      "op": "polar_array",
+      "id": "bolts",
+      "source": "bolt",
+      "base": [
+        103,
+        8,
+        0
+      ],
+      "count": 5,
+      "angle_deg": 360,
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "box",
+      "id": "lug",
+      "center": [
+        10,
+        65,
+        5
+      ],
+      "size": [
+        14,
+        18,
+        10
+      ]
+    },
+    {
+      "op": "mirror3d",
+      "id": "mirror3",
+      "source": "lug",
+      "plane": [
+        [
+          26,
+          0,
+          0
+        ],
+        [
+          26,
+          5,
+          0
+        ],
+        [
+          26,
+          0,
+          10
+        ]
+      ],
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "scale",
+      "id": "scaled",
+      "source": "lug",
+      "base": [
+        10,
+        65,
+        5
+      ],
+      "factor": 1.5
+    },
+    {
+      "op": "move",
+      "id": "shifted",
+      "source": "scaled",
+      "translation": [
+        64,
+        0,
+        0
+      ],
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "rotate",
+      "id": "rotated",
+      "source": "lug",
+      "base": [
+        10,
+        65,
+        5
+      ],
+      "angle_deg": 35,
+      "layer": "SOLIDS"
+    },
+    {
+      "op": "rectangle",
+      "id": "tag_frame",
+      "corner": [
+        0,
+        0
+      ],
+      "width": 25,
+      "height": 10,
+      "layer": "TAGS"
+    },
+    {
+      "op": "text",
+      "id": "tag_text",
+      "text": "J1",
+      "position": [
+        4,
+        3
+      ],
+      "height": 4,
+      "layer": "TAGS"
+    },
+    {
+      "op": "block_insert",
+      "id": "tag",
+      "members": [
+        "tag_frame",
+        "tag_text"
+      ],
+      "position": [
+        95,
+        68,
+        0
+      ],
+      "factor": 1,
+      "angle_deg": 0,
+      "layer": "TAGS"
+    },
+    {
+      "op": "mirror",
+      "id": "mirror2",
+      "source": "tag_frame",
+      "start": [
+        -25,
+        -10
+      ],
+      "end": [
+        -25,
+        15
+      ],
+      "layer": "TAGS"
+    },
+    {
+      "op": "rect_array",
+      "id": "tag_array",
+      "source": "tag",
+      "counts": [
+        1,
+        3,
+        1
+      ],
+      "spacing": [
+        0,
+        33,
+        0
+      ],
+      "layer": "TAGS"
+    }
+  ],
+  "outputs": [
+    "roller_grid",
+    "bolts",
+    "mirror3",
+    "shifted",
+    "rotated",
+    "mirror2",
+    "tag_array"
+  ]
+}

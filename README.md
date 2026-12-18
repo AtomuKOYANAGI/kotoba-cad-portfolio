@@ -44,3 +44,9 @@
 ## 比較実験
 
 日本語の注文から設計条件を抽出する工程について、ローカルの7Bモデルと Groq 経由の120Bモデルを比べた実験のコードと記録を [experiments/beam_extraction](experiments/beam_extraction/) に置いています。
+
+## ソースコード
+
+アプリ本体のソースコードは [language_to_cad](language_to_cad/) にあります。日本語の注文から作図JSONを作る処理、Pythonによる検証、片持ち梁とロボットアームの設計計算、AutoCAD ActiveXでの作図、Groqとの連携、テストを含みます。使い方は [language_to_cad/README.md](language_to_cad/README.md) を参照してください。
+
+JSONの生成と検証はPython 3.10以上の標準ライブラリだけで動きます。DWG出力にはWindows版AutoCAD 2026とpywin32が必要です。Groqを使う機能では、APIキーを環境変数 `GROQ_API_KEY` に設定します。キーはリポジトリに含めていません。

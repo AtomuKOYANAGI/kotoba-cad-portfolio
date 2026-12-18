@@ -1,0 +1,30 @@
+{
+  "spec_version": 1,
+  "length_mm": 200,
+  "load": {
+    "kind": "uniform_full_span",
+    "total_force_n": 100
+  },
+  "material": {
+    "name": "SS400",
+    "youngs_modulus_mpa": 205000,
+    "poisson_ratio": 0.3,
+    "density_kg_m3": 7850
+  },
+  "section": {
+    "width_mm": {
+      "min": 5,
+      "max": 50,
+      "step": 1
+    },
+    "height_mm": {
+      "min": 5,
+      "max": 50,
+      "step": 1
+    }
+  },
+  "limits": {
+    "bending_stress_mpa": 43,
+    "tip_deflection_mm": 0.2
+  }
+}

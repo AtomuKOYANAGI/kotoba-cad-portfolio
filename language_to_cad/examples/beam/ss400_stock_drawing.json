@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "units": "mm",
+  "operations": [
+    {
+      "id": "outer",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 10.0,
+      "height": 200.0
+    },
+    {
+      "id": "bore_tool",
+      "op": "cylinder",
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "radius": 9.0,
+      "height": 202.0
+    },
+    {
+      "id": "round_section",
+      "op": "difference",
+      "base": "outer",
+      "tools": [
+        "bore_tool"
+      ]
+    },
+    {
+      "id": "cantilever",
+      "op": "instance",
+      "source": "round_section",
+      "rotate_deg": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        100.0,
+        0,
+        0
+      ]
+    }
+  ],
+  "outputs": [
+    "cantilever"
+  ]
+}

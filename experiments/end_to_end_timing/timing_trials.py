@@ -19,7 +19,7 @@ from pathlib import Path
 import statistics
 import subprocess
 import sys
-from time import perf_counter
+from time import perf_counter, sleep
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
@@ -235,6 +235,7 @@ def main():
     parser.add_argument("--model", help="local: Ollamaのモデル名（既定 qwen2.5-coder:7b）、groq: GroqのモデルID")
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--timeout", type=int, help="推論の応答待ち上限（秒）。既定はアプリ本体と同じ")
+    parser.add_argument("--pause", type=float, default=15, help="各回の間に空ける秒数（AutoCADの処理待ち）")
     parser.add_argument("--no-dwg", action="store_true", help="作図段階を省き、推論と計算だけ測る")
     parser.add_argument("--attach", action="store_true", help="起動済みのAutoCADに接続して作図する")
     parser.add_argument("--progid", help="AutoCADのProgID（省略時は自動検出）")
@@ -259,6 +260,8 @@ def main():
     order = ORDER.read_text(encoding="utf8")
     expected = json.loads(EXPECTED.read_text(encoding="utf8"))
     for run in range(1, options.runs + 1):
+        if run > 1:
+            sleep(options.pause)
         row = run_once(options, run, order, expected)
         with RECORD.open("a", encoding="utf8") as out:
             print(json.dumps(row, ensure_ascii=False), file=out)

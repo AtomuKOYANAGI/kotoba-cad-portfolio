@@ -12,7 +12,7 @@
 
 ## 準備
 
-Windows、AutoCAD 2026、pywin32、Python 3.10以上を使います（`language_to_cad/README.md` と同じ環境）。
+Windows、AutoCAD（2026以降。ProgIDは自動検出）、pywin32、Python 3.10以上を使います（`language_to_cad/README.md` と同じ環境）。
 
 1. Ollamaを起動し、`ollama pull qwen2.5-coder:7b` を済ませる。
 2. AutoCADを起動し、初回セットアップのダイアログを閉じ、作図コマンドを終了しておく。
@@ -30,6 +30,7 @@ py timing_trials.py summary               # 記録を表にして表示
 
 - `--attach` は起動済みのAutoCADを使います。AutoCADの起動時間を除き、注文から保存までの処理だけを比べるためです。
 - Groqは環境変数 `GROQ_API_KEY` があればそれを使い、なければ実行時に入力します。キーはファイルに保存しません。
+- 各回の間は既定で15秒空けます（`--pause` で変更）。AutoCADが前回の保存処理を終える前に次の作図を始めると、「呼び出し先が呼び出しを拒否しました」で失敗することがあるためです。待ち時間は計測に含めません。
 - AutoCADなしで推論と計算だけ試すときは `--no-dwg` を付けます。
 - ローカルの1回目は、モデルの読み込み時間を含む場合があります。読み込み済みだったかを `model_loaded_before` に記録するので、集計では1回目を分けて扱えます。
 
@@ -60,7 +61,7 @@ py timing_trials.py summary               # 記録を表にして表示
 | 計測日 | |
 | CPU / メモリ / GPU | |
 | OS | |
-| AutoCADの版 | |
+| AutoCADの製品名と版（`app.Version` も） | |
 | Ollamaの版、モデル | |
 | 回線（有線・無線） | |
 | 計測中に起きたこと（再試行、エラー、他の作業など） | |

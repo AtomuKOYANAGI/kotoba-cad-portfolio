@@ -35,6 +35,44 @@ def _registered_autocad_versions() -> list[str]:
     return sorted(versions, key=versions.get, reverse=True)
 
 
+_BUSY_RETRY_MS = 60_000  # AutoCADが処理中で呼び出しを断る間、再試行を続ける上限
+_SERVERCALL_REJECTED, _SERVERCALL_RETRYLATER = 1, 2
+
+
+@contextmanager
+def _retry_when_busy(com):
+    """AutoCADが処理中（新規図面の作成直後など）に断ったCOM呼び出しを、少し待って再試行させる。
+
+    OLEのメッセージフィルターを登録しないと、拒否された呼び出しはその場で失敗する。
+    """
+    try:
+        from win32com.server.util import wrap
+    except ImportError:
+        yield
+        return
+
+    class MessageFilter:
+        _com_interfaces_ = [com.IID_IMessageFilter]
+        _public_methods_ = ["HandleInComingCall", "RetryRejectedCall", "MessagePending"]
+
+        def HandleInComingCall(self, call_type, caller, tick_count, interface_info):
+            return 0  # SERVERCALL_ISHANDLED
+
+        def RetryRejectedCall(self, callee, tick_count, reject_type):
+            if reject_type in (_SERVERCALL_REJECTED, _SERVERCALL_RETRYLATER) and tick_count < _BUSY_RETRY_MS:
+                return 250  # 250ミリ秒後に再試行
+            return -1  # 再試行をやめ、呼び出し元にエラーを返す
+
+        def MessagePending(self, callee, tick_count, pending_type):
+            return 2  # PENDINGMSG_WAITDEFPROCESS
+
+    previous = com.CoRegisterMessageFilter(wrap(MessageFilter(), com.IID_IMessageFilter))
+    try:
+        yield
+    finally:
+        com.CoRegisterMessageFilter(previous)
+
+
 def _connect_autocad(progid, attach, com, dispatch, com_error):
     def connect(name):
         if attach:
@@ -183,8 +221,9 @@ def reopen_dwg(path, progid):
         raise DrawingError("Windows側のPythonにpywin32をインストールしてください。") from error
     pythoncom.CoInitialize()
     try:
-        app = _connect_autocad(progid, True, pythoncom, Dispatch, pywintypes.com_error)
-        app.Documents.Open(str(path.absolute()))
+        with _retry_when_busy(pythoncom):
+            app = _connect_autocad(progid, True, pythoncom, Dispatch, pywintypes.com_error)
+            app.Documents.Open(str(path.absolute()))
     except (AttributeError, pywintypes.com_error) as error:
         raise DrawingError(f"更新したDWGを開けませんでした。{error}") from error
     finally:
@@ -222,7 +261,7 @@ def export_dwg(
 
     pythoncom.CoInitialize()
     try:
-        with _reserve_output(output):
+        with _retry_when_busy(pythoncom), _reserve_output(output):
             _require_new_output(output)
             app = _connect_autocad(progid, attach, pythoncom, Dispatch, pywintypes.com_error)
             if closed_source is not None and _find_open_dwg(app, closed_source) is not None:

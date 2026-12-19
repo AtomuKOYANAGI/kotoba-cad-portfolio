@@ -1,12 +1,12 @@
 # ことばCAD 作図コード大全
 
-日本語の作図命令を版管理されたJSONに変換し、PythonからAutoCAD 2026で作図します。図形、注記、3Dソリッド、ブール演算、変形と部品配置の59命令を登録し、62種類の固有のActiveXメソッドを使用します。小さな命令を組み合わせることで、部品ごとに専用のPythonを書くことなく組立に展開できます。AutoCAD Mechanical 2026の拡張版では、1,153種類のActiveXメソッド名を収録し、呼び出す対象と引数をJSONで指定できます。
+日本語の作図命令を版管理されたJSONに変換し、PythonからAutoCADで作図します。AutoCAD 2026のActiveX仕様に沿って実装し、AutoCAD Mechanical 2027で動作を確認しました。図形、注記、3Dソリッド、ブール演算、変形と部品配置の59命令を登録し、62種類の固有のActiveXメソッドを使用します。小さな命令を組み合わせることで、部品ごとに専用のPythonを書くことなく組立に展開できます。AutoCAD Mechanical 2026の拡張版では、1,153種類のActiveXメソッド名を収録し、呼び出す対象と引数をJSONで指定できます。
 
 [公開デモ](https://kotoba-cad-demo.atom01090109.chatgpt.site/) · [命令リファレンス](https://kotoba-cad-demo.atom01090109.chatgpt.site/catalog)
 
 ## すぐに試す
 
-このフォルダでPowerShellを開き、Python 3.10以上を使います。JSONの生成と検証は標準ライブラリだけで実行できます。DWG出力にはWindows版AutoCAD 2026とpywin32を使います。Mechanical固有のAPIを使うには、AutoCAD Mechanical 2026のツールセットが必要です。
+このフォルダでPowerShellを開き、Python 3.10以上を使います。JSONの生成と検証は標準ライブラリだけで実行できます。DWG出力にはWindows版AutoCADとpywin32を使います。Mechanical固有のAPIを使うには、AutoCAD Mechanicalのツールセットが必要です。
 
 ```powershell
 py -m pip install -r requirements-windows.txt

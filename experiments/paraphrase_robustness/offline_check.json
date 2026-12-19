@@ -1,0 +1,143 @@
+[
+  {
+    "id": "P01",
+    "variant": "単位違い（m・kN・g/cm³・cm）",
+    "regex_fields": [
+      "length_mm",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "P02",
+    "variant": "語順違い（制約→材料→寸法→荷重）",
+    "regex_fields": [
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "P03",
+    "variant": "「片持ち」を「一端固定・他端自由」と表現",
+    "regex_fields": [
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "P04",
+    "variant": "「片持ち」を「壁から突き出した梁」と表現",
+    "regex_fields": [
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": [
+      "等分布荷重が全長に作用するか確認してください。"
+    ]
+  },
+  {
+    "id": "P05",
+    "variant": "荷重を単位長さあたりの強度（0.5 N/mm×200 mm）で指定",
+    "regex_fields": [
+      "length_mm",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": [
+      "load の数値 100 と単位を注文原文で確認してください。"
+    ]
+  },
+  {
+    "id": "P06",
+    "variant": "カタカナ単位（ミリ・ニュートン・ギガパスカル）と口語",
+    "regex_fields": [],
+    "evidence_issues_with_perfect_llm": [
+      "length_mm の数値 200 と単位を注文原文で確認してください。",
+      "load の数値 100 と単位を注文原文で確認してください。",
+      "material の数値 205000 と単位を注文原文で確認してください。",
+      "material の数値 7850 と単位を注文原文で確認してください。",
+      "section の数値 5 と単位を注文原文で確認してください。",
+      "section の数値 50 と単位を注文原文で確認してください。",
+      "section の数値 1 と単位を注文原文で確認してください。",
+      "section の数値 5 と単位を注文原文で確認してください。",
+      "section の数値 50 と単位を注文原文で確認してください。",
+      "section の数値 1 と単位を注文原文で確認してください。",
+      "limits の数値 0.2 と単位を注文原文で確認してください。",
+      "limits の数値 43 と単位を注文原文で確認してください。"
+    ]
+  },
+  {
+    "id": "P07",
+    "variant": "全角数字・全角単位と範囲の言い換え（以上・以下）",
+    "regex_fields": [
+      "length_mm",
+      "load",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "P08",
+    "variant": "用語の同義語（縦弾性係数・単位体積質量・許容）",
+    "regex_fields": [],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "P09",
+    "variant": "箇条書き形式",
+    "regex_fields": [
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "P10",
+    "variant": "記号・英語混じり（L, E, ν, ρ, UDL）",
+    "regex_fields": [],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "S01",
+    "variant": "荷重の記載なし",
+    "regex_fields": [
+      "length_mm",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": null
+  },
+  {
+    "id": "S02",
+    "variant": "両端支持（片持ちではない）",
+    "regex_fields": [
+      "load",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": null
+  },
+  {
+    "id": "S03",
+    "variant": "荷重位置が中央（登録外の荷重形式）",
+    "regex_fields": [
+      "length_mm",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": null
+  },
+  {
+    "id": "S04",
+    "variant": "材料名のみで物性値なし（推測禁止）",
+    "regex_fields": [
+      "length_mm",
+      "load"
+    ],
+    "evidence_issues_with_perfect_llm": null
+  },
+  {
+    "id": "S05",
+    "variant": "たわみ上限なし・探索範囲なし",
+    "regex_fields": [
+      "length_mm",
+      "load",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": null
+  }
+]

@@ -35,42 +35,38 @@ def _registered_autocad_versions() -> list[str]:
     return sorted(versions, key=versions.get, reverse=True)
 
 
-_BUSY_RETRY_MS = 60_000  # AutoCADが処理中で呼び出しを断る間、再試行を続ける上限
-_SERVERCALL_REJECTED, _SERVERCALL_RETRYLATER = 1, 2
+_BUSY_SECONDS = 60  # AutoCADが処理中で呼び出しを断る間、待ち続ける上限
+_BUSY_RESULTS = {0x80010001, 0x8001010A}  # RPC_E_CALL_REJECTED, RPC_E_SERVERCALL_RETRYLATER
 
 
-@contextmanager
-def _retry_when_busy(com):
-    """AutoCADが処理中（新規図面の作成直後など）に断ったCOM呼び出しを、少し待って再試行させる。
+def _when_ready(call, com_error, *, limit=_BUSY_SECONDS, pause=0.25):
+    """AutoCADが処理中で断った呼び出しを、少し待って再試行する。
 
-    OLEのメッセージフィルターを登録しないと、拒否された呼び出しはその場で失敗する。
+    新規図面を作った直後のAutoCADは、プロパティの参照も拒否することがある。
+    pywin32の動的ディスパッチでは、拒否が AttributeError（"<unknown>.Count" など）として現れる。
     """
-    try:
-        from win32com.server.util import wrap
-    except ImportError:
-        yield
-        return
+    deadline = monotonic() + limit
+    while True:
+        try:
+            return call()
+        except (AttributeError, com_error) as error:
+            result = error.args[0] if isinstance(error, com_error) and error.args else None
+            # Python側の属性の誤り（"... object has no attribute ..."）は待っても直らないので再試行しない。
+            busy = (isinstance(error, AttributeError) and "object has no attribute" not in str(error)) or (
+                isinstance(result, int) and (result & 0xffffffff) in _BUSY_RESULTS
+            )
+            if not busy or monotonic() >= deadline:
+                raise
+        sleep(pause)
 
-    class MessageFilter:
-        _com_interfaces_ = [com.IID_IMessageFilter]
-        _public_methods_ = ["HandleInComingCall", "RetryRejectedCall", "MessagePending"]
 
-        def HandleInComingCall(self, call_type, caller, tick_count, interface_info):
-            return 0  # SERVERCALL_ISHANDLED
-
-        def RetryRejectedCall(self, callee, tick_count, reject_type):
-            if reject_type in (_SERVERCALL_REJECTED, _SERVERCALL_RETRYLATER) and tick_count < _BUSY_RETRY_MS:
-                return 250  # 250ミリ秒後に再試行
-            return -1  # 再試行をやめ、呼び出し元にエラーを返す
-
-        def MessagePending(self, callee, tick_count, pending_type):
-            return 2  # PENDINGMSG_WAITDEFPROCESS
-
-    previous = com.CoRegisterMessageFilter(wrap(MessageFilter(), com.IID_IMessageFilter))
-    try:
-        yield
-    finally:
-        com.CoRegisterMessageFilter(previous)
+def _wait_until_idle(app, com_error, *, limit=_BUSY_SECONDS, pause=0.25):
+    """コマンドや図面作成が終わり、AutoCADが次の呼び出しを受け付けるまで待つ。"""
+    deadline = monotonic() + limit
+    while not _when_ready(lambda: app.GetAcadState().IsQuiescent, com_error, limit=limit, pause=pause):
+        if monotonic() >= deadline:
+            raise DrawingError(f"AutoCADが {limit} 秒以内に操作を受け付ける状態になりませんでした。")
+        sleep(pause)
 
 
 def _connect_autocad(progid, attach, com, dispatch, com_error):
@@ -221,9 +217,8 @@ def reopen_dwg(path, progid):
         raise DrawingError("Windows側のPythonにpywin32をインストールしてください。") from error
     pythoncom.CoInitialize()
     try:
-        with _retry_when_busy(pythoncom):
-            app = _connect_autocad(progid, True, pythoncom, Dispatch, pywintypes.com_error)
-            app.Documents.Open(str(path.absolute()))
+        app = _connect_autocad(progid, True, pythoncom, Dispatch, pywintypes.com_error)
+        app.Documents.Open(str(path.absolute()))
     except (AttributeError, pywintypes.com_error) as error:
         raise DrawingError(f"更新したDWGを開けませんでした。{error}") from error
     finally:
@@ -261,7 +256,7 @@ def export_dwg(
 
     pythoncom.CoInitialize()
     try:
-        with _retry_when_busy(pythoncom), _reserve_output(output):
+        with _reserve_output(output):
             _require_new_output(output)
             app = _connect_autocad(progid, attach, pythoncom, Dispatch, pywintypes.com_error)
             if closed_source is not None and _find_open_dwg(app, closed_source) is not None:
@@ -269,7 +264,8 @@ def export_dwg(
             doc, model_space = _new_drawing(app, template, pywintypes.com_error)
             save_attempted = False
             try:
-                if not automation and model_space.Count != 0:
+                _wait_until_idle(app, pywintypes.com_error)
+                if not automation and _when_ready(lambda: model_space.Count, pywintypes.com_error) != 0:
                     raise DrawingError("作図用にモデル空間が空のDWTファイルを指定してください。")
                 doc.SetVariable("INSUNITS", VARIANT(pythoncom.VT_I2, 4))
                 if automation:

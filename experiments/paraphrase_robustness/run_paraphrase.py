@@ -1,6 +1,8 @@
 """言い換え注文を groq-beam に1問ずつ流し、正解と照合して記録する。
 
 python run_paraphrase.py --offline         # Groqを使わず、Pythonの正規表現が拾う条件だけ確認
+python run_paraphrase.py --offline --check # CI用。元の言い換え10問が照合で止まれば失敗
+python run_paraphrase.py --results results_v2.jsonl  # 記録先を変える（照合修正後の再実験）
 python run_paraphrase.py                   # 全15問を groq-beam で1回ずつ実行（約45リクエスト）
 python run_paraphrase.py --only P03 S02    # 指定した問だけ実行
 python run_paraphrase.py --repeat 3        # 各問を3回実行（ばらつきの確認）
@@ -80,10 +82,15 @@ def judge(case: dict, exit_code: int, report: dict) -> dict:
         "verdict": verdict, "exit_code": exit_code, "status": status,
         "condition_diffs": diffs, "selected": selected, "questions": report.get("questions", []),
         "workflow_id": report.get("workflow_id"), "cad_method": report.get("cad_method"),
+        "catalog_queries": [
+            {"tool": search["tool"], "query": search["query"], "match_count": search["result"]["match_count"]}
+            for search in report.get("catalog_searches", [])
+        ],
+        "evidence": report.get("evidence"),
     }
 
 
-def offline(cases: list[dict]) -> None:
+def offline(cases: list[dict], check: bool = False) -> int:
     from cad_order.beam_order import _explicit_conditions
     from cad_order.groq_beam import _evidence_issues
     truth = {k: v for k, v in SPEC.items() if k != "spec_version"}
@@ -98,6 +105,14 @@ def offline(cases: list[dict]) -> None:
                      "evidence_issues_with_perfect_llm": issues})
         print(json.dumps(rows[-1], ensure_ascii=False))
     (HERE / "offline_check.json").write_text(json.dumps(rows, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # CI用: 照合を直した元の言い換え10問（P01〜P10）が、完璧な抽出なら照合で止まらないことを確かめる。
+    # 後から加えた未調整の問（N01〜）は結果を記録するだけで、合否には使わない。
+    failed = [row["id"] for row, case in zip(rows, cases) if case["kind"] == "paraphrase"
+              and case.get("set") != "heldout" and row["evidence_issues_with_perfect_llm"]]
+    if check and failed:
+        print("照合で止まった言い換え問: " + ", ".join(failed), file=sys.stderr)
+        return 1
+    return 0
 
 
 def main() -> int:
@@ -106,6 +121,8 @@ def main() -> int:
     parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--dwg", action="store_true")
+    parser.add_argument("--check", action="store_true", help="--offline と併用。元の言い換え問が照合で止まれば終了コード1")
+    parser.add_argument("--results", type=Path, default=RESULTS, help="記録先（既定 results.jsonl）")
     parser.add_argument("--model", default="openai/gpt-oss-120b")
     parser.add_argument("--pause", type=float, default=3.0, help="問と問の間の待ち時間（秒）。無料枠のレート制限対策")
     options = parser.parse_args()
@@ -113,25 +130,26 @@ def main() -> int:
     if options.only:
         cases = [case for case in cases if case["id"] in options.only]
     if options.offline:
-        offline(cases)
-        return 0
+        return offline(cases, options.check)
+    results = options.results if options.results.is_absolute() else HERE / options.results
 
     key = os.getenv("GROQ_API_KEY", "").strip() or getpass("Groq API key (hidden): ").strip()
     if not key:
         return 1
     env = {**os.environ, "GROQ_API_KEY": key, "PYTHONIOENCODING": "utf-8"}
     done = set()
-    if RESULTS.exists():
-        for line in RESULTS.read_text(encoding="utf-8").splitlines():
+    if results.exists():
+        for line in results.read_text(encoding="utf-8").splitlines():
             item = json.loads(line)
             if "error" not in item and item.get("model") == options.model:
                 done.add((item["id"], item["trial"]))
-    OUTPUTS.mkdir(exist_ok=True)
+    outputs = OUTPUTS if results == RESULTS else HERE / f"outputs_{results.stem}"
+    outputs.mkdir(exist_ok=True)
     for trial in range(1, options.repeat + 1):
         for case in cases:
             if (case["id"], trial) in done:
                 continue
-            stem = OUTPUTS / f"{case['id']}_t{trial}"
+            stem = outputs / f"{case['id']}_t{trial}"
             for suffix in ("_report.json", "_drawing.json", ".dwg"):
                 Path(f"{stem}{suffix}").unlink(missing_ok=True)
             with TemporaryDirectory() as folder:
@@ -152,18 +170,18 @@ def main() -> int:
             else:
                 message = (run.stderr or run.stdout).replace(key, "***")[-800:]
                 record.update({"error": message.strip(), "exit_code": run.returncode})
-            with RESULTS.open("a", encoding="utf-8") as stream:
+            with results.open("a", encoding="utf-8") as stream:
                 stream.write(json.dumps(record, ensure_ascii=False) + "\n")
             print(f"{case['id']} t{trial}: {record.get('verdict', 'ERROR')} ({elapsed}s)", flush=True)
             time.sleep(options.pause)
-    summarize()
+    summarize(results)
     return 0
 
 
-def summarize() -> None:
-    if not RESULTS.exists():
+def summarize(results: Path = RESULTS) -> None:
+    if not results.exists():
         return
-    rows = [json.loads(line) for line in RESULTS.read_text(encoding="utf-8").splitlines()]
+    rows = [json.loads(line) for line in results.read_text(encoding="utf-8").splitlines()]
     summary = {}
     for row in rows:
         summary.setdefault(row["id"], []).append(row.get("verdict", "error"))

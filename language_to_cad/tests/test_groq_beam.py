@@ -125,7 +125,29 @@ class GroqBeamTest(unittest.TestCase):
         report = json.loads(output.getvalue())
         self.assertEqual(report["status"], "review_required")
         self.assertTrue(any("300" in question for question in report["questions"]))
-        self.assertTrue(any("検索結果" in question for question in report["questions"]))
+        # 一致しない検索語でも登録済みの項目は示す。採否はLLMの判断と数値の照合で決まり、捏造した荷重はここで止まる。
+        self.assertTrue(all("load" in question for question in report["questions"]))
+
+    def test_unmatched_query_lists_registered_workflows(self):
+        from cad_order.groq_beam import _engineering
+        result = _engineering("一端固定 他端自由")
+        self.assertEqual(result["match_count"], 1)
+        result = _engineering("該当なし")
+        self.assertEqual(result["match_count"], 0)
+        self.assertEqual([item["id"] for item in result["workflows"]], ["rectangular_cantilever"])
+        self.assertIn("note_ja", result)
+
+    def test_non_cantilever_support_stops_even_if_the_model_accepts_it(self):
+        order = ORDER.replace("片持ち梁を設計してください。", "梁を設計してください。梁の両端は単純支持です。")
+        plan = complete_plan()
+        replies = [*catalog_replies(), response(plan)]
+        with (
+            patch("cad_order.groq.urlopen", side_effect=replies),
+            patch("cad_order.groq_beam.groq.DEFAULT_TIMEOUT", 60),
+        ):
+            report = plan_groq_beam(order)
+        self.assertEqual(report["status"], "review_required")
+        self.assertIn("支持条件が片持ち（片端固定・他端自由）か確認してください。", report["questions"])
 
     def test_section_choice_order_selects_and_exports_hollow(self):
         order_path = EXAMPLES / "ss400_section_choice_order.txt"
@@ -271,3 +293,63 @@ class GroqBeamTest(unittest.TestCase):
                 self.assertIn(f"HTTP {status}", str(failure.exception))
                 self.assertNotIn("test-key", str(failure.exception))
                 self.assertNotIn("gsk_example", str(failure.exception))
+
+
+class EvidenceWordingTest(unittest.TestCase):
+    """言い換えた注文の根拠照合。読める表記を広げても、誤った値は止まることを確かめる。"""
+
+    def setUp(self):
+        spec = json.loads((EXAMPLES / "ss400_demo_spec.json").read_text(encoding="utf-8"))
+        spec.pop("spec_version")
+        self.draft = spec
+
+    def issues(self, order, draft=None):
+        from cad_order.groq_beam import _evidence_issues
+        draft = draft or self.draft
+        return _evidence_issues(order, draft, {field: order for field in draft})
+
+    def test_katakana_units_and_per_volume_density(self):
+        order = (
+            "200ミリの片持ち梁。梁全体に合計100ニュートンの荷重が均等にかかる。材料はSS400、ヤング率205ギガパスカル、"
+            "ポアソン比0.30、密度は1立方メートルあたり7850キログラム。幅も高さも5ミリから50ミリまで1ミリ単位。"
+            "先端たわみ0.20ミリまで、曲げ応力43メガパスカルまで。"
+        )
+        self.assertEqual(self.issues(order), [])
+        wrong = json.loads(json.dumps(self.draft))
+        wrong["length_mm"] = 300
+        wrong["material"]["density_kg_m3"] = 7800
+        found = self.issues(order, wrong)
+        self.assertIn("length_mm の数値 300 と単位を注文原文で確認してください。", found)
+        self.assertIn("material の数値 7800 と単位を注文原文で確認してください。", found)
+
+    def test_load_intensity_times_length_gives_the_total(self):
+        order = ORDER.replace("全長に等分布する横荷重の合計は100 Nです", "全長にわたり0.5 N/mmの等分布荷重がかかります")
+        self.assertEqual(self.issues(order), [])
+        for total in (50, 0.5):
+            wrong = json.loads(json.dumps(self.draft))
+            wrong["load"]["total_force_n"] = total
+            self.assertIn(f"load の数値 {total} と単位を注文原文で確認してください。", self.issues(order, wrong))
+        no_length = {key: value for key, value in self.draft.items() if key != "length_mm"}
+        self.assertIn("load の数値 100 と単位を注文原文で確認してください。", self.issues(order, no_length))
+
+    def test_quotes_may_join_sentences_but_annotations_do_not_count(self):
+        from cad_order.groq_beam import _evidence_issues
+        sentences = ORDER.split("。")
+        evidence = {field: ORDER for field in self.draft}
+        evidence["section"] = "断面は中実の矩形です。" + sentences[3]
+        self.assertIn("section の根拠を注文原文から確認してください。", _evidence_issues(ORDER, self.draft, evidence))
+        evidence["section"] = sentences[0] + "。" + sentences[3]
+        self.assertEqual(_evidence_issues(ORDER, self.draft, evidence), [])
+        order = ORDER.replace("長さ200 mm", "長さ0.2 m")
+        evidence = {field: order for field in self.draft}
+        evidence["length_mm"] = "長さ0.2 mの中実矩形断面の片持ち梁 → 0.2 m = 200 mm"
+        self.assertEqual(_evidence_issues(order, self.draft, evidence), [])
+        evidence["length_mm"] = "中実矩形断面の片持ち梁 → 長さ 200 mm"
+        self.assertIn("length_mm の数値 200 と単位を注文原文で確認してください。", _evidence_issues(order, self.draft, evidence))
+
+    def test_uniform_wording_is_still_required(self):
+        self.assertEqual(self.issues(ORDER.replace("等分布する", "均一に分布する")), [])
+        self.assertIn(
+            "等分布荷重が全長に作用するか確認してください。",
+            self.issues(ORDER.replace("全長に等分布する横荷重", "横荷重")),
+        )

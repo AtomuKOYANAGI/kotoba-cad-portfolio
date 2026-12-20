@@ -1,5 +1,6 @@
 from contextlib import redirect_stderr, redirect_stdout
 from http.client import HTTPConnection
+from importlib.util import find_spec
 import io
 import json
 from pathlib import Path
@@ -15,6 +16,9 @@ from cad_order.__main__ import main
 from cad_order.detail_source import record_dwg_files
 from cad_order.drone_layout import DEMO_DIMENSIONS, _evaluate
 from cad_order.model_detail import refine_model
+
+
+needs_cadquery = unittest.skipUnless(find_spec("cadquery"), "CadQueryが無い環境では3D形状を使う検証を飛ばす")
 
 
 def review(messages, *args, **kwargs):
@@ -36,6 +40,7 @@ def review(messages, *args, **kwargs):
 @patch.dict("os.environ", {"GROQ_API_KEY": "mock-key"})
 @patch("cad_order.groq.json_completion", side_effect=review)
 class DetailWebTest(unittest.TestCase):
+    @needs_cadquery
     def test_local_session_previews_saves_and_resumes_from_latest_revision(self, model):
         saved_bytes = iter((b"AC1032approved", b"AC1032second approval"))
 

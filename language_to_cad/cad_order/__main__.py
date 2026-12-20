@@ -22,6 +22,7 @@ from .drawing import DrawingError, _unique_keys, compile_order, decode_drawing
 from .drone_layout import prepare_layout, supports_layout
 from .groq import DEFAULT_MODEL as DEFAULT_GROQ_MODEL, DEFAULT_TIMEOUT as GROQ_TIMEOUT
 from .groq_beam import plan_groq_beam
+from .redaction import redact_order
 from .language import Lexicon
 from .model_detail import DEFAULT_REQUEST
 from .program import catalog, compile_program, compile_script
@@ -59,6 +60,23 @@ def _select_beam(conditions: dict, compare_sections: bool, stock: StockDesign | 
     return solve(conditions)
 
 
+def _confirm_groq_send(sent: str, removed: list[str], *, skip: bool, redacted: bool) -> None:
+    """Groqへ送る文を表示し、利用者が y と答えたときだけ先へ進む。"""
+    lines = ["", "=== Groqへ送る文 ===", sent, ""]
+    if redacted:
+        lines += ["=== Pythonが除いたもの ===", *(f"- {item}" for item in removed or ["なし"]), ""]
+    else:
+        lines += ["（--no-redact: 顧客情報を除かずに注文全文を送ります）", ""]
+    lines.append("顧客名・担当者名・連絡先などが残っていないか確認してください。")
+    print("\n".join(lines), file=sys.stderr, flush=True)
+    if skip:
+        print("--yes が指定されたため、確認を省略して送ります。", file=sys.stderr, flush=True)
+        return
+    print("この内容をGroqへ送りますか？ [y/N] ", end="", file=sys.stderr, flush=True)
+    if sys.stdin.readline().strip().lower() not in {"y", "yes"}:
+        raise DrawingError("送信を取り消しました。Groqには何も送っていません。注文文を直してから再実行してください。")
+
+
 def _run_groq_beam(options) -> int:
     paths = [path for path in (options.out, options.report, options.dwg) if path is not None]
     destinations = [path.resolve() for path in paths]
@@ -70,10 +88,16 @@ def _run_groq_beam(options) -> int:
         raise DrawingError("--dwg には.dwgファイル名を指定してください。")
 
     stock = _load_stock(options.stock)
+    order = _read(options.file)
+    sent, removed = (order, []) if options.no_redact else redact_order(order)
+    if not sent.strip():
+        raise DrawingError("設計条件を含む文が見つからず、Groqへ送る文がありません。")
+    _confirm_groq_send(sent, removed, skip=options.yes, redacted=not options.no_redact)
     plan = plan_groq_beam(
-        _read(options.file), options.model, timeout=options.timeout,
+        sent, options.model, timeout=options.timeout,
         compare_sections=options.compare_sections, stock_design=stock is not None,
     )
+    plan["redaction"] = {"applied": not options.no_redact, "removed_count": len(removed)}
     drawing = None
     if plan["status"] == "ready":
         report, drawing = _select_beam(plan["conditions"], options.compare_sections, stock)
@@ -518,6 +542,8 @@ def main() -> int:
     groq_beam.add_argument("--progid", help="AutoCADのProgIDを指定（省略時は自動検出）")
     groq_beam.add_argument("--template", type=Path, help="AutoCAD DWTテンプレート（任意）")
     groq_beam.add_argument("--attach", action="store_true", help="起動中のAutoCADを使って新規図面を作成")
+    groq_beam.add_argument("--yes", action="store_true", help="送信前の確認を省略（伏せ字は行う）")
+    groq_beam.add_argument("--no-redact", action="store_true", help="顧客情報を除かずに注文全文を送る（過去の実験の再現用）")
     verify = commands.add_parser("validate", help="作図JSONを事前検証して要約を表示")
     verify.add_argument("drawing", type=Path)
     index = commands.add_parser("catalog", help="対応する日本語、引数、AutoCADメソッドを一覧化")

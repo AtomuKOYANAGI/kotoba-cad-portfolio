@@ -66,7 +66,7 @@ class GroqBeamTest(unittest.TestCase):
             report = directory / "plan.json"
             dwg = directory / "beam.dwg"
             args = [
-                "cad_order", "groq-beam", str(ORDER_PATH), "--out", str(drawing),
+                "cad_order", "groq-beam", str(ORDER_PATH), "--yes", "--out", str(drawing),
                 "--report", str(report), "--dwg", str(dwg), "--attach", "--progid", "AutoCAD.Application.26",
             ]
             with (
@@ -94,7 +94,7 @@ class GroqBeamTest(unittest.TestCase):
         self.assertEqual(requests[0].get_header("User-agent"), "Language-to-AutoCAD/1.0")
         sent = [json.loads(request.data) for request in requests]
         self.assertEqual(sent[0]["model"], "openai/gpt-oss-120b")
-        self.assertEqual(sent[0]["messages"][-1], {"role": "user", "content": ORDER})
+        self.assertEqual(sent[0]["messages"][-1], {"role": "user", "content": ORDER.strip()})
         self.assertEqual(json.loads(sent[1]["messages"][-1]["content"].split("\n", 1)[1])["workflows"][0]["id"],
                          "rectangular_cantilever")
         self.assertEqual(json.loads(sent[2]["messages"][-1]["content"].split("\n", 1)[1])["methods"][0]["name"], "AddBox")
@@ -110,7 +110,7 @@ class GroqBeamTest(unittest.TestCase):
         ]
         with TemporaryDirectory() as folder:
             dwg = Path(folder) / "beam.dwg"
-            args = ["cad_order", "groq-beam", str(ORDER_PATH), "--dwg", str(dwg)]
+            args = ["cad_order", "groq-beam", str(ORDER_PATH), "--yes", "--dwg", str(dwg)]
             with (
                 patch("cad_order.groq.urlopen", side_effect=replies),
                 patch("cad_order.__main__.export_dwg") as export,
@@ -135,7 +135,7 @@ class GroqBeamTest(unittest.TestCase):
         with TemporaryDirectory() as folder:
             dwg = Path(folder) / "comparison.dwg"
             report_path = Path(folder) / "comparison-report.json"
-            args = ["cad_order", "groq-beam", str(order_path), "--compare-sections",
+            args = ["cad_order", "groq-beam", str(order_path), "--yes", "--compare-sections",
                     "--report", str(report_path), "--dwg", str(dwg)]
             with (
                 patch("cad_order.groq.urlopen", side_effect=[*catalog_replies(), response(submitted)]),
@@ -161,7 +161,7 @@ class GroqBeamTest(unittest.TestCase):
         with TemporaryDirectory() as folder:
             output = Path(folder) / "installed.dwg"
             report_path = Path(folder) / "installed-report.json"
-            args = ["cad_order", "groq-beam", str(order_path), "--stock", str(EXAMPLES / "ss400_stock_installation.json"),
+            args = ["cad_order", "groq-beam", str(order_path), "--yes", "--stock", str(EXAMPLES / "ss400_stock_installation.json"),
                     "--report", str(report_path), "--dwg", str(output)]
             with (
                 patch("cad_order.groq.urlopen", side_effect=[*catalog_replies(), response(submitted)]),

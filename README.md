@@ -1,5 +1,7 @@
 # ことばCAD
 
+[![tests](https://github.com/AtomuKOYANAGI/kotoba-cad-portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/AtomuKOYANAGI/kotoba-cad-portfolio/actions/workflows/tests.yml)
+
 自然言語で指定した形状や寸法から、AutoCADの図面を自動生成してDWGに出力する個人開発です。日本語の指示を**作図JSONに変換し、Pythonで検証してからAutoCADで作図**します。
 
 [提出用ポートフォリオ（PDF）](KotobaCAD_Portfolio.pdf) · [公開デモ](https://kotoba-cad-demo.atom01090109.chatgpt.site/)
@@ -15,9 +17,11 @@
 
 この注文に加えて、仕切りなどの設置条件と部品カタログを用意しました。関節の負荷を計算するのに足りない荷物の質量は、実行中にPythonが質問し、0.5 kgと回答しています。
 
-![ことばCADに収録したロボットアームのCADモデル例。台座、関節、リンク、把持部を組み合わせた構成。](robot-arm.jpg)
+確定した条件をもとに、部品カタログからアームの構成を選び、搬送経路の干渉と関節の負荷を確認して、把持時・配置時の作図データを生成します。下図はこの注文から生成したDWGをAutoCADで表示したものです（荷物は橙、仕切りは灰色）。
 
-確定した条件をもとに、部品カタログからアームの構成を選び、搬送経路の干渉と関節の負荷を確認して、把持時・配置時の作図データを生成します。
+| 把持時（斜め横から） | 把持時（真上から） | 配置時（真上から） |
+|---|---|---|
+| ![把持姿勢のアームを斜め横から見たAutoCADの表示。](language_to_cad/examples/robot_design/robot-pick-side.png) | ![把持姿勢を真上から見た表示。荷物は仕切りの手前側にある。](language_to_cad/examples/robot_design/robot-pick-top.png) | ![配置姿勢を真上から見た表示。荷物は仕切りの向こう側にある。](language_to_cad/examples/robot_design/robot-place-top.png) |
 
 ## 作図例　四つ穴プレート
 
@@ -51,9 +55,10 @@
 | [beam_order_production](experiments/beam_order_production/) | 本番の指示文と出力形式で7Bを再検証し、開発時の単位の誤り（205 GPaを205 MPa）が再現するかを確認 |
 | [paraphrase_robustness](experiments/paraphrase_robustness/) | デモと同じ条件を言い換えた10問と止まるべき5問で、補正と照合がデモ文型に過剰適合していないかを検証 |
 | [end_to_end_timing](experiments/end_to_end_timing/) | 注文からDWG保存までの所要時間を、ローカル7BとGroqで段階別に計測 |
+| [customer_info_redaction](experiments/customer_info_redaction/) | 注文の顧客情報をPythonで伏せてからGroqへ送り、設計結果が変わらないか・送信した顧客情報の件数を比較 |
 
 ## ソースコード
 
 アプリ本体のソースコードは [language_to_cad](language_to_cad/) にあります。日本語の注文から作図JSONを作る処理、Pythonによる検証、片持ち梁とロボットアームの設計計算、AutoCAD ActiveXでの作図、Groqとの連携、テストを含みます。使い方は [language_to_cad/README.md](language_to_cad/README.md) を参照してください。
 
-JSONの生成と検証はPython 3.10以上の標準ライブラリだけで動きます。DWG出力にはWindows版AutoCADとpywin32が必要です。動作確認はAutoCAD Mechanical 2027で行いました。Groqを使う機能では、APIキーを環境変数 `GROQ_API_KEY` に設定します。キーはリポジトリに含めていません。
+JSONの生成と検証はPython 3.10以上の標準ライブラリだけで動きます。単体テストは `cd language_to_cad && python -m unittest discover -s tests` で実行でき、GitHub Actionsでも毎回実行しています（CadQueryを使う3D形状の検証8件は、CadQueryが無い環境ではスキップ）。DWG出力にはWindows版AutoCADとpywin32が必要です。動作確認はAutoCAD Mechanical 2027で行いました。Groqを使う機能では、APIキーを環境変数 `GROQ_API_KEY` に設定します。キーはリポジトリに含めていません。

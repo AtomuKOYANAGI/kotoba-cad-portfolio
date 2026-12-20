@@ -43,7 +43,14 @@
 
 ## 比較実験
 
-日本語の注文から設計条件を抽出する工程について、ローカルの7Bモデルと Groq 経由の120Bモデルを比べた実験のコードと記録を [experiments/beam_extraction](experiments/beam_extraction/) に置いています。
+実験ごとにコード、記録、結果をまとめたREADMEを [experiments](experiments/) に置いています。結果の考察はポートフォリオ（PDF）の第5章にあります。
+
+| 実験 | 内容 |
+|---|---|
+| [beam_extraction](experiments/beam_extraction/) | 注文から設計条件を抽出する工程を、ローカルの7BとGroq経由の120Bで比較（5問×9項目） |
+| [beam_order_production](experiments/beam_order_production/) | 本番の指示文と出力形式で7Bを再検証し、開発時の単位の誤り（205 GPaを205 MPa）が再現するかを確認 |
+| [paraphrase_robustness](experiments/paraphrase_robustness/) | デモと同じ条件を言い換えた10問と止まるべき5問で、補正と照合がデモ文型に過剰適合していないかを検証 |
+| [end_to_end_timing](experiments/end_to_end_timing/) | 注文からDWG保存までの所要時間を、ローカル7BとGroqで段階別に計測 |
 
 ## ソースコード
 

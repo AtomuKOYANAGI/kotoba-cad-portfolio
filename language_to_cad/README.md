@@ -256,7 +256,7 @@ AutoCADで出力した把持・配置姿勢です。荷物は橙、仕切りは�
 
 | 視点 | 把持姿勢 | 配置姿勢 |
 | --- | --- | --- |
-| 真上 | ![真上から見た把持姿勢。荷物は仕切りの手前側にある。](examples/robot_design/robot-pick-top.png) | ![真上から見た配置姿勢。荷物は仕切りの反対側にある。](examples/robot_design/robot-place-top.png) |
+| 真上 | ![真上から見た把持姿勢。荷物は仕切り（灰色の長方形）より下にある。](examples/robot_design/robot-pick-top.png) | ![真上から見た配置姿勢。荷物は仕切りより上、反対側にある。](examples/robot_design/robot-place-top.png) |
 | 斜め上（台座の後方） | ![斜め上から見た把持姿勢。荷物は半透明の仕切りの右側にある。](examples/robot_design/robot-pick-side.png) | ![斜め上から見た配置姿勢。荷物は半透明の仕切りの左側にある。](examples/robot_design/robot-place-side.png) |
 
 出力レポートには候補ごとの採否、部品IDと推定質量、経路上の工具座標・関節角、肩・肘の必要保持トルクを記録します。把持・配置姿勢の作図JSONはアームに加えて、荷物と禁止領域を参照立体として含みます。両姿勢のSTEPも同梱しています。姿勢の途中は関節角の線形補間です。逆運動学では通常の肘の両分岐を評価し、関節範囲に合う組み合わせを調べます。採用順は合格した候補の中で最小のアーム質量、同質量なら関節移動量です。

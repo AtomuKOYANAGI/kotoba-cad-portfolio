@@ -35,6 +35,40 @@ def _registered_autocad_versions() -> list[str]:
     return sorted(versions, key=versions.get, reverse=True)
 
 
+_BUSY_SECONDS = 60  # AutoCADが処理中で呼び出しを断る間、待ち続ける上限
+_BUSY_RESULTS = {0x80010001, 0x8001010A}  # RPC_E_CALL_REJECTED, RPC_E_SERVERCALL_RETRYLATER
+
+
+def _when_ready(call, com_error, *, limit=_BUSY_SECONDS, pause=0.25):
+    """AutoCADが処理中で断った呼び出しを、少し待って再試行する。
+
+    新規図面を作った直後のAutoCADは、プロパティの参照も拒否することがある。
+    pywin32の動的ディスパッチでは、拒否が AttributeError（"<unknown>.Count" など）として現れる。
+    """
+    deadline = monotonic() + limit
+    while True:
+        try:
+            return call()
+        except (AttributeError, com_error) as error:
+            result = error.args[0] if isinstance(error, com_error) and error.args else None
+            # Python側の属性の誤り（"... object has no attribute ..."）は待っても直らないので再試行しない。
+            busy = (isinstance(error, AttributeError) and "object has no attribute" not in str(error)) or (
+                isinstance(result, int) and (result & 0xffffffff) in _BUSY_RESULTS
+            )
+            if not busy or monotonic() >= deadline:
+                raise
+        sleep(pause)
+
+
+def _wait_until_idle(app, com_error, *, limit=_BUSY_SECONDS, pause=0.25):
+    """コマンドや図面作成が終わり、AutoCADが次の呼び出しを受け付けるまで待つ。"""
+    deadline = monotonic() + limit
+    while not _when_ready(lambda: app.GetAcadState().IsQuiescent, com_error, limit=limit, pause=pause):
+        if monotonic() >= deadline:
+            raise DrawingError(f"AutoCADが {limit} 秒以内に操作を受け付ける状態になりませんでした。")
+        sleep(pause)
+
+
 def _connect_autocad(progid, attach, com, dispatch, com_error):
     def connect(name):
         if attach:
@@ -230,7 +264,8 @@ def export_dwg(
             doc, model_space = _new_drawing(app, template, pywintypes.com_error)
             save_attempted = False
             try:
-                if not automation and model_space.Count != 0:
+                _wait_until_idle(app, pywintypes.com_error)
+                if not automation and _when_ready(lambda: model_space.Count, pywintypes.com_error) != 0:
                     raise DrawingError("作図用にモデル空間が空のDWTファイルを指定してください。")
                 doc.SetVariable("INSUNITS", VARIANT(pythoncom.VT_I2, 4))
                 if automation:

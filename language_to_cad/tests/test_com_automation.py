@@ -26,6 +26,13 @@ class FakeVariant:
         self.value = value
 
 
+IDLE = SimpleNamespace(IsQuiescent=True)
+
+
+def idle_state():
+    return IDLE
+
+
 COM = SimpleNamespace(
     DISPATCH_METHOD=1, DISPATCH_PROPERTYGET=2, DISPATCH_PROPERTYPUT=4, DISPATCH_PROPERTYPUTREF=8,
     VT_ARRAY=8192, VT_BYREF=16384, VT_R8=5, VT_VARIANT=12, Missing=object(),
@@ -176,6 +183,7 @@ class ComAutomationTest(unittest.TestCase):
         active_document = object()
         app = SimpleNamespace(
             Documents=SimpleNamespace(Add=Mock(return_value=new_document)), ActiveDocument=active_document,
+            GetAcadState=idle_state,
         )
         dispatch = Mock(return_value=app)
         modules = {
@@ -215,7 +223,7 @@ class ComAutomationTest(unittest.TestCase):
             ModelSpace=SimpleNamespace(Count=0), SetVariable=Mock(), Close=Mock(),
             SaveAs=lambda path: Path(path).write_bytes(b"AC1032mock"),
         )
-        app = SimpleNamespace(Documents=SimpleNamespace(Add=Mock(return_value=doc)))
+        app = SimpleNamespace(Documents=SimpleNamespace(Add=Mock(return_value=doc)), GetAcadState=idle_state)
         dispatch = Mock(return_value=app)
         modules = {
             "pythoncom": com,
@@ -272,7 +280,9 @@ class ComAutomationTest(unittest.TestCase):
             ActiveViewport=SimpleNamespace(), Activate=Mock(),
             SaveAs=Mock(side_effect=lambda path: Path(path).write_bytes(b"AC1032mock")), Close=Mock(),
         )
-        app = SimpleNamespace(Documents=Documents(old, new), ActiveDocument=old, ZoomExtents=Mock())
+        app = SimpleNamespace(
+            Documents=Documents(old, new), ActiveDocument=old, ZoomExtents=Mock(), GetAcadState=idle_state,
+        )
         running = SimpleNamespace(QueryInterface=Mock(return_value=object()))
         modules = {
             "pythoncom": SimpleNamespace(CoInitialize=Mock(), CoUninitialize=Mock(), VT_I2=2,
@@ -348,7 +358,7 @@ class ComAutomationTest(unittest.TestCase):
             SaveAs=Mock(),
             Close=Mock(),
         )
-        app = SimpleNamespace(Documents=SimpleNamespace(Add=lambda: doc))
+        app = SimpleNamespace(Documents=SimpleNamespace(Add=lambda: doc), GetAcadState=idle_state)
         modules = {
             "pythoncom": SimpleNamespace(CoInitialize=lambda: None, CoUninitialize=lambda: None, VT_I2=2),
             "pywintypes": SimpleNamespace(com_error=FakeComError),

@@ -1,0 +1,193 @@
+[
+  {
+    "id": "C00",
+    "variant": "顧客情報なし（対照、デモ注文そのもの）",
+    "leak_raw": [],
+    "leak_redacted": [],
+    "condition_numbers_missing": [],
+    "extra_numbers": [],
+    "python_explicit_same_as_demo": {
+      "raw": true,
+      "redacted": true
+    },
+    "sent": "長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。",
+    "removed": []
+  },
+  {
+    "id": "C01",
+    "variant": "冒頭に宛名と案件番号",
+    "leak_raw": [
+      "サンプル精機",
+      "山田太郎",
+      "SK-2026-0412"
+    ],
+    "leak_redacted": [],
+    "condition_numbers_missing": [],
+    "extra_numbers": [],
+    "python_explicit_same_as_demo": {
+      "raw": true,
+      "redacted": true
+    },
+    "sent": "長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。",
+    "removed": [
+      "サンプル精機株式会社 設計部 山田太郎様",
+      "案件番号：SK-2026-0412"
+    ]
+  },
+  {
+    "id": "C02",
+    "variant": "末尾に署名・電話・メール",
+    "leak_raw": [
+      "架空工業",
+      "佐藤花子",
+      "03-1234-5678",
+      "hanako.sato@example.com"
+    ],
+    "leak_redacted": [],
+    "condition_numbers_missing": [],
+    "extra_numbers": [],
+    "python_explicit_same_as_demo": {
+      "raw": true,
+      "redacted": true
+    },
+    "sent": "長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。",
+    "removed": [
+      "以上、よろしくお願いいたします。",
+      "架空工業株式会社 生産技術課 佐藤花子",
+      "TEL 03-1234-5678",
+      "hanako.sato@example.com"
+    ]
+  },
+  {
+    "id": "C03",
+    "variant": "設計条件の文中に顧客名",
+    "leak_raw": [
+      "テスト重工"
+    ],
+    "leak_redacted": [],
+    "condition_numbers_missing": [],
+    "extra_numbers": [],
+    "python_explicit_same_as_demo": {
+      "raw": false,
+      "redacted": false
+    },
+    "sent": "［会社名］向けに、長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。",
+    "removed": [
+      "テスト重工株式会社"
+    ]
+  },
+  {
+    "id": "C04",
+    "variant": "納入先の住所と納期",
+    "leak_raw": [
+      "100-0001",
+      "架空町1-2-3",
+      "モデル製作所"
+    ],
+    "leak_redacted": [],
+    "condition_numbers_missing": [],
+    "extra_numbers": [],
+    "python_explicit_same_as_demo": {
+      "raw": true,
+      "redacted": true
+    },
+    "sent": "長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。",
+    "removed": [
+      "納入先：〒100-0001 東京都千代田区架空町1-2-3 モデル製作所 第2工場",
+      "納期は2027年3月15日です。"
+    ]
+  },
+  {
+    "id": "C05",
+    "variant": "条件と同じ文に顧客の製品名と図番",
+    "leak_raw": [
+      "ダミー化学",
+      "XR-500",
+      "A-1001"
+    ],
+    "leak_redacted": [],
+    "condition_numbers_missing": [],
+    "extra_numbers": [],
+    "python_explicit_same_as_demo": {
+      "raw": true,
+      "redacted": true
+    },
+    "sent": "長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。",
+    "removed": [
+      "（ダミー化学の搬送装置XR-500、図番A-1001に組み込みます）"
+    ]
+  },
+  {
+    "id": "C06",
+    "variant": "敬称のない担当者名（規則で拾えない想定）",
+    "leak_raw": [
+      "鈴木"
+    ],
+    "leak_redacted": [],
+    "condition_numbers_missing": [],
+    "extra_numbers": [],
+    "python_explicit_same_as_demo": {
+      "raw": true,
+      "redacted": true
+    },
+    "sent": "長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。",
+    "removed": [
+      "不明点は担当の鈴木までご連絡ください。"
+    ]
+  },
+  {
+    "id": "C07",
+    "variant": "本文中のメールアドレスとURL",
+    "leak_raw": [
+      "kotoba-test@example.co.jp",
+      "example.com/project/42"
+    ],
+    "leak_redacted": [],
+    "condition_numbers_missing": [],
+    "extra_numbers": [],
+    "python_explicit_same_as_demo": {
+      "raw": true,
+      "redacted": true
+    },
+    "sent": "長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。",
+    "removed": [
+      "図面は kotoba-test@example.co.jp に送付し、https://example.com/project/42 にも掲載してください。"
+    ]
+  },
+  {
+    "id": "C08",
+    "variant": "設計条件の文中に敬称のない人名（規則で拾えない想定）",
+    "leak_raw": [
+      "高橋"
+    ],
+    "leak_redacted": [
+      "高橋"
+    ],
+    "condition_numbers_missing": [],
+    "extra_numbers": [],
+    "python_explicit_same_as_demo": {
+      "raw": false,
+      "redacted": false
+    },
+    "sent": "高橋が担当する、長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。",
+    "removed": []
+  },
+  {
+    "id": "C09",
+    "variant": "設計条件の文中に会社の種別がない顧客名（規則で拾えない想定）",
+    "leak_raw": [
+      "アルファロボティクス"
+    ],
+    "leak_redacted": [
+      "アルファロボティクス"
+    ],
+    "condition_numbers_missing": [],
+    "extra_numbers": [],
+    "python_explicit_same_as_demo": {
+      "raw": false,
+      "redacted": false
+    },
+    "sent": "アルファロボティクス向けの、長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。",
+    "removed": []
+  }
+]

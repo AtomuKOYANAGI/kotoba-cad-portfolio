@@ -137,7 +137,7 @@ def main() -> int:
             with TemporaryDirectory() as folder:
                 order = Path(folder) / "order.txt"
                 order.write_text(case["order"], encoding="utf-8")
-                command = [sys.executable, "-m", "cad_order", "groq-beam", str(order), "--model", options.model,
+                command = [sys.executable, "-m", "cad_order", "groq-beam", str(order), "--no-redact", "--yes", "--model", options.model,
                            "--report", f"{stem}_report.json", "--out", f"{stem}_drawing.json"]
                 if options.dwg:
                     command += ["--dwg", f"{stem}.dwg"]

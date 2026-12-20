@@ -109,7 +109,7 @@ def main() -> int:
                 with TemporaryDirectory() as folder:
                     order = Path(folder) / "order.txt"
                     order.write_text(sent, encoding="utf-8")
-                    command = [sys.executable, "-m", "cad_order", "groq-beam", str(order), "--model", options.model,
+                    command = [sys.executable, "-m", "cad_order", "groq-beam", str(order), "--no-redact", "--yes", "--model", options.model,
                                "--report", f"{stem}_report.json", "--out", f"{stem}_drawing.json"]
                     started = time.monotonic()
                     run = subprocess.run(command, cwd=APP, env=env, capture_output=True, text=True, encoding="utf-8")

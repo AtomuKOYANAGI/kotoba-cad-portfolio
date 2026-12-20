@@ -166,6 +166,8 @@ set /p "GROQ_API_KEY=Groq API key: "
 py -m cad_order groq-beam examples\beam\ss400_demo_order.txt --out ss400-groq.json --report ss400-groq-report.json
 ```
 
+Groqへ送る前に、Pythonが注文文から顧客情報を除きます。設計条件の語を含む文だけを残し、その中の会社名・敬称付きの人名・メール・URL・電話番号・郵便番号・括弧書きを伏せます。続いて、送る文と除いたものを画面に表示し、`y` と答えたときだけ送信します。敬称のない人名など、規則で拾えない名前はこの画面で確認してください。確認を省略するには `--yes`（伏せ字は行う）、伏せ字をせずに注文全文を送るには `--no-redact` を付けます。
+
 DWGまで一度に出すには、AutoCADを開き、同じコマンドに `--dwg ss400-groq.dwg --attach` を追加します。AutoCADの登録に合わせて `--progid AutoCAD.Application.26` などを指定できます。出力済みの作図JSONからは既存の `export` を実行できます。再実行時は新しい出力名を指定します。
 
 レポートには条件の原文、照会したカタログ項目と出典、計算結果を記録します。終了コード4は確認が必要な注文です。表示された `questions` に沿って注文文を補足し、新しい出力名で実行してください。終了コード3では、計算結果に選定できる断面がありません。より軽い追加解析候補が残る場合は、計算結果が `feasible_lighter_candidates_need_analysis` になります。

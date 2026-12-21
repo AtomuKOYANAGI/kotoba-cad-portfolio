@@ -1,0 +1,27 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # 標準ライブラリだけで動く。AutoCAD・CadQuery・Groq・Ollama を使う検証はスキップかモックで代替する。
+      - name: Unit tests
+        working-directory: language_to_cad
+        run: python -m unittest discover -s tests -v
+      - name: Paraphrase experiment (offline check)
+        working-directory: experiments/paraphrase_robustness
+        run: |
+          python hand_calc.py
+          python run_paraphrase.py --offline --check

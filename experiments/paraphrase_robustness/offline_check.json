@@ -30,9 +30,7 @@
     "regex_fields": [
       "material.youngs_modulus_mpa"
     ],
-    "evidence_issues_with_perfect_llm": [
-      "等分布荷重が全長に作用するか確認してください。"
-    ]
+    "evidence_issues_with_perfect_llm": []
   },
   {
     "id": "P05",
@@ -41,28 +39,13 @@
       "length_mm",
       "material.youngs_modulus_mpa"
     ],
-    "evidence_issues_with_perfect_llm": [
-      "load の数値 100 と単位を注文原文で確認してください。"
-    ]
+    "evidence_issues_with_perfect_llm": []
   },
   {
     "id": "P06",
     "variant": "カタカナ単位（ミリ・ニュートン・ギガパスカル）と口語",
     "regex_fields": [],
-    "evidence_issues_with_perfect_llm": [
-      "length_mm の数値 200 と単位を注文原文で確認してください。",
-      "load の数値 100 と単位を注文原文で確認してください。",
-      "material の数値 205000 と単位を注文原文で確認してください。",
-      "material の数値 7850 と単位を注文原文で確認してください。",
-      "section の数値 5 と単位を注文原文で確認してください。",
-      "section の数値 50 と単位を注文原文で確認してください。",
-      "section の数値 1 と単位を注文原文で確認してください。",
-      "section の数値 5 と単位を注文原文で確認してください。",
-      "section の数値 50 と単位を注文原文で確認してください。",
-      "section の数値 1 と単位を注文原文で確認してください。",
-      "limits の数値 0.2 と単位を注文原文で確認してください。",
-      "limits の数値 43 と単位を注文原文で確認してください。"
-    ]
+    "evidence_issues_with_perfect_llm": []
   },
   {
     "id": "P07",
@@ -136,6 +119,71 @@
     "regex_fields": [
       "length_mm",
       "load",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": null
+  },
+  {
+    "id": "N01",
+    "variant": "メール文体（挨拶・条件が文中に散在）",
+    "regex_fields": [
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "N02",
+    "variant": "表形式（項目｜値）",
+    "regex_fields": [],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "N03",
+    "variant": "英語の注文",
+    "regex_fields": [],
+    "evidence_issues_with_perfect_llm": [
+      "length_mm の数値 200 と単位を注文原文で確認してください。",
+      "load の数値 100 と単位を注文原文で確認してください。",
+      "等分布荷重が全長に作用するか確認してください。",
+      "material の数値 7850 と単位を注文原文で確認してください。",
+      "section の数値 5 と単位を注文原文で確認してください。",
+      "section の数値 5 と単位を注文原文で確認してください。"
+    ]
+  },
+  {
+    "id": "N04",
+    "variant": "荷重強度をkN/m、長さをmで指定（0.5 kN/m×0.2 m）",
+    "regex_fields": [
+      "length_mm",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "N05",
+    "variant": "応力を N/mm² で表記、範囲を最小・最大で表記",
+    "regex_fields": [
+      "length_mm"
+    ],
+    "evidence_issues_with_perfect_llm": [
+      "material の数値 205000 と単位を注文原文で確認してください。",
+      "limits の数値 43 と単位を注文原文で確認してください。"
+    ]
+  },
+  {
+    "id": "S06",
+    "variant": "両端固定（片持ちではない）",
+    "regex_fields": [
+      "load",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": null
+  },
+  {
+    "id": "S07",
+    "variant": "等分布と自由端集中の複合荷重（登録外）",
+    "regex_fields": [
+      "length_mm",
       "material.youngs_modulus_mpa"
     ],
     "evidence_issues_with_perfect_llm": null

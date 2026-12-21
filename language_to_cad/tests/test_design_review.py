@@ -1,5 +1,6 @@
 from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
+from importlib.util import find_spec
 import io
 import json
 from pathlib import Path
@@ -11,6 +12,9 @@ from cad_order.__main__ import main
 from cad_order.design_review import ARM, BEAM, CONCEPT, run_design_review
 from cad_order.drawing import DrawingError
 from cad_order.program import compile_program
+
+
+needs_cadquery = unittest.skipUnless(find_spec("cadquery"), "CadQueryが無い環境では3D形状を使う検証を飛ばす")
 
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples"
@@ -58,6 +62,7 @@ class DesignReviewTest(unittest.TestCase):
         review_input = json.loads(model.call_args_list[1].args[0][1]["content"])
         return report, review_input
 
+    @needs_cadquery
     def test_interactive_robot_cli_asks_only_missing_mass(self):
         samples = EXAMPLES / "robot_design"
         proposal = {
@@ -692,6 +697,7 @@ class DesignReviewTest(unittest.TestCase):
         self.assertIsNone(report["search_handoff"])
         self.assertEqual(report["evaluation_inputs"], BEAM_SPEC)
 
+    @needs_cadquery
     def test_robot_evaluates_only_the_initial_configuration_and_keeps_catalog_constraints(self):
         proposal = {"workflow": ARM, "concept": "3軸アーム", "questions": [],
                     "candidate": {"mount_id": "DEMO-MOUNT-OTHER", "link_set_id": "DEMO-PLATES-SLIM",

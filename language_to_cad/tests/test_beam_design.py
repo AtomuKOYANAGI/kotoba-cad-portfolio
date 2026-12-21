@@ -122,6 +122,13 @@ class BeamDesignTest(unittest.TestCase):
         self.assertNotIn("load.total_force_n", result["missing_fields"])
         self.assertEqual(result["questions"], ["荷重の種類を教えてください。"])
         self.assertEqual(request.call_args[0][0].full_url, "http://127.0.0.1:11434/api/chat")
+        self.assertEqual(json.loads(request.call_args[0][0].data)["options"]["num_predict"], 2048)
+
+    def test_ollama_output_cap_is_reported_as_truncated(self):
+        packet = {"message": {"content": '{"draft":{'}, "done": True, "done_reason": "length"}
+        with patch("cad_order.beam_order.urlopen", return_value=BytesIO(json.dumps(packet).encode())):
+            with self.assertRaisesRegex(DrawingError, "生成上限"):
+                draft_beam_order("長さ200 mm", "local-model")
 
     def test_explicit_source_corrects_model_errors_in_ss400_order(self):
         expected = json.loads(EXAMPLE.with_name("ss400_demo_spec.json").read_text(encoding="utf-8"))

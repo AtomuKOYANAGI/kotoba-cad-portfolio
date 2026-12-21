@@ -15,6 +15,8 @@ from .drawing import DrawingError, _unique_keys
 
 
 DEFAULT_TIMEOUT = 600
+# 下書きJSONは数百トークンで収まる。7Bが同じ文字列を出し続けて止まらない場合に備えて上限を置く。
+MAX_OUTPUT_TOKENS = 2048
 
 NUMBER = {"type": "number"}
 STRING = {"type": "string"}
@@ -249,7 +251,7 @@ def draft_beam_order(
         "messages": [{"role": "system", "content": prompt}, {"role": "user", "content": order}],
         "stream": True,
         "format": RESPONSE,
-        "options": {"temperature": 0},
+        "options": {"temperature": 0, "num_predict": MAX_OUTPUT_TOKENS},
     }
     request = Request(
         "http://127.0.0.1:11434/api/chat",

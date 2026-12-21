@@ -1,5 +1,6 @@
 from contextlib import redirect_stderr, redirect_stdout
 from copy import deepcopy
+from importlib.util import find_spec
 import io
 import json
 from math import pi
@@ -17,6 +18,9 @@ from cad_order.drawing import DrawingError
 from cad_order.drone_layout import DEMO_DIMENSIONS, _evaluate
 from cad_order.model_detail import refine_model
 from cad_order.program import compile_program
+
+
+needs_cadquery = unittest.skipUnless(find_spec("cadquery"), "CadQueryが無い環境では3D形状を使う検証を飛ばす")
 
 
 def proposal(prompt, rows):
@@ -233,6 +237,7 @@ class ModelDetailTest(unittest.TestCase):
             self.assertEqual(selected_path, folder / "arm-place-review.json")
             self.assertEqual(selected["dwg_export"]["files"], {"place": str(place)})
 
+    @needs_cadquery
     def test_cli_covers_drone_parts_and_connections_and_retains_source(self, model):
         def select_features(messages, *args, **kwargs):
             prompt = json.loads(messages[1]["content"])
@@ -382,6 +387,7 @@ class ModelDetailTest(unittest.TestCase):
                 load_detail_source(original, report)
             model.assert_not_called()
 
+    @needs_cadquery
     def test_default_detail_changes_previously_refined_drone_with_pending_interfaces(self, model):
         from tools.verify_solids import construct
 
@@ -428,6 +434,7 @@ class ModelDetailTest(unittest.TestCase):
         self.assertEqual(set(saved["detail"]["features"]["arm_1"]), {"corner_chamfer", "top_pocket"})
         self.assertEqual(set(saved["detail"]["features"]["motor_1"]), {"ring_groove", "end_recess"})
 
+    @needs_cadquery
     def test_delegated_detail_changes_revision_three_only_after_confirmation(self, model):
         from tools.verify_solids import construct
 
@@ -620,6 +627,7 @@ class ModelDetailTest(unittest.TestCase):
         self.assertEqual(statuses["interface:deck_to_equipment"], "rejected")
         self.assertNotIn("applied", statuses.values())
 
+    @needs_cadquery
     def test_groq_clarifies_body_size_and_rebuilds_the_named_part(self, model):
         from tools.verify_solids import construct
 
@@ -772,6 +780,7 @@ class ModelDetailTest(unittest.TestCase):
         self.assertIn("上面ポケット", item["reason"])
         self.assertEqual(third["evaluation"]["drawings"], second["evaluation"]["drawings"])
 
+    @needs_cadquery
     def test_repeat_with_confirmed_holes_and_reject_outside_centers(self, model):
         original = {
             "schema_version": 2, "units": "mm", "outputs": ["plate"],

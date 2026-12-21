@@ -43,7 +43,8 @@ INSTRUCTIONS = PROMPT.rsplit("\n", 1)[0] + """
 calculation_idやcad_methodなど、カタログで解決する識別子は注文者に質問しないでください。
 対象外、確認が必要な適用条件、または未確定の入力がある場合は質問を返してください。
 梁の形状、材質、荷重、許容値や探索条件を推測で補わないでください。
-draftの各トップレベル項目を裏付ける注文の連続した原文をevidenceに転記してください。単位、範囲、刻みを含めてください。
+draftの各トップレベル項目を裏付ける注文の原文をevidenceに転記してください。単位、範囲、刻みを含めてください。
+evidenceは原文を一字一句そのまま写し、換算式や説明を書き加えないでください。根拠が離れた複数の文にある場合は、各文を原文のまま「。」で区切って並べてください。
 指定のJSON Schemaに従ってJSONオブジェクトを1つ返してください。
 不明な項目は省略し、分かっている項目はdraftに入れてください。
 evidenceとquestionsは該当がない場合も空のオブジェクト、空の配列として含めます。
@@ -66,11 +67,19 @@ def _normalized(text: str) -> str:
 
 def _engineering(query: str, *, compare_sections: bool = False, stock_design: bool = False) -> dict:
     catalog = engineering_catalog()
-    workflows = []
+    terms = query.casefold().split()
+    ranked = []
     for workflow in catalog["workflows"]:
         searchable = _normalized(json.dumps(workflow, ensure_ascii=False)).casefold()
-        if not all(term in searchable for term in query.casefold().split()):
-            continue
+        # 語の一部でも一致すれば候補にし、一致した語の数で並べる。項目の採否はLLMの判断とPythonの照合で決める。
+        hits = sum(term in searchable for term in terms)
+        if hits:
+            ranked.append((-hits, len(ranked), workflow))
+    matched = [workflow for *_, workflow in sorted(ranked, key=lambda item: item[:2])]
+    # 一致が無い場合も、登録済みの項目（数件）を示して、注文が該当するかをLLMに判断させる。
+    candidates = matched or catalog["workflows"]
+    workflows = []
+    for workflow in candidates:
         execution_models = [
             model["id"] for model in workflow["models"] if model["use"] == "screening_and_constraint_evaluation"
         ]
@@ -92,7 +101,10 @@ def _engineering(query: str, *, compare_sections: bool = False, stock_design: bo
             entry["assumptions"] = selection["assumptions"]
             entry["stock_selection"] = selection
         workflows.append(entry)
-    return {"catalog_version": catalog["catalog_version"], "match_count": len(workflows), "workflows": workflows[:3]}
+    result = {"catalog_version": catalog["catalog_version"], "match_count": len(matched), "workflows": workflows[:3]}
+    if not matched:
+        result["note_ja"] = "検索語に一致する項目が無いため、登録済みの全項目を示します。該当しない場合は質問してください。"
+    return result
 
 
 def _stock_cad_methods() -> set[str]:
@@ -120,16 +132,36 @@ def _autocad(query: str, *, compare_sections: bool = False, stock_design: bool =
 
 QUANTITY = re.compile(
     r"(?<![a-z0-9.])([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?(?:e[+-]?\d+)?)"
-    r"(?:\s*(kg\s*/\s*m3|g\s*/\s*cm3|gpa|mpa|kn|mm|cm|n(?!\s*/)|m))?(?![a-z0-9.])"
+    r"(?:\s*(kg\s*/\s*m3|g\s*/\s*cm3|kn\s*/\s*mm|kn\s*/\s*m|n\s*/\s*mm|n\s*/\s*m"
+    r"|gpa|mpa|kn|mm|cm|n(?!\s*/)|m))?(?![a-z0-9.])"
 )
 LENGTH = {"mm": 1, "cm": 10, "m": 1000}
 FORCE = {"n": 1, "kn": 1000}
 STRESS = {"mpa": 1, "gpa": 1000}
 DENSITY = {"kg/m3": 1, "g/cm3": 1000}
+LINE_LOAD = {"n/mm": Decimal(1), "kn/mm": Decimal(1000), "n/m": Decimal("0.001"), "kn/m": Decimal(1)}
+
+# 片仮名・漢字の単位を記号に置き換えてから数値と単位を読む。密度の「1立方メートルあたり7850キログラム」も扱う。
+_PER_VOLUME = (
+    (re.compile(r"(?:1\s*)?立方メートル(?:あたり|当たり|につき)\s*(?:は|が)?\s*(\d[\d,.]*)\s*(?:キログラム|kg)"), r"\1 kg/m3"),
+    (re.compile(r"(?:1\s*)?立方センチ(?:メートル)?(?:あたり|当たり|につき)\s*(?:は|が)?\s*(\d[\d,.]*)\s*(?:グラム|g)"), r"\1 g/cm3"),
+)
+_UNIT_WORDS = (
+    ("ギガパスカル", "GPa"), ("メガパスカル", "MPa"), ("キロニュートン", "kN"), ("ニュートン", "N"),
+    ("ミリメートル", "mm"), ("センチメートル", "cm"), ("ミリ", "mm"), ("センチ", "cm"), ("メートル", "m"),
+)
+
+
+def _unit_symbols(text: str) -> str:
+    for pattern, replacement in _PER_VOLUME:
+        text = pattern.sub(replacement, text)
+    for word, symbol in _UNIT_WORDS:
+        text = re.sub(rf"(?<=\d)\s*{word}", symbol, text)
+    return text
 
 
 def _quantities(text: str) -> set[tuple[Decimal, str]]:
-    text = text.casefold()
+    text = _unit_symbols(text).casefold()
     matches = list(QUANTITY.finditer(text))
     values = [(Decimal(match[1].replace(",", "")), re.sub(r"\s", "", match[2] or "")) for match in matches]
     result = set(values)
@@ -142,6 +174,16 @@ def _quantities(text: str) -> set[tuple[Decimal, str]]:
 
 def _contains_quantity(extracted: set[tuple[Decimal, str]], value, units: dict) -> bool:
     return any(unit in units and amount * units[unit] == Decimal(str(value)) for amount, unit in extracted)
+
+
+def _line_load_total(extracted: set[tuple[Decimal, str]], total, length_mm) -> bool:
+    """荷重強度（N/mm など）×梁の長さが、抽出した合力と一致するか。"""
+    if length_mm is None:
+        return False
+    return any(
+        unit in LINE_LOAD and amount * LINE_LOAD[unit] * Decimal(str(length_mm)) == Decimal(str(total))
+        for amount, unit in extracted
+    )
 
 
 def _grid_issues(quote: str, section: dict) -> list[str]:
@@ -187,20 +229,51 @@ def _required_quantities(draft: dict) -> dict:
     }
 
 
+_QUOTE_SPLIT = re.compile(r"[。\n]|…+|\.{3,}|\s/\s")
+_ANNOTATION = re.compile(r"\s*(?:→|=>|⇒).*$")
+
+
+def _verbatim_quote(text: str, evidence: str) -> str | None:
+    """根拠の引用を、原文と一字一句一致する部分だけにして返す。一致しない部分があれば None。
+
+    離れた複数の文を「。」や「…」でつないだ引用は、各部分が原文にあれば受け付ける。
+    「→ 0.2 m = 200 mm」のような換算メモは根拠に数えない（数値の照合は原文の部分だけで行う）。
+    """
+    pieces = []
+    for piece in _QUOTE_SPLIT.split(evidence):
+        piece = _normalized(_ANNOTATION.sub("", piece)).strip(" 、,・:：")
+        if not piece:
+            continue
+        if piece not in text:
+            return None
+        pieces.append(piece)
+    return "。".join(pieces) or None
+
+
+def _support_issues(text: str) -> list[str]:
+    """片持ち梁（片端固定・他端自由）以外の支持条件が書かれた注文を止める。LLMの判断に頼らない確認。"""
+    if re.search(r"両端|単純支持|単純梁|両持ち|ピン支持|ローラー支持|連続梁|固定梁|中間支持|simply supported", text, re.I):
+        return ["支持条件が片持ち（片端固定・他端自由）か確認してください。"]
+    return []
+
+
 def _evidence_issues(order: str, draft: dict, evidence: dict) -> list[str]:
     text = _normalized(order)
     issues = []
     for field, quantities in _required_quantities(draft).items():
         if field not in draft:
             continue
-        quote = _normalized(evidence.get(field, ""))
-        if not quote or quote not in text:
+        quote = _verbatim_quote(text, evidence.get(field, ""))
+        if quote is None:
             issues.append(f"{field} の根拠を注文原文から確認してください。")
             continue
         extracted = _quantities(quote)
         for value, units in quantities:
-            if value is not None and not _contains_quantity(extracted, value, units):
-                issues.append(f"{field} の数値 {value} と単位を注文原文で確認してください。")
+            if value is None or _contains_quantity(extracted, value, units):
+                continue
+            if units is FORCE and _line_load_total(extracted, value, draft.get("length_mm")):
+                continue
+            issues.append(f"{field} の数値 {value} と単位を注文原文で確認してください。")
         if field == "section":
             issues.extend(_grid_issues(quote, draft[field]))
         if field == "material" and _normalized(draft[field].get("name", "")) not in quote:
@@ -208,7 +281,7 @@ def _evidence_issues(order: str, draft: dict, evidence: dict) -> list[str]:
         if field == "load":
             kind = draft[field].get("kind")
             if kind == "uniform_full_span" and not (
-                re.search(r"全長|全体|全域|全スパン", quote) and re.search(r"等分布|一様|均等", quote)
+                re.search(r"全長|全体|全域|全スパン", quote) and re.search(r"等分布|一様|均等|均一", quote)
             ):
                 issues.append("等分布荷重が全長に作用するか確認してください。")
             if kind == "tip_point" and not re.search(r"自由端|先端", quote):
@@ -271,6 +344,7 @@ def _review(
         issues.append("注文にある取り付け・在庫条件の数値は、確定した在庫条件JSONに反映してください。")
     if compare_sections and FIXED_SECTION.search(_normalized(order)):
         issues.append("注文に断面形状の指定があります。中実と中空の両方を候補にできるか確認してください。")
+    issues.extend(_support_issues(_normalized(order)))
     if workflow_id != workflow["id"]:
         issues.append("注文が登録済みの矩形片持ち梁に該当するか確認してください。")
     elif selected_workflow is None:

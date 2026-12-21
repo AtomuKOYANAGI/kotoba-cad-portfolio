@@ -4,6 +4,7 @@
     {
       "id": "rectangular_cantilever",
       "label_ja": "矩形断面の片持ち梁",
+      "search_terms": ["片持ち梁", "片持ちばり", "カンチレバー", "cantilever", "一端固定", "片端固定", "他端自由", "先端自由", "張り出し梁", "突き出した梁", "矩形梁", "長方形断面", "beam", "梁"],
       "design_command": "beam-design",
       "order_command": "beam-order",
       "objective": "min_mass_on_specified_dimension_grid",

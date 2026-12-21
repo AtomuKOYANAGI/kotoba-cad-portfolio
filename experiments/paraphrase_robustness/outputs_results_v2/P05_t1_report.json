@@ -1,0 +1,211 @@
+{
+  "status": "feasible_lighter_candidates_need_analysis",
+  "provider": "groq",
+  "model": "openai/gpt-oss-120b",
+  "workflow_id": "rectangular_cantilever",
+  "calculation_id": "timoshenko_cowper",
+  "cad_method": "AddBox",
+  "conditions": {
+    "spec_version": 1,
+    "length_mm": 200.0,
+    "load": {
+      "kind": "uniform_full_span",
+      "total_force_n": 100.0
+    },
+    "material": {
+      "name": "SS400",
+      "youngs_modulus_mpa": 205000.0,
+      "poisson_ratio": 0.3,
+      "density_kg_m3": 7850.0
+    },
+    "section": {
+      "width_mm": {
+        "min": 5,
+        "max": 50,
+        "step": 1
+      },
+      "height_mm": {
+        "min": 5,
+        "max": 50,
+        "step": 1
+      }
+    },
+    "limits": {
+      "tip_deflection_mm": 0.2,
+      "bending_stress_mpa": 43.0
+    }
+  },
+  "evidence": {
+    "length_mm": "長さ200 mmの中実矩形断面の片持ち梁を設計してください。",
+    "load": "全長にわたり0.5 N/mmの等分布荷重が横方向にかかります。",
+    "material": "材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。",
+    "section": "幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。",
+    "limits": "先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。"
+  },
+  "questions": [],
+  "catalog_searches": [
+    {
+      "tool": "search_engineering_catalog",
+      "query": "中実矩形断面 片持ち梁",
+      "result": {
+        "catalog_version": 1,
+        "match_count": 1,
+        "workflows": [
+          {
+            "id": "rectangular_cantilever",
+            "label_ja": "矩形断面の片持ち梁",
+            "objective": "min_mass_on_specified_dimension_grid",
+            "assumptions": [
+              "一定の中実矩形断面",
+              "均質・等方・線形弾性",
+              "片端完全固定",
+              "静的な横荷重",
+              "微小変形"
+            ],
+            "load_cases": {
+              "tip_point": {
+                "label_ja": "自由端の集中荷重・先端集中荷重・点荷重",
+                "load_value": "total_force_n",
+                "root_moment_factor": "1",
+                "bending_divisor": "3",
+                "shear_divisor": "1"
+              },
+              "uniform_full_span": {
+                "label_ja": "全長の等分布荷重・一様分布荷重",
+                "load_value": "total_force_n",
+                "root_moment_factor": "0.5",
+                "bending_divisor": "8",
+                "shear_divisor": "2"
+              }
+            },
+            "models": [
+              {
+                "id": "euler_bernoulli",
+                "use": "bending_deflection_reference",
+                "formulas": [
+                  "I = b*h^3/12",
+                  "delta_b = F*L^3/(bending_divisor*E*I)",
+                  "sigma_b = root_moment_factor*F*L*h/(2*I)"
+                ],
+                "source": "https://courses.grainger.illinois.edu/tam251/fa2017/BeamDeflectionTables.pdf"
+              },
+              {
+                "id": "timoshenko_cowper",
+                "use": "screening_and_constraint_evaluation",
+                "formulas": [
+                  "A = b*h",
+                  "G = E/(2*(1+nu))",
+                  "k = 10*(1+nu)/(12+11*nu)",
+                  "delta_s = F*L/(shear_divisor*k*G*A)",
+                  "delta_tip = delta_b+delta_s"
+                ],
+                "sources": [
+                  "https://doi.org/10.1115/1.3625046",
+                  "https://pmc.ncbi.nlm.nih.gov/articles/PMC6030651/"
+                ]
+              }
+            ],
+            "screening_policy": {
+              "minimum_span_over_max_section_dimension": 10,
+              "maximum_tip_deflection_over_span": 0.01,
+              "note_ja": "本実装の予備設計に用いる判定境界。適用範囲外の候補は別解析が必要。根元の応力は公称曲げ応力。",
+              "beam_assumptions_source": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/71034688fba0ff26d25653a4bd236a4a_MIT2_080JF13_Lecture2.pdf"
+            },
+            "cad_method": "AddBox",
+            "calculation_id": "timoshenko_cowper"
+          }
+        ]
+      }
+    },
+    {
+      "tool": "search_autocad_catalog",
+      "query": "AddBox",
+      "result": {
+        "release": "2026",
+        "match_count": 1,
+        "methods": [
+          {
+            "name": "AddBox",
+            "declarations": [
+              {
+                "library": "AutoCAD",
+                "owners": [
+                  "Block",
+                  "ModelSpace",
+                  "PaperSpace"
+                ],
+                "syntax": "RetVal = object.AddBox(Origin, Length, Width, Height)",
+                "source": "GUID-DE469E81-8531-415C-9D22-7041A42838DD.htm"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "redaction": {
+    "applied": false,
+    "removed_count": 0
+  },
+  "design": {
+    "workflow": "rectangular_cantilever",
+    "catalog_version": 1,
+    "status": "feasible_lighter_candidates_need_analysis",
+    "objective": "min_mass_on_specified_dimension_grid",
+    "input": {
+      "length_mm": 200.0,
+      "load": {
+        "kind": "uniform_full_span",
+        "total_force_n": 100.0
+      },
+      "material": {
+        "name": "SS400",
+        "youngs_modulus_mpa": 205000.0,
+        "poisson_ratio": 0.3,
+        "density_kg_m3": 7850.0
+      },
+      "section": {
+        "width_mm": {
+          "min": 5.0,
+          "max": 50.0,
+          "step": 1.0
+        },
+        "height_mm": {
+          "min": 5.0,
+          "max": 50.0,
+          "step": 1.0
+        }
+      },
+      "limits": {
+        "tip_deflection_mm": 0.2,
+        "bending_stress_mpa": 43.0
+      }
+    },
+    "model": "timoshenko_cowper",
+    "screening_policy": {
+      "minimum_span_over_max_section_dimension": 10,
+      "maximum_tip_deflection_over_span": 0.01,
+      "note_ja": "本実装の予備設計に用いる判定境界。適用範囲外の候補は別解析が必要。根元の応力は公称曲げ応力。",
+      "beam_assumptions_source": "https://ocw.mit.edu/courses/2-080j-structural-mechanics-fall-2013/71034688fba0ff26d25653a4bd236a4a_MIT2_080JF13_Lecture2.pdf"
+    },
+    "counts": {
+      "total": 2116,
+      "pass": 107,
+      "fail": 119,
+      "needs_analysis": 1890,
+      "outside_span_rule": 1860,
+      "outside_small_deflection_rule": 30
+    },
+    "lowest_unchecked_candidate_mass_kg": 0.03925,
+    "selected": {
+      "width_mm": 5.0,
+      "height_mm": 19.0,
+      "mass_kg": 0.14915,
+      "tip_deflection_mm": 0.17225672518570936,
+      "bending_deflection_mm": 0.1706854799995733,
+      "shear_deflection_mm": 0.0015712451861360718,
+      "root_nominal_bending_stress_mpa": 33.2409972299169
+    },
+    "stress_limit_applied": true
+  }
+}

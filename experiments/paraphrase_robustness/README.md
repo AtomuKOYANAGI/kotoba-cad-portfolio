@@ -13,7 +13,7 @@
 | `run_paraphrase.py` | 1問ずつ `python -m cad_order groq-beam` を実行し、正解と照合して `results.jsonl` に追記 |
 | `offline_check.json` | Groqを使わずに、Python側の正規表現と根拠照合だけを確かめた結果 |
 | `results.jsonl` | 初回にGroqで実行した記録（2026-12-19、15問×各1回） |
-| `results_v2.jsonl` | 照合を直した後の再実行の記録（2026-12-21、22問×各1回）。カタログ検索語と根拠の引用も含む |
+| `results_v2.jsonl` | 照合を直した後の再実行の記録（2026-12-21、22問×各1回）。カタログ検索語と根拠の引用も含む。PCのスリープと利用上限による通信エラーの6行も残してあり、同じ問の成功した行が判定に使う記録 |
 | `outputs_results_v2/` | 再実行の各問の計画JSON（`*_report.json`）と作図JSON |
 
 ## 正解

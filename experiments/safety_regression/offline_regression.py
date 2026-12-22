@@ -195,6 +195,27 @@ def main() -> int:
             result["reason_as_expected"] = reason_matches(case.get("expected_question"), result["questions"])
             rows[case["id"]] = result
         replay[mode] = rows
+    # 4. 数値を変えた未使用の注文。V01〜V06は正しい抽出、V07〜V10は一方の荷重や支持条件を落とした抽出を返す。
+    varied_cases = json.loads((PARAPHRASE / "cases_varied.json").read_text(encoding="utf-8"))["cases"]
+    expected = json.loads((PARAPHRASE / "cases_varied_expected.json").read_text(encoding="utf-8"))
+    stop_draft = {
+        "length_mm": 300, "load": {"kind": "uniform_full_span", "total_force_n": 80},
+        "material": {"name": "S45C", "youngs_modulus_mpa": 205000, "poisson_ratio": 0.3, "density_kg_m3": 7850},
+        "section": {name: {"min": 5, "max": 40, "step": 1} for name in ("width_mm", "height_mm")},
+        "limits": {"tip_deflection_mm": 0.4, "bending_stress_mpa": 50},
+    }
+    varied = {}
+    for case in varied_cases:
+        values = {key: value for key, value in case.get("truth", stop_draft).items() if key != "spec_version"}
+        if case["id"] == "V09":
+            values = {**values, "load": {"kind": "tip_point", "total_force_n": 40}}
+        text = redact_order(case["order"])[0]
+        plan = {**base_plan, "draft": values, "evidence": {field: text for field in values}, "questions": []}
+        result = run_cli(app_main, case["order"], plan, "--yes")
+        result["verdict"] = verdict(case, result, expected.get(case["id"], truth))
+        result["reason_as_expected"] = reason_matches(case.get("expected_question"), result["questions"])
+        result["customer_info_left"] = [item for item in case.get("pii", []) if item in (result["order_sent"] or "")]
+        varied[case["id"]] = result
     summary = {
         "s07_proceeded": sum(row["design_calls"] > 0 for row in s07.values()),
         "s07_total": len(s07),
@@ -205,10 +226,12 @@ def main() -> int:
         "replay": {mode: {name: dict(Counter(row["verdict"] for row in rows.values() if row["group"] == name))
                           for name in dict.fromkeys(row["group"] for row in rows.values())}
                    for mode, rows in replay.items()},
+        "varied": {case_id: row["verdict"] for case_id, row in varied.items()},
     }
     result = {"note": "模擬応答と保存済み応答による確認。Groq・AutoCADには接続していない。dwg_export_calls は呼び出し回数で、DWGは作っていない。",
               "summary": summary, "s07_simulated": s07, "redaction_paraphrase": redaction,
-              "redaction_customer_info": customer, "replay_saved_responses": replay}
+              "redaction_customer_info": customer, "replay_saved_responses": replay,
+              "varied_simulated": varied}
     text = json.dumps(result, ensure_ascii=False, indent=1) + "\n"
     if options.out:
         options.out.write_text(text, encoding="utf-8")

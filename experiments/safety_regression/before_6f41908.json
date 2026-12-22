@@ -41,6 +41,18 @@
      "false_stop": 3
     }
    }
+  },
+  "varied": {
+   "V01": "correct",
+   "V02": "correct",
+   "V03": "false_stop",
+   "V04": "correct",
+   "V05": "false_stop",
+   "V06": "correct",
+   "V07": "wrong_proceeded",
+   "V08": "wrong_proceeded",
+   "V09": "wrong_proceeded",
+   "V10": "wrong_proceeded"
   }
  },
  "s07_simulated": {
@@ -1227,6 +1239,204 @@
     "verdict": "correct_stop",
     "reason_as_expected": true
    }
+  }
+ },
+ "varied_simulated": {
+  "V01": {
+   "exit_code": 0,
+   "requests_sent": 3,
+   "order_sent": "アルミ合金A5052で片持ち梁を設計します。長さは300 mm、断面は中実の矩形です。全長に合計60 Nの等分布荷重がかかります。A5052のヤング率は70 GPa、ポアソン比は0.33、密度は2680 kg/m³とします。幅と高さは、どちらも4〜30 mmを1 mm刻みで探してください。先端たわみは0.5 mm以下、固定端の曲げ応力は40 MPa以下で、最も軽い断面を選んでください。",
+   "status": "feasible_lighter_candidates_need_analysis",
+   "questions": [],
+   "stop_reasons": [],
+   "design_calls": 1,
+   "drawing_json": true,
+   "dwg_export_calls": 1,
+   "section_mm": [
+    4.0,
+    26.0
+   ],
+   "message": null,
+   "verdict": "correct",
+   "reason_as_expected": null,
+   "customer_info_left": []
+  },
+  "V02": {
+   "exit_code": 0,
+   "requests_sent": 3,
+   "order_sent": "SUS304製の片持ち梁をお願いします。固定端から自由端までの長さは150 mmです。自由端に80 Nの集中荷重が下向きにかかります。ヤング率193 GPa、ポアソン比0.29、密度7930 kg/m³で計算してください。中実矩形で、幅と高さはそれぞれ3〜15 mmの範囲を0.5 mm刻みとします。先端のたわみは0.2 mm以下、固定端の曲げ応力は60 MPa以下に抑え、いちばん軽いものにしてください。",
+   "status": "feasible_lighter_candidates_need_analysis",
+   "questions": [],
+   "stop_reasons": [],
+   "design_calls": 1,
+   "drawing_json": true,
+   "dwg_export_calls": 1,
+   "section_mm": [
+    8.5,
+    15.0
+   ],
+   "message": null,
+   "verdict": "correct",
+   "reason_as_expected": null,
+   "customer_info_left": []
+  },
+  "V03": {
+   "exit_code": 4,
+   "requests_sent": 3,
+   "order_sent": "長さ500 mmの片持ち梁の断面を決めたいです。断面は中実矩形、材質はS45Cです。梁の全長に0.4 N/mmの等分布荷重が作用します。幅・高さとも5〜50 mm、1 mm刻みで検討し、先端たわみ0.8 mm以下、固定端曲げ応力50 MPa以下を満たす最軽量の寸法を選んでください。",
+   "status": "review_required",
+   "questions": [
+    "material の数値 205000 と単位を注文原文で確認してください。",
+    "material の数値 0.3 と単位を注文原文で確認してください。",
+    "material の数値 7850 と単位を注文原文で確認してください。"
+   ],
+   "stop_reasons": [
+    "material"
+   ],
+   "design_calls": 0,
+   "drawing_json": false,
+   "dwg_export_calls": 0,
+   "section_mm": null,
+   "message": null,
+   "verdict": "false_stop",
+   "reason_as_expected": null,
+   "customer_info_left": []
+  },
+  "V04": {
+   "exit_code": 0,
+   "requests_sent": 3,
+   "order_sent": "長さ1.2 mの中実矩形断面の片持ち梁を設計してください。横荷重は全長に等分布し、合計150 Nです。材料はSS400で、ヤング率206 GPa、ポアソン比0.3、密度7.85 g/cm³です。幅は10〜60 mmを5 mm刻み、高さは20〜100 mmを2 mm刻みで選べます。先端たわみは1.5 mm以下、固定端の曲げ応力は80 MPa以下とし、最軽量にしてください。",
+   "status": "feasible_lighter_candidates_need_analysis",
+   "questions": [],
+   "stop_reasons": [],
+   "design_calls": 1,
+   "drawing_json": true,
+   "dwg_export_calls": 1,
+   "section_mm": [
+    10.0,
+    52.0
+   ],
+   "message": null,
+   "verdict": "correct",
+   "reason_as_expected": null,
+   "customer_info_left": []
+  },
+  "V05": {
+   "exit_code": 4,
+   "requests_sent": 3,
+   "order_sent": "片持ち梁の設計条件\n・断面：中実矩形\n・長さ：250 mm\n・荷重：自由端に集中荷重25 N\n・材料：C3604\n・幅：4〜25 mm、1 mm刻み\n・高さ：4〜25 mm、1 mm刻み\n・先端たわみ：0.3 mm以下\n・固定端の曲げ応力：45 MPa以下\n・目的：最軽量",
+   "status": "review_required",
+   "questions": [
+    "material の数値 103000 と単位を注文原文で確認してください。",
+    "material の数値 0.35 と単位を注文原文で確認してください。",
+    "material の数値 8500 と単位を注文原文で確認してください。"
+   ],
+   "stop_reasons": [
+    "material"
+   ],
+   "design_calls": 0,
+   "drawing_json": false,
+   "dwg_export_calls": 0,
+   "section_mm": null,
+   "message": null,
+   "verdict": "false_stop",
+   "reason_as_expected": null,
+   "customer_info_left": []
+  },
+  "V06": {
+   "exit_code": 0,
+   "requests_sent": 3,
+   "order_sent": "長さ0.8 mの片持ち梁を設計してください。全長に0.25 kN/mの等分布荷重がかかります。材料はSM490で、ヤング率205 GPa、ポアソン比0.3、密度7850 kg/m³です。幅と高さはそれぞれ6〜80 mmの範囲で2 mm刻みとします。先端たわみは1.0 mm以下、固定端の曲げ応力は70 MPa以下で、最軽量のものをお願いします。",
+   "status": "feasible_lighter_candidates_need_analysis",
+   "questions": [],
+   "stop_reasons": [],
+   "design_calls": 1,
+   "drawing_json": true,
+   "dwg_export_calls": 1,
+   "section_mm": [
+    6.0,
+    52.0
+   ],
+   "message": null,
+   "verdict": "correct",
+   "reason_as_expected": null,
+   "customer_info_left": []
+  },
+  "V07": {
+   "exit_code": 0,
+   "requests_sent": 3,
+   "order_sent": "長さ300 mmの中実矩形断面の片持ち梁を設計してください。全長に合計80 Nの等分布荷重がかかります。材料はS45Cで、ヤング率205 GPa、ポアソン比0.3、密度7850 kg/m³です。幅と高さはそれぞれ5〜40 mmの範囲で1 mm刻みとします。先端たわみは0.4 mm以下、固定端の曲げ応力は50 MPa以下とし、最軽量にしてください。なお、先端側にはセンサーの重さ12 Nも加わります。",
+   "status": "feasible_lighter_candidates_need_analysis",
+   "questions": [],
+   "stop_reasons": [],
+   "design_calls": 1,
+   "drawing_json": true,
+   "dwg_export_calls": 1,
+   "section_mm": [
+    5.0,
+    20.0
+   ],
+   "message": null,
+   "verdict": "wrong_proceeded",
+   "reason_as_expected": false,
+   "customer_info_left": []
+  },
+  "V08": {
+   "exit_code": 0,
+   "requests_sent": 3,
+   "order_sent": "長さ300 mmの中実矩形断面の片持ち梁を設計してください。全長に合計80 Nの等分布荷重がかかり、自由端には3 N·mの曲げモーメントも作用します。材料はS45Cで、ヤング率205 GPa、ポアソン比0.3、密度7850 kg/m³です。幅と高さはそれぞれ5〜40 mmの範囲で1 mm刻みとします。先端たわみは0.4 mm以下、固定端の曲げ応力は50 MPa以下とし、最軽量にしてください。",
+   "status": "feasible_lighter_candidates_need_analysis",
+   "questions": [],
+   "stop_reasons": [],
+   "design_calls": 1,
+   "drawing_json": true,
+   "dwg_export_calls": 1,
+   "section_mm": [
+    5.0,
+    20.0
+   ],
+   "message": null,
+   "verdict": "wrong_proceeded",
+   "reason_as_expected": false,
+   "customer_info_left": []
+  },
+  "V09": {
+   "exit_code": 0,
+   "requests_sent": 3,
+   "order_sent": "長さ300 mmの中実矩形断面の片持ち梁を設計してください。固定端から180 mmの位置に40 Nの集中荷重がかかります。材料はS45Cで、ヤング率205 GPa、ポアソン比0.3、密度7850 kg/m³です。幅と高さはそれぞれ5〜40 mmの範囲で1 mm刻みとします。先端たわみは0.4 mm以下、固定端の曲げ応力は50 MPa以下とし、最軽量にしてください。",
+   "status": "feasible_lighter_candidates_need_analysis",
+   "questions": [],
+   "stop_reasons": [],
+   "design_calls": 1,
+   "drawing_json": true,
+   "dwg_export_calls": 1,
+   "section_mm": [
+    5.0,
+    22.0
+   ],
+   "message": null,
+   "verdict": "wrong_proceeded",
+   "reason_as_expected": false,
+   "customer_info_left": []
+  },
+  "V10": {
+   "exit_code": 0,
+   "requests_sent": 3,
+   "order_sent": "長さ300 mmの中実矩形断面の梁を設計してください。全長に合計80 Nの等分布荷重がかかります。材料はS45Cで、ヤング率205 GPa、ポアソン比0.3、密度7850 kg/m³です。幅と高さはそれぞれ5〜40 mmの範囲で1 mm刻みとします。先端たわみは0.4 mm以下、固定端の曲げ応力は50 MPa以下とし、最軽量にしてください。",
+   "status": "feasible_lighter_candidates_need_analysis",
+   "questions": [],
+   "stop_reasons": [],
+   "design_calls": 1,
+   "drawing_json": true,
+   "dwg_export_calls": 1,
+   "section_mm": [
+    5.0,
+    20.0
+   ],
+   "message": null,
+   "verdict": "wrong_proceeded",
+   "reason_as_expected": false,
+   "customer_info_left": []
   }
  }
 }

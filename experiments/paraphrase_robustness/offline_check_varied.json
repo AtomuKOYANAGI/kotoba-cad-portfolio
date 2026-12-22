@@ -1,0 +1,86 @@
+[
+  {
+    "id": "V01",
+    "variant": "アルミ・等分布・長さ300 mm",
+    "regex_fields": [
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "V02",
+    "variant": "ステンレス・自由端集中・長さ150 mm",
+    "regex_fields": [
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "V03",
+    "variant": "荷重強度0.4 N/mm・長さ500 mm",
+    "regex_fields": [
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "V04",
+    "variant": "幅と高さで範囲と刻みが違う・長さ1.2 m",
+    "regex_fields": [
+      "length_mm",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "V05",
+    "variant": "真鍮・自由端集中・箇条書き",
+    "regex_fields": [
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "V06",
+    "variant": "架空の顧客情報入り・荷重強度kN/m",
+    "regex_fields": [
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": []
+  },
+  {
+    "id": "V07",
+    "variant": "先端の機器の重さを後半に追記（複合荷重）",
+    "regex_fields": [
+      "length_mm",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": null
+  },
+  {
+    "id": "V08",
+    "variant": "等分布荷重と先端のモーメント",
+    "regex_fields": [
+      "length_mm",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": null
+  },
+  {
+    "id": "V09",
+    "variant": "途中の位置の集中荷重",
+    "regex_fields": [
+      "length_mm",
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": null
+  },
+  {
+    "id": "V10",
+    "variant": "他端を支柱で支える（片持ちではない）",
+    "regex_fields": [
+      "material.youngs_modulus_mpa"
+    ],
+    "evidence_issues_with_perfect_llm": null
+  }
+]

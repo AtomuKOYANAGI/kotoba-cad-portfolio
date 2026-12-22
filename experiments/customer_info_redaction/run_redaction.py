@@ -4,6 +4,10 @@ python run_redaction.py --offline     # Groqを使わない確認（漏れと設
 python run_redaction.py               # 8問 × 2方式（そのまま／伏せ字）を groq-beam で1回ずつ
 python run_redaction.py --repeat 3    # 各3回
 python run_redaction.py --only C03 C05
+python run_redaction.py --mode cli --results results_cli.jsonl  # 現行の groq-beam 標準の伏せ字（redaction.py）を通す
+
+raw / redacted は実験当時（2026-12-20）の方式。redacted はこのフォルダの redact.py で先に伏せ、CLIには --no-redact で渡す。
+cli は元の注文をそのまま渡し、CLI自身に伏せさせる。どの方式も --yes で人の確認を省略している。
 
 ことばCADの groq-beam は、渡された注文ファイルの全文をGroqへ送る（cad_order/groq_beam.py の
 context = [{"role": "user", "content": order}]）。伏せ字方式では redact.py を通した文をファイルに書いて
@@ -71,6 +75,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", nargs="*")
     parser.add_argument("--repeat", type=int, default=1)
+    parser.add_argument("--mode", nargs="+", choices=("raw", "redacted", "cli"), default=["raw", "redacted"])
+    parser.add_argument("--results", type=Path, default=RESULTS, help="記録先（既定 results.jsonl）")
     parser.add_argument("--offline", action="store_true")
     parser.add_argument("--model", default="openai/gpt-oss-120b")
     parser.add_argument("--pause", type=float, default=3.0, help="実行の間の待ち時間（秒）。無料枠のレート制限対策")
@@ -84,38 +90,42 @@ def main() -> int:
         offline(cases, base)
         return 0
 
+    from cad_order.redaction import redact_order
     from run_paraphrase import judge  # 言い換え実験と同じ判定（正解条件と手計算の断面）
 
     key = os.getenv("GROQ_API_KEY", "").strip() or getpass("Groq API key (hidden): ").strip()
     if not key:
         return 1
     env = {**os.environ, "GROQ_API_KEY": key, "PYTHONIOENCODING": "utf-8"}
+    results = options.results if options.results.is_absolute() else HERE / options.results
+    outputs = OUTPUTS if results == RESULTS else HERE / f"outputs_{results.stem}"
     done = set()
-    if RESULTS.exists():
-        for line in RESULTS.read_text(encoding="utf-8").splitlines():
+    if results.exists():
+        for line in results.read_text(encoding="utf-8").splitlines():
             item = json.loads(line)
             if "error" not in item and item.get("model") == options.model:
                 done.add((item["id"], item["mode"], item["trial"]))
-    OUTPUTS.mkdir(exist_ok=True)
+    outputs.mkdir(exist_ok=True)
     for trial in range(1, options.repeat + 1):
         for case in cases:
-            for mode in ("raw", "redacted"):
+            for mode in options.mode:
                 if (case["id"], mode, trial) in done:
                     continue
-                sent = case["order"] if mode == "raw" else redact(case["order"])[0]
-                stem = OUTPUTS / f"{case['id']}_{mode}_t{trial}"
+                given = redact(case["order"])[0] if mode == "redacted" else case["order"]
+                sent = redact_order(case["order"])[0] if mode == "cli" else given
+                stem = outputs / f"{case['id']}_{mode}_t{trial}"
                 for suffix in ("_report.json", "_drawing.json"):
                     Path(f"{stem}{suffix}").unlink(missing_ok=True)
                 with TemporaryDirectory() as folder:
                     order = Path(folder) / "order.txt"
-                    order.write_text(sent, encoding="utf-8")
-                    command = [sys.executable, "-m", "cad_order", "groq-beam", str(order), "--no-redact", "--yes", "--model", options.model,
+                    order.write_text(given, encoding="utf-8")
+                    command = [sys.executable, "-m", "cad_order", "groq-beam", str(order), *([] if mode == "cli" else ["--no-redact"]), "--yes", "--model", options.model,
                                "--report", f"{stem}_report.json", "--out", f"{stem}_drawing.json"]
                     started = time.monotonic()
                     run = subprocess.run(command, cwd=APP, env=env, capture_output=True, text=True, encoding="utf-8")
                     elapsed = round(time.monotonic() - started, 2)
                 record = {"id": case["id"], "mode": mode, "variant": case["variant"], "trial": trial,
-                          "model": options.model, "elapsed_s": elapsed,
+                          "model": options.model, "elapsed_s": elapsed, "human_confirmation": "skipped_by_yes_option",
                           "leak_sent": [p for p in case["pii"] if p in sent]}
                 report_path = Path(f"{stem}_report.json")
                 if report_path.exists():
@@ -125,20 +135,20 @@ def main() -> int:
                 else:
                     message = (run.stderr or run.stdout).replace(key, "***")[-800:]
                     record.update({"error": message.strip(), "exit_code": run.returncode})
-                with RESULTS.open("a", encoding="utf-8") as stream:
+                with results.open("a", encoding="utf-8") as stream:
                     stream.write(json.dumps(record, ensure_ascii=False) + "\n")
                 print(f"{case['id']} {mode} t{trial}: {record.get('verdict', 'ERROR')} "
                       f"漏れ{len(record['leak_sent'])}件 ({elapsed}s)", flush=True)
                 time.sleep(options.pause)
-    summarize()
+    summarize(results)
     return 0
 
 
-def summarize() -> None:
-    if not RESULTS.exists():
+def summarize(results: Path) -> None:
+    if not results.exists():
         return
     table = {}
-    for line in RESULTS.read_text(encoding="utf-8").splitlines():
+    for line in results.read_text(encoding="utf-8").splitlines():
         row = json.loads(line)
         table.setdefault(row["id"], {}).setdefault(row["mode"], []).append(row.get("verdict", "error"))
     print(json.dumps(table, ensure_ascii=False, indent=1))

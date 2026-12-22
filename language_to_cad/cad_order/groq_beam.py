@@ -233,9 +233,18 @@ def _verbatim_quote(text: str, evidence: str) -> str | None:
     return "。".join(pieces) or None
 
 
+_SUPPORTED = r"(?:支持|支え|載せ|載る|固定)(?!(?:され|られ|し|は|が)?(?:て)?(?:い)?(?:な[いしく]|ませ|ず))"
+_SECOND_SUPPORT = re.compile(
+    rf"(?:先端|自由端|他端|もう一端|反対側)(?:側)?(?:の端)?[はをもが](?:(?!何にも)[^。、\n]){{0,12}}?{_SUPPORTED}"
+    rf"|(?:左端[^。\n]{{0,12}}?{_SUPPORTED}[^。\n]*右端|右端[^。\n]{{0,12}}?{_SUPPORTED}[^。\n]*左端)[^。、\n]{{0,12}}?{_SUPPORTED}"
+    r"|支柱|支点"
+)
+
+
 def _support_issues(text: str) -> list[str]:
     """片持ち梁（片端固定・他端自由）以外の支持条件が書かれた注文を止める。LLMの判断に頼らない確認。"""
-    if re.search(r"両端|単純支持|単純梁|両持ち|ピン支持|ローラー支持|連続梁|固定梁|中間支持|simply supported", text, re.I):
+    if re.search(r"両端|単純支持|単純梁|両持ち|ピン支持|ローラー支持|連続梁|固定梁|中間支持|simply supported", text, re.I) \
+            or _SECOND_SUPPORT.search(text):
         return ["支持条件が片持ち（片端固定・他端自由）か確認してください。"]
     return []
 

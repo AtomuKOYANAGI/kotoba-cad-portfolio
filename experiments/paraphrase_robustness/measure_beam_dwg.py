@@ -31,23 +31,45 @@ def com(call, retries=60, wait_s=0.5):
     for attempt in range(retries):
         try:
             return call()
-        except pywintypes.com_error:
+        except (pywintypes.com_error, AttributeError):  # 処理中は属性の参照が AttributeError になることもある
             if attempt == retries - 1:
                 raise
             time.sleep(wait_s)
 
 
+def _busy():
+    raise AttributeError("AutoCADが処理中です。")
+
+
 def measure(path: Path) -> dict:
+    import pythoncom
+
+    pythoncom.CoInitialize()  # export_dwg は終了時にCOMを解放するため、測定のたびに初期化する
+    try:
+        return _measure(path)
+    finally:
+        pythoncom.CoUninitialize()
+
+
+def _measure(path: Path) -> dict:
     import win32com.client
 
-    app = win32com.client.GetActiveObject("AutoCAD.Application")
+    app = com(lambda: win32com.client.GetActiveObject("AutoCAD.Application"))
     version = com(lambda: app.Version)
+    com(lambda: app.GetAcadState().IsQuiescent or _busy())
+    # 同じ図面が開いたままだと「閉じてから開き直した」ことにならないので、保存せずに閉じる。
+    # 対象はこのスクリプトが dwg_* フォルダに作った図面だけ。
+    target = str(path.resolve()).lower()
+    for index in reversed(range(com(lambda: app.Documents.Count))):
+        opened = com(lambda: app.Documents.Item(index))
+        if com(lambda: opened.FullName).lower() == target:
+            com(lambda: opened.Close(False))
     document = com(lambda: app.Documents.Open(str(path.resolve()), True))
     try:
         space = com(lambda: document.ModelSpace)
         items = [com(lambda index=index: space.Item(index)) for index in range(com(lambda: space.Count))]
         solids = [item for item in items if com(lambda item=item: item.ObjectName) == "AcDb3dSolid"]
-        result = {"autocad_version": version, "entity_count": len(items), "solid_count": len(solids)}
+        result = {"reopened_after_close": True, "autocad_version": version, "entity_count": len(items), "solid_count": len(solids)}
         if len(solids) == 1:
             low, high = com(lambda: solids[0].GetBoundingBox())
             result["volume_mm3"] = com(lambda: solids[0].Volume)
@@ -62,6 +84,7 @@ def main() -> int:
     parser.add_argument("--outputs", type=Path, required=True)
     parser.add_argument("--cases", default="cases.json")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--only", nargs="*", help="測る問（例: V01 P08）")
     options = parser.parse_args()
     from cad_order.autocad import export_dwg
 
@@ -73,6 +96,8 @@ def main() -> int:
     failed = 0
     for source in sorted(outputs.glob("*_drawing.json")):
         name = source.name.removesuffix("_drawing.json")
+        if options.only and name.split("_")[0] not in options.only:
+            continue
         truth = cases[name.split("_")[0]].get("truth", spec)
         section = solve(truth)
         design = [float(truth["length_mm"]), section["width_mm"], section["height_mm"]]

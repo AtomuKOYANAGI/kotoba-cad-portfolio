@@ -1,0 +1,137 @@
+{
+  "dwg": "robot-pick.dwg",
+  "pose": "pick",
+  "autocad_version": "26.0s (LMS Tech)",
+  "solid_count": 33,
+  "joint_centers_mm": {
+    "shoulder": [
+      -0.0,
+      0.0,
+      110.0
+    ],
+    "elbow": [
+      83.5031,
+      -38.5399,
+      228.4986
+    ],
+    "wrist": [
+      200.8779,
+      -92.7129,
+      189.5956
+    ]
+  },
+  "tolerance_mm": 0.01,
+  "checks": [
+    {
+      "item": "shoulder_pin_volume_mm3",
+      "measured": 9273.9815,
+      "expected": 9273.98151339707,
+      "abs_error": 0.0,
+      "pass": true
+    },
+    {
+      "item": "elbow_pin_volume_mm3",
+      "measured": 6785.8401,
+      "expected": 6785.840131753953,
+      "abs_error": 0.0,
+      "pass": true
+    },
+    {
+      "item": "wrist_pin_volume_mm3",
+      "measured": 4297.6988,
+      "expected": 4297.698750110837,
+      "abs_error": 0.0,
+      "pass": true
+    },
+    {
+      "item": "shoulder_center_mm",
+      "measured": [
+        -0.0,
+        0.0,
+        110.0
+      ],
+      "expected": [
+        0.0,
+        0.0,
+        110.0
+      ],
+      "abs_error": 0.0,
+      "pass": true
+    },
+    {
+      "item": "upper_arm_mm (肩ピン中心→肘ピン中心)",
+      "measured": 150.0,
+      "expected": 150.0,
+      "abs_error": 0.0,
+      "pass": true
+    },
+    {
+      "item": "forearm_mm (肘ピン中心→手首ピン中心)",
+      "measured": 135.0,
+      "expected": 135.0,
+      "abs_error": 0.0,
+      "pass": true
+    },
+    {
+      "item": "payload_volume_mm3",
+      "measured": 15600.0,
+      "expected": 15600.0,
+      "abs_error": 0.0,
+      "pass": true
+    },
+    {
+      "item": "tool_center_mm (pick・荷物の重心)",
+      "measured": [
+        260.0,
+        -120.0,
+        170.0
+      ],
+      "expected": [
+        260.0,
+        -120.0,
+        170.0
+      ],
+      "abs_error": 0.0,
+      "pass": true
+    },
+    {
+      "item": "divider_bbox_min_mm",
+      "measured": [
+        235.0,
+        -16.0,
+        0.0
+      ],
+      "expected": [
+        235.0,
+        -16.0,
+        0.0
+      ],
+      "abs_error": 0.0,
+      "pass": true
+    },
+    {
+      "item": "divider_bbox_max_mm (上端Z=210)",
+      "measured": [
+        325.0,
+        16.0,
+        210.0
+      ],
+      "expected": [
+        325.0,
+        16.0,
+        210.0
+      ],
+      "abs_error": 0.0,
+      "pass": true
+    },
+    {
+      "item": "payload_bottom_z_mm (参考: 仕切り上端との差)",
+      "measured": 156.1017,
+      "expected": null,
+      "abs_error": null,
+      "pass": null,
+      "note": "仕切り上端210 mmより 53.90 mm 低い"
+    }
+  ],
+  "all_pass": true
+}

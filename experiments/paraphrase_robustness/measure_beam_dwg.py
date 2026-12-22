@@ -60,16 +60,18 @@ def _measure(path: Path) -> dict:
     # 同じ図面が開いたままだと「閉じてから開き直した」ことにならないので、保存せずに閉じる。
     # 対象はこのスクリプトが dwg_* フォルダに作った図面だけ。
     target = str(path.resolve()).lower()
+    closed = 0
     for index in reversed(range(com(lambda: app.Documents.Count))):
         opened = com(lambda: app.Documents.Item(index))
         if com(lambda: opened.FullName).lower() == target:
             com(lambda: opened.Close(False))
+            closed += 1
     document = com(lambda: app.Documents.Open(str(path.resolve()), True))
     try:
         space = com(lambda: document.ModelSpace)
         items = [com(lambda index=index: space.Item(index)) for index in range(com(lambda: space.Count))]
         solids = [item for item in items if com(lambda item=item: item.ObjectName) == "AcDb3dSolid"]
-        result = {"reopened_after_close": True, "autocad_version": version, "entity_count": len(items), "solid_count": len(solids)}
+        result = {"open_copies_closed_first": closed, "autocad_version": version, "entity_count": len(items), "solid_count": len(solids)}
         if len(solids) == 1:
             low, high = com(lambda: solids[0].GetBoundingBox())
             result["volume_mm3"] = com(lambda: solids[0].Volume)

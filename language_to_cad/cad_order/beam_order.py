@@ -12,6 +12,7 @@ from urllib.request import Request, urlopen
 
 from .beam_design import _workflow
 from .drawing import DrawingError, _unique_keys
+from .load_check import load_issues
 
 
 DEFAULT_TIMEOUT = 600
@@ -122,7 +123,7 @@ def _explicit_conditions(order: str) -> dict:
     # Accept complete, affirmative full-span load clauses with a total in N.
     # Alternate load cases and ambiguous loads are left for review.
     force_mentions = re.findall(r"[0-9]\s*[kM]?N(?![A-Za-z0-9])", text)
-    if len(force_mentions) == 1 and len(re.findall(r"等分布|集中荷重|点荷重", text)) == 1:
+    if len(force_mentions) == 1 and len(re.findall(r"等分布|集中荷重|点荷重", text)) == 1 and not load_issues(order, {}):
         for pattern in _UNIFORM_LOAD:
             match = pattern.search(text)
             if match:
@@ -270,8 +271,9 @@ def draft_beam_order(
             draft[field] = explicit[field]
     if "material.youngs_modulus_mpa" in explicit:
         draft.setdefault("material", {})["youngs_modulus_mpa"] = explicit["material.youngs_modulus_mpa"]
+    questions = [question["text"] for question in result["questions"] if question["field"] not in explicit]
     return {
         "status": "review_required", "draft": {"spec_version": 1, **draft},
         "missing_fields": _missing(draft, DRAFT),
-        "questions": [question["text"] for question in result["questions"] if question["field"] not in explicit],
+        "questions": [*questions, *load_issues(order, draft)],
     }

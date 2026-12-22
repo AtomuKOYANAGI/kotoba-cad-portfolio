@@ -15,8 +15,10 @@ from .beam_order import DRAFT, PROMPT, QUESTION, STRING, _check_shape, _explicit
 from .beam_sections import comparison_catalog
 from .com_catalog import method_entry, search_methods
 from .drawing import DrawingError
+from .load_check import load_issues
 from .program import SPECS
 from .stock_beam import stock_catalog
+from .units import unit_symbols
 
 
 PLAN = _properties({
@@ -141,27 +143,8 @@ STRESS = {"mpa": 1, "gpa": 1000}
 DENSITY = {"kg/m3": 1, "g/cm3": 1000}
 LINE_LOAD = {"n/mm": Decimal(1), "kn/mm": Decimal(1000), "n/m": Decimal("0.001"), "kn/m": Decimal(1)}
 
-# 片仮名・漢字の単位を記号に置き換えてから数値と単位を読む。密度の「1立方メートルあたり7850キログラム」も扱う。
-_PER_VOLUME = (
-    (re.compile(r"(?:1\s*)?立方メートル(?:あたり|当たり|につき)\s*(?:は|が)?\s*(\d[\d,.]*)\s*(?:キログラム|kg)"), r"\1 kg/m3"),
-    (re.compile(r"(?:1\s*)?立方センチ(?:メートル)?(?:あたり|当たり|につき)\s*(?:は|が)?\s*(\d[\d,.]*)\s*(?:グラム|g)"), r"\1 g/cm3"),
-)
-_UNIT_WORDS = (
-    ("ギガパスカル", "GPa"), ("メガパスカル", "MPa"), ("キロニュートン", "kN"), ("ニュートン", "N"),
-    ("ミリメートル", "mm"), ("センチメートル", "cm"), ("ミリ", "mm"), ("センチ", "cm"), ("メートル", "m"),
-)
-
-
-def _unit_symbols(text: str) -> str:
-    for pattern, replacement in _PER_VOLUME:
-        text = pattern.sub(replacement, text)
-    for word, symbol in _UNIT_WORDS:
-        text = re.sub(rf"(?<=\d)\s*{word}", symbol, text)
-    return text
-
-
 def _quantities(text: str) -> set[tuple[Decimal, str]]:
-    text = _unit_symbols(text).casefold()
+    text = unit_symbols(text).casefold()
     matches = list(QUANTITY.finditer(text))
     values = [(Decimal(match[1].replace(",", "")), re.sub(r"\s", "", match[2] or "")) for match in matches]
     result = set(values)
@@ -286,6 +269,8 @@ def _evidence_issues(order: str, draft: dict, evidence: dict) -> list[str]:
                 issues.append("等分布荷重が全長に作用するか確認してください。")
             if kind == "tip_point" and not re.search(r"自由端|先端", quote):
                 issues.append("集中荷重の作用位置が自由端か確認してください。")
+            # 引用が正しくても、注文のほかの箇所に別の荷重が残っていないかを全文で確かめる。
+            issues.extend(load_issues(order, draft))
     if re.search(r"安全率|安全係数|曲げ応力|許容応力", text) and "bending_stress_mpa" not in draft.get("limits", {}):
         issues.append("固定端の曲げ応力の上限をMPaで確認してください。")
     return issues
@@ -317,7 +302,7 @@ def _catalog_lookup(
 
 
 def _review(
-    plan: dict, order: str, explicit: dict, searches: list[dict], model: str, *,
+    plan: dict, order: str, original: str, explicit: dict, searches: list[dict], model: str, *,
     compare_sections: bool = False, stock_design: bool = False,
 ) -> dict:
     draft = plan["draft"]
@@ -338,13 +323,15 @@ def _review(
         allowed_calculations.update(family["model_id"] for family in stock_catalog()["families"].values())
 
     issues = []
-    if stock_design and FIXED_SECTION.search(_normalized(order)):
+    if stock_design and FIXED_SECTION.search(_normalized(original)):
         issues.append("注文に断面形状の指定があります。使ってよい断面のみに絞った在庫条件JSONで確認してください。")
-    if stock_design and re.search(r"干渉|禁止領域|取付空間|取り付け空間|最小肉厚|在庫長", _normalized(order)):
+    if stock_design and re.search(r"干渉|禁止領域|取付空間|取り付け空間|最小肉厚|在庫長", _normalized(original)):
         issues.append("注文にある取り付け・在庫条件の数値は、確定した在庫条件JSONに反映してください。")
-    if compare_sections and FIXED_SECTION.search(_normalized(order)):
+    if compare_sections and FIXED_SECTION.search(_normalized(original)):
         issues.append("注文に断面形状の指定があります。中実と中空の両方を候補にできるか確認してください。")
-    issues.extend(_support_issues(_normalized(order)))
+    # 伏せ字で消えた支持条件や荷重も見逃さないよう、手元の元の注文で確かめる。
+    issues.extend(_support_issues(_normalized(original)))
+    issues.extend(load_issues(original, draft))
     if workflow_id != workflow["id"]:
         issues.append("注文が登録済みの矩形片持ち梁に該当するか確認してください。")
     elif selected_workflow is None:
@@ -400,8 +387,9 @@ def _review(
 
 def plan_groq_beam(
     order: str, model: str = groq.DEFAULT_MODEL, *, timeout: int = groq.DEFAULT_TIMEOUT,
-    compare_sections: bool = False, stock_design: bool = False,
+    compare_sections: bool = False, stock_design: bool = False, original_order: str | None = None,
 ) -> dict:
+    """order をGroqへ送って計画を作る。original_order は伏せ字前の注文で、手元の照合だけに使い、送信しない。"""
     if not order.strip() or not model.strip():
         raise DrawingError("注文文とGroqのモデル名を指定してください。")
     if timeout <= 0:
@@ -453,5 +441,6 @@ def plan_groq_beam(
         plan = complete(messages, max_tokens=2600)
         _check_shape(plan, PLAN, "plan")
     return _review(
-        plan, order, explicit, searches, model, compare_sections=compare_sections, stock_design=stock_design,
+        plan, order, order if original_order is None else original_order, explicit, searches, model,
+        compare_sections=compare_sections, stock_design=stock_design,
     )

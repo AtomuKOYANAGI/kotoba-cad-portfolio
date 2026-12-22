@@ -60,21 +60,30 @@ def _select_beam(conditions: dict, compare_sections: bool, stock: StockDesign | 
     return solve(conditions)
 
 
-def _confirm_groq_send(sent: str, removed: list[str], *, skip: bool, redacted: bool) -> None:
-    """Groqへ送る文を表示し、利用者が y と答えたときだけ先へ進む。"""
-    lines = ["", "=== Groqへ送る文 ===", sent, ""]
+def _confirm_groq_send(sent: str, removed: list[str], lost: list[str], *, skip: bool, redacted: bool) -> str:
+    """Groqへ送る文を表示し、利用者が y と答えたときだけ先へ進む。確認の方法を返す。"""
+    lines = ["", "=== Groqへ送る文 ===", sent, "=== 送る文はここまで ===", ""]
     if redacted:
         lines += ["=== Pythonが除いたもの ===", *(f"- {item}" for item in removed or ["なし"]), ""]
     else:
         lines += ["（--no-redact: 顧客情報を除かずに注文全文を送ります）", ""]
-    lines.append("顧客名・担当者名・連絡先などが残っていないか確認してください。")
+    if lost:
+        lines += ["=== 注意: 設計条件が伏せ字で消えました ===", *(f"- {item}" for item in lost),
+                  "顧客情報と同じ語の中にあり、分けられませんでした。注文文を書き直すか、消えてよい語か確認してください。", ""]
+    lines += [
+        "敬称のない人名や、「株式会社」などの付かない顧客名は、規則では見つけられません。残っていないか確認してください。",
+        "このほかに、指示文、カタログの検索結果、上の文からPythonが読み取った数値を送ります。",
+    ]
     print("\n".join(lines), file=sys.stderr, flush=True)
+    if skip and lost:
+        raise DrawingError("設計条件が伏せ字で消えたため、--yes では送信しません。--yes を外して送る文を確認してください。")
     if skip:
         print("--yes が指定されたため、確認を省略して送ります。", file=sys.stderr, flush=True)
-        return
+        return "skipped_by_yes_option"
     print("この内容をGroqへ送りますか？ [y/N] ", end="", file=sys.stderr, flush=True)
     if sys.stdin.readline().strip().lower() not in {"y", "yes"}:
         raise DrawingError("送信を取り消しました。Groqには何も送っていません。注文文を直してから再実行してください。")
+    return "accepted"
 
 
 def _run_groq_beam(options) -> int:
@@ -89,15 +98,18 @@ def _run_groq_beam(options) -> int:
 
     stock = _load_stock(options.stock)
     order = _read(options.file)
-    sent, removed = (order, []) if options.no_redact else redact_order(order)
+    sent, removed, lost = (order.strip(), [], []) if options.no_redact else redact_order(order)
     if not sent.strip():
         raise DrawingError("設計条件を含む文が見つからず、Groqへ送る文がありません。")
-    _confirm_groq_send(sent, removed, skip=options.yes, redacted=not options.no_redact)
+    confirmation = _confirm_groq_send(sent, removed, lost, skip=options.yes, redacted=not options.no_redact)
     plan = plan_groq_beam(
         sent, options.model, timeout=options.timeout,
-        compare_sections=options.compare_sections, stock_design=stock is not None,
+        compare_sections=options.compare_sections, stock_design=stock is not None, original_order=order,
     )
-    plan["redaction"] = {"applied": not options.no_redact, "removed_count": len(removed)}
+    plan["redaction"] = {
+        "applied": not options.no_redact, "removed_count": len(removed), "lost_conditions": lost,
+        "human_confirmation": confirmation,
+    }
     drawing = None
     if plan["status"] == "ready":
         report, drawing = _select_beam(plan["conditions"], options.compare_sections, stock)

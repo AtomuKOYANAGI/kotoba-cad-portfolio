@@ -187,7 +187,7 @@ Groqの無料枠（gpt-oss-120b）は1日100リクエストで、約14分ごと�
 | 元の言い換え10問（P） | 7 | － | 3（P04、P05、P07） | 0 | 0 |
 | 2026-12-21時点で未使用だった5問（N） | 3 | － | 2（N03、N05） | 0 | 0 |
 | 止まるべき7問（S） | － | 7 | － | 0 | 0 |
-| 数値を変えた、正解が変わる6問（V01〜V06） | 5 | － | 0 | 0 | 1（V05） |
+| 数値を変えた、正解が変わる6問（V01〜V06） | 6 | － | 0 | 0 | 0 |
 | 数値を変えた、止まるべき4問（V07〜V10） | － | 4 | － | 0 | 0 |
 
 元の10問は、2026-12-21の8問から7問に**下がりました**。P05が新たに止まったためです。
@@ -224,26 +224,16 @@ S06では、LLMが両端固定の梁を片持ち梁として扱い、条件を�
 | 対象 | DWG保存 | 寸法の測定 | 設計値との差 |
 |---|---:|---:|---|
 | P01、P02、P03、P06、P08、P09、P10、N01、N02、N04（すべて200×5×19 mm） | 10/10 | 10/10 | 長さ・幅・高さとも0.0 mm、体積0.0 mm³ |
-| V01、V02、V03、V04、V06（寸法は問ごとに違う） | 5/5 | 5/5 | 同上 |
+| V01〜V06（寸法は問ごとに違う） | 6/6 | 6/6 | 同上 |
 
 許容差は0.01 mmです。測定はAutoCAD Mechanical 2027（26.0s）で行いました。`*_retest.jsonl` の `reopened_after_close` は測定値ではなく、スクリプトが書いた固定の値です。測定前に対象のDWGが開いていなかったことは別に確かめました（現在のスクリプトは、閉じた図面の数を記録します）。過去の測定（2026-12-19、12-21）の問は、DWGの寸法を確かめていません。
 
 ### 失敗と再試行の記録
 
-- Groqの利用上限に達し、V05、S06、S07は最初の実行で `rate_limited` になりました。約2時間半後の再実行でS07とS06は完了し、V05は再び `rate_limited` になりました。失敗した行も残しています。
+- Groqの利用上限に達し、V05、S06、S07は最初の実行で `rate_limited` になりました。約2時間半後の再実行でS07とS06は完了し、V05は再び `rate_limited` になりました。V05はさらに約1時間10分後の3回目で完了しました。失敗した行も残しています。
 - 1回目のDWG測定では、測定スクリプトがAutoCADの処理中のエラーを再試行できず、失敗が多く出ました。COMの初期化と再試行を直して測り直しました。1回目の記録は `dwg_check_*_standard.jsonl`、直した後の記録は `dwg_check_*_standard_retest.jsonl` です。
 
 V01〜V10の注文と期待断面は実行前に固定しましたが、V10は模擬応答での検査で見逃しが見つかり、その後に直しました（[記録](../safety_regression/)）。V10の停止は、未使用の注文に対する成績ではありません。
-
-### 未完了の1問（V05）の再実行
-
-無料枠が戻った後に、同じ記録先で実行します。
-
-```powershell
-cd experiments\paraphrase_robustness
-py run_paraphrase.py --cases cases_varied.json --mode standard --results results_varied_standard.jsonl --only V05
-py measure_beam_dwg.py --outputs outputs_results_varied_standard --cases cases_varied.json --only V05 --out dwg_check_varied_standard_retest.jsonl
-```
 
 ## AutoCADでの手作業の確認（Windows + AutoCAD）
 

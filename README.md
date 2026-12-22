@@ -53,12 +53,14 @@
 |---|---|
 | [beam_extraction](experiments/beam_extraction/) | 注文から設計条件を抽出する工程を、ローカルの7BとGroq経由の120Bで比較（5問×9項目） |
 | [beam_order_production](experiments/beam_order_production/) | 本番の指示文と出力形式で7Bを再検証し、開発時の単位の誤り（205 GPaを205 MPa）が再現するかを確認 |
-| [paraphrase_robustness](experiments/paraphrase_robustness/) | デモと同じ条件を言い換えた10問と止まるべき5問で、補正と照合がデモ文型に過剰適合していないかを検証 |
+| [paraphrase_robustness](experiments/paraphrase_robustness/) | 言い換えた注文、止まるべき注文、数値を変えた注文で、補正と照合がデモ文型に過剰適合していないかを検証 |
 | [end_to_end_timing](experiments/end_to_end_timing/) | 注文からDWG保存までの所要時間を、ローカル7BとGroqで段階別に計測 |
-| [customer_info_redaction](experiments/customer_info_redaction/) | 注文の顧客情報をPythonで伏せてからGroqへ送り、設計結果が変わらないか・送信した顧客情報の件数を比較 |
+| [robot_dwg_measurement](experiments/robot_dwg_measurement/) | ロボットアーム2姿勢のDWGをAutoCADで開き直し、ピン・荷物・仕切りの寸法と位置を設計値と比較 |
+| [customer_info_redaction](experiments/customer_info_redaction/) | 架空の顧客情報をPythonで伏せてからGroqへ送り、設計結果が変わらないか・残った顧客情報の件数を比較 |
+| [safety_regression](experiments/safety_regression/) | 複合荷重の見落としと、伏せ字による設計条件の消失を修正前の版で再現し、修正後に止まるかを模擬応答で確認 |
 
 ## ソースコード
 
 アプリ本体のソースコードは [language_to_cad](language_to_cad/) にあります。日本語の注文から作図JSONを作る処理、Pythonによる検証、片持ち梁とロボットアームの設計計算、AutoCAD ActiveXでの作図、Groqとの連携、テストを含みます。使い方は [language_to_cad/README.md](language_to_cad/README.md) を参照してください。
 
-JSONの生成と検証はPython 3.10以上の標準ライブラリだけで動きます。単体テストは `cd language_to_cad && python -m unittest discover -s tests` で実行でき、GitHub Actionsでも毎回実行しています（CadQueryを使う3D形状の検証8件は、CadQueryが無い環境ではスキップ）。DWG出力にはWindows版AutoCADとpywin32が必要です。動作確認はAutoCAD Mechanical 2027で行いました。Groqを使う機能では、APIキーを環境変数 `GROQ_API_KEY` に設定します。キーはリポジトリに含めていません。
+JSONの生成と検証はPython 3.10以上の標準ライブラリだけで動きます。単体テストは `cd language_to_cad && python -m unittest discover -s tests` で実行でき、GitHub Actionsでも毎回実行しています（CadQueryを使う3D形状の検証8件は、CadQueryが無い環境ではスキップ）。DWG出力にはWindows版AutoCADとpywin32が必要です。動作確認はAutoCAD Mechanical 2027で行いました。Groqを使う機能では、APIキーを環境変数 `GROQ_API_KEY` に設定します。送信前の伏せ字と確認画面が働くのは片持ち梁の `groq-beam` だけで、ほかのGroqコマンドは注文文をそのまま送ります。キーはリポジトリに含めていません。

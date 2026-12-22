@@ -1,0 +1,23 @@
+{
+  "schema_version": 2,
+  "units": "mm",
+  "operations": [
+    {
+      "id": "cantilever",
+      "op": "box",
+      "center": [
+        600.0,
+        0,
+        0
+      ],
+      "size": [
+        1200.0,
+        10.0,
+        52.0
+      ]
+    }
+  ],
+  "outputs": [
+    "cantilever"
+  ]
+}

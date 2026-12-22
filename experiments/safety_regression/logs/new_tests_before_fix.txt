@@ -1,0 +1,857 @@
+..............出力先には既存フォルダ内の異なる新しいファイル名を指定してください。
+.....................EEEEEEEEEF.FFF.FFFFFFFFFFFFF........s..........s.........s...............
+=== Groqへ送る文 ===
+長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。
+
+=== Pythonが除いたもの ===
+- なし
+
+顧客名・担当者名・連絡先などが残っていないか確認してください。
+--yes が指定されたため、確認を省略して送ります。
+..
+=== Groqへ送る文 ===
+長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。
+
+=== Pythonが除いたもの ===
+- なし
+
+顧客名・担当者名・連絡先などが残っていないか確認してください。
+--yes が指定されたため、確認を省略して送ります。
+....
+=== Groqへ送る文 ===
+長さ200 mmの片持ち梁を設計してください。断面形状の選択は任せます。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。外寸の幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。
+
+=== Pythonが除いたもの ===
+- なし
+
+顧客名・担当者名・連絡先などが残っていないか確認してください。
+--yes が指定されたため、確認を省略して送ります。
+...
+=== Groqへ送る文 ===
+長さ200 mmの片持ち梁を設計してください。断面形状の選択は任せます。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。外寸の幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。
+
+=== Pythonが除いたもの ===
+- なし
+
+顧客名・担当者名・連絡先などが残っていないか確認してください。
+--yes が指定されたため、確認を省略して送ります。
+.............s...ss.s.........s............................F..E.FFFEEEEEEEEEEFFFFFFFFFFFEEFss..........
+======================================================================
+ERROR: test_dropping_either_load_stops_before_design_whatever_is_quoted (test_combined_load.CombinedLoadCliTest.test_dropping_either_load_stops_before_design_whatever_is_quoted) (load={'kind': 'uniform_full_span', 'total_force_n': 100}, quote='全長に等分布する横荷重の合計は100 Nで、さらに自由端に50 Nの集中荷重が同じ向きにかかります', flags=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 66, in test_dropping_either_load_stops_before_design_whatever_is_quoted
+    questions = self.run_cli(order, load, quote, *flags)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 46, in run_cli
+    report = json.loads((base / "report.json").read_text(encoding="utf-8"))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpyy85qj2q/report.json'
+
+======================================================================
+ERROR: test_dropping_either_load_stops_before_design_whatever_is_quoted (test_combined_load.CombinedLoadCliTest.test_dropping_either_load_stops_before_design_whatever_is_quoted) (load={'kind': 'uniform_full_span', 'total_force_n': 100}, quote='全長に等分布する横荷重の合計は100 Nで、さらに自由端に50 Nの集中荷重が同じ向きにかかります', flags=('--no-redact',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 66, in test_dropping_either_load_stops_before_design_whatever_is_quoted
+    questions = self.run_cli(order, load, quote, *flags)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 46, in run_cli
+    report = json.loads((base / "report.json").read_text(encoding="utf-8"))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpsva0c1wz/report.json'
+
+======================================================================
+ERROR: test_dropping_either_load_stops_before_design_whatever_is_quoted (test_combined_load.CombinedLoadCliTest.test_dropping_either_load_stops_before_design_whatever_is_quoted) (load={'kind': 'uniform_full_span', 'total_force_n': 100}, quote='全長に等分布する横荷重の合計は100 Nで', flags=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 66, in test_dropping_either_load_stops_before_design_whatever_is_quoted
+    questions = self.run_cli(order, load, quote, *flags)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 46, in run_cli
+    report = json.loads((base / "report.json").read_text(encoding="utf-8"))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpim_1jqic/report.json'
+
+======================================================================
+ERROR: test_dropping_either_load_stops_before_design_whatever_is_quoted (test_combined_load.CombinedLoadCliTest.test_dropping_either_load_stops_before_design_whatever_is_quoted) (load={'kind': 'uniform_full_span', 'total_force_n': 100}, quote='全長に等分布する横荷重の合計は100 Nで', flags=('--no-redact',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 66, in test_dropping_either_load_stops_before_design_whatever_is_quoted
+    questions = self.run_cli(order, load, quote, *flags)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 46, in run_cli
+    report = json.loads((base / "report.json").read_text(encoding="utf-8"))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpgqo39abf/report.json'
+
+======================================================================
+ERROR: test_dropping_either_load_stops_before_design_whatever_is_quoted (test_combined_load.CombinedLoadCliTest.test_dropping_either_load_stops_before_design_whatever_is_quoted) (load={'kind': 'tip_point', 'total_force_n': 50}, quote='全長に等分布する横荷重の合計は100 Nで、さらに自由端に50 Nの集中荷重が同じ向きにかかります', flags=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 66, in test_dropping_either_load_stops_before_design_whatever_is_quoted
+    questions = self.run_cli(order, load, quote, *flags)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 46, in run_cli
+    report = json.loads((base / "report.json").read_text(encoding="utf-8"))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpbeeebwk1/report.json'
+
+======================================================================
+ERROR: test_dropping_either_load_stops_before_design_whatever_is_quoted (test_combined_load.CombinedLoadCliTest.test_dropping_either_load_stops_before_design_whatever_is_quoted) (load={'kind': 'tip_point', 'total_force_n': 50}, quote='全長に等分布する横荷重の合計は100 Nで、さらに自由端に50 Nの集中荷重が同じ向きにかかります', flags=('--no-redact',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 66, in test_dropping_either_load_stops_before_design_whatever_is_quoted
+    questions = self.run_cli(order, load, quote, *flags)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 46, in run_cli
+    report = json.loads((base / "report.json").read_text(encoding="utf-8"))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp76vz2sqc/report.json'
+
+======================================================================
+ERROR: test_dropping_either_load_stops_before_design_whatever_is_quoted (test_combined_load.CombinedLoadCliTest.test_dropping_either_load_stops_before_design_whatever_is_quoted) (load={'kind': 'tip_point', 'total_force_n': 50}, quote='自由端に50 Nの集中荷重が同じ向きにかかります', flags=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 66, in test_dropping_either_load_stops_before_design_whatever_is_quoted
+    questions = self.run_cli(order, load, quote, *flags)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 46, in run_cli
+    report = json.loads((base / "report.json").read_text(encoding="utf-8"))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpnm6y50bn/report.json'
+
+======================================================================
+ERROR: test_dropping_either_load_stops_before_design_whatever_is_quoted (test_combined_load.CombinedLoadCliTest.test_dropping_either_load_stops_before_design_whatever_is_quoted) (load={'kind': 'tip_point', 'total_force_n': 50}, quote='自由端に50 Nの集中荷重が同じ向きにかかります', flags=('--no-redact',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 66, in test_dropping_either_load_stops_before_design_whatever_is_quoted
+    questions = self.run_cli(order, load, quote, *flags)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 46, in run_cli
+    report = json.loads((base / "report.json").read_text(encoding="utf-8"))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmp9ljsbfyv/report.json'
+
+======================================================================
+ERROR: test_load_removed_by_redaction_is_still_found_in_the_original (test_combined_load.CombinedLoadCliTest.test_load_removed_by_redaction_is_still_found_in_the_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1897, in _inner
+    return f(*args, **kw)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 73, in test_load_removed_by_redaction_is_still_found_in_the_original
+    questions = self.run_cli(order, UNIFORM, LOAD)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 46, in run_cli
+    report = json.loads((base / "report.json").read_text(encoding="utf-8"))
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/tmpxzb8o2lh/report.json'
+
+======================================================================
+ERROR: test_lost_condition_is_explained_and_never_sent_without_a_person (test_redaction.ConfirmBeforeSendTest.test_lost_condition_is_explained_and_never_sent_without_a_person)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1897, in _inner
+    return f(*args, **kw)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 154, in test_lost_condition_is_explained_and_never_sent_without_a_person
+    code, send, _, shown = self.run_cli("", "--yes", order=self.LOSSY_ORDER)
+                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 108, in run_cli
+    code = main()
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/cad_order/__main__.py", line 593, in main
+    return _run_groq_beam(options)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/cad_order/__main__.py", line 96, in _run_groq_beam
+    plan = plan_groq_beam(
+        sent, options.model, timeout=options.timeout,
+        compare_sections=options.compare_sections, stock_design=stock is not None,
+    )
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/cad_order/groq_beam.py", line 439, in plan_groq_beam
+    entry = _catalog_lookup(complete, context, name, search, task)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/cad_order/groq_beam.py", line 301, in _catalog_lookup
+    reply = complete(messages, max_tokens=480)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/cad_order/groq.py", line 78, in json_completion
+    with urlopen(request, timeout=remaining) as response:
+         ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1169, in __call__
+    return self._mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1173, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1236, in _execute_mock_call
+    result = next(effect)
+StopIteration
+
+======================================================================
+ERROR: test_yes_skips_the_prompt_but_still_redacts (test_redaction.ConfirmBeforeSendTest.test_yes_skips_the_prompt_but_still_redacts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1897, in _inner
+    return f(*args, **kw)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 139, in test_yes_skips_the_prompt_but_still_redacts
+    self.assertEqual(json.loads(output)["redaction"]["human_confirmation"], "skipped_by_yes_option")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+KeyError: 'human_confirmation'
+
+======================================================================
+ERROR: test_conditions_that_cannot_be_kept_are_reported (test_redaction.RedactOrderTest.test_conditions_that_cannot_be_kept_are_reported)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 87, in test_conditions_that_cannot_be_kept_are_reported
+    sent, _, lost = redact_order("先端技研株式会社向けの梁で、長さ200 mmです。")
+    ^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+======================================================================
+ERROR: test_customer_information_is_removed_and_design_numbers_are_kept (test_redaction.RedactOrderTest.test_customer_information_is_removed_and_design_numbers_are_kept)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 30, in test_customer_information_is_removed_and_design_numbers_are_kept
+    sent, removed, lost = redact_order(CUSTOMER_ORDER)
+    ^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+======================================================================
+ERROR: test_customer_information_next_to_conditions_is_masked_and_conditions_stay (test_redaction.RedactOrderTest.test_customer_information_next_to_conditions_is_masked_and_conditions_stay) (order='長さ200 mmの梁（テスト重工株式会社向け、両端支持）。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 78, in test_customer_information_next_to_conditions_is_masked_and_conditions_stay
+    sent, removed, lost = redact_order(order)
+    ^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+======================================================================
+ERROR: test_customer_information_next_to_conditions_is_masked_and_conditions_stay (test_redaction.RedactOrderTest.test_customer_information_next_to_conditions_is_masked_and_conditions_stay) (order='材料はSS400（ダミー化学の搬送装置XR-500、ヤング率205 GPa）です。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 78, in test_customer_information_next_to_conditions_is_masked_and_conditions_stay
+    sent, removed, lost = redact_order(order)
+    ^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+======================================================================
+ERROR: test_customer_information_next_to_conditions_is_masked_and_conditions_stay (test_redaction.RedactOrderTest.test_customer_information_next_to_conditions_is_masked_and_conditions_stay) (order='山田健一様の梁は全長に一様な荷重100 Nを受けます。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 78, in test_customer_information_next_to_conditions_is_masked_and_conditions_stay
+    sent, removed, lost = redact_order(order)
+    ^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+======================================================================
+ERROR: test_customer_information_next_to_conditions_is_masked_and_conditions_stay (test_redaction.RedactOrderTest.test_customer_information_next_to_conditions_is_masked_and_conditions_stay) (order='片持ち梁の発注元はテスト重工株式会社で、長さ200 mmです。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 78, in test_customer_information_next_to_conditions_is_masked_and_conditions_stay
+    sent, removed, lost = redact_order(order)
+    ^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+======================================================================
+ERROR: test_customer_information_next_to_conditions_is_masked_and_conditions_stay (test_redaction.RedactOrderTest.test_customer_information_next_to_conditions_is_masked_and_conditions_stay) (order='株式会社テストの長さ200 mmの片持ち梁です。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 78, in test_customer_information_next_to_conditions_is_masked_and_conditions_stay
+    sent, removed, lost = redact_order(order)
+    ^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+======================================================================
+ERROR: test_customer_information_next_to_conditions_is_masked_and_conditions_stay (test_redaction.RedactOrderTest.test_customer_information_next_to_conditions_is_masked_and_conditions_stay) (order='佐藤 花子様、先端に50 Nの荷重をかけてください（連絡先 03-1234-5678）。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 78, in test_customer_information_next_to_conditions_is_masked_and_conditions_stay
+    sent, removed, lost = redact_order(order)
+    ^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+======================================================================
+ERROR: test_customer_information_next_to_conditions_is_masked_and_conditions_stay (test_redaction.RedactOrderTest.test_customer_information_next_to_conditions_is_masked_and_conditions_stay) (order='担当：鈴木、梁の長さ200 mm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 78, in test_customer_information_next_to_conditions_is_masked_and_conditions_stay
+    sent, removed, lost = redact_order(order)
+    ^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+======================================================================
+ERROR: test_line_breaks_between_kept_lines_are_preserved (test_redaction.RedactOrderTest.test_line_breaks_between_kept_lines_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 44, in test_line_breaks_between_kept_lines_are_preserved
+    sent, removed, lost = redact_order("梁の長さ200 mm\n荷重は合計100 N\nよろしくお願いします\n")
+    ^^^^^^^^^^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+======================================================================
+ERROR: test_name_without_honorific_in_a_design_sentence_is_left_for_the_person (test_redaction.RedactOrderTest.test_name_without_honorific_in_a_design_sentence_is_left_for_the_person)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 40, in test_name_without_honorific_in_a_design_sentence_is_left_for_the_person
+    sent, _, _ = redact_order("高橋が担当する、" + DEMO)
+    ^^^^^^^^^^
+ValueError: not enough values to unpack (expected 3, got 2)
+
+======================================================================
+FAIL: test_local_model_draft_also_reports_the_dropped_load (test_combined_load.LoadIssuesTest.test_local_model_draft_also_reports_the_dropped_load)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 137, in test_local_model_draft_also_reports_the_dropped_load
+    self.assertTrue(any("複数の荷重" in text for text in result["questions"]))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true
+
+======================================================================
+FAIL: test_point_load_away_from_the_tip_is_not_taken_as_a_tip_load (test_combined_load.LoadIssuesTest.test_point_load_away_from_the_tip_is_not_taken_as_a_tip_load) (sentence='梁の中央に100 Nの集中荷重がかかります')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 125, in test_point_load_away_from_the_tip_is_not_taken_as_a_tip_load
+    self.assertTrue(self.check(sentence, point))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_point_load_away_from_the_tip_is_not_taken_as_a_tip_load (test_combined_load.LoadIssuesTest.test_point_load_away_from_the_tip_is_not_taken_as_a_tip_load) (sentence='固定端から120 mmの位置に100 Nの集中荷重がかかります')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 125, in test_point_load_away_from_the_tip_is_not_taken_as_a_tip_load
+    self.assertTrue(self.check(sentence, point))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_point_load_away_from_the_tip_is_not_taken_as_a_tip_load (test_combined_load.LoadIssuesTest.test_point_load_away_from_the_tip_is_not_taken_as_a_tip_load) (sentence='先端と中央に100 Nずつ集中荷重がかかります')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 125, in test_point_load_away_from_the_tip_is_not_taken_as_a_tip_load
+    self.assertTrue(self.check(sentence, point))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unprocessed_or_unsupported_loads_are_reported (test_combined_load.LoadIssuesTest.test_unprocessed_or_unsupported_loads_are_reported) (sentence='全長に等分布する横荷重の合計は100 Nで、さらに自由端に50 Nの集中荷重が同じ向きにかかります')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 118, in test_unprocessed_or_unsupported_loads_are_reported
+    self.assertTrue(self.check(sentence))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unprocessed_or_unsupported_loads_are_reported (test_combined_load.LoadIssuesTest.test_unprocessed_or_unsupported_loads_are_reported) (sentence='全長に等分布する横荷重の合計は100 Nです。自由端には五十ニュートンの集中荷重もかかります')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 118, in test_unprocessed_or_unsupported_loads_are_reported
+    self.assertTrue(self.check(sentence))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unprocessed_or_unsupported_loads_are_reported (test_combined_load.LoadIssuesTest.test_unprocessed_or_unsupported_loads_are_reported) (sentence='全長に等分布する横荷重の合計は100 Nです。自由端にも100 Nの集中荷重がかかります')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 118, in test_unprocessed_or_unsupported_loads_are_reported
+    self.assertTrue(self.check(sentence))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unprocessed_or_unsupported_loads_are_reported (test_combined_load.LoadIssuesTest.test_unprocessed_or_unsupported_loads_are_reported) (sentence='全長に等分布する横荷重の合計は100 Nです。先端には50ニュートンの力も加わります')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 118, in test_unprocessed_or_unsupported_loads_are_reported
+    self.assertTrue(self.check(sentence))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unprocessed_or_unsupported_loads_are_reported (test_combined_load.LoadIssuesTest.test_unprocessed_or_unsupported_loads_are_reported) (sentence='全長に等分布する横荷重の合計は100 Nです。先端にも荷重がかかりますが、値は後日連絡します')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 118, in test_unprocessed_or_unsupported_loads_are_reported
+    self.assertTrue(self.check(sentence))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unprocessed_or_unsupported_loads_are_reported (test_combined_load.LoadIssuesTest.test_unprocessed_or_unsupported_loads_are_reported) (sentence='全長に等分布する横荷重の合計は100 Nです。先端に5 kgのおもりを吊るします')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 118, in test_unprocessed_or_unsupported_loads_are_reported
+    self.assertTrue(self.check(sentence))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unprocessed_or_unsupported_loads_are_reported (test_combined_load.LoadIssuesTest.test_unprocessed_or_unsupported_loads_are_reported) (sentence='全長に等分布する横荷重の合計は100 Nです。先端に2 N·mのモーメントも作用します')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 118, in test_unprocessed_or_unsupported_loads_are_reported
+    self.assertTrue(self.check(sentence))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unprocessed_or_unsupported_loads_are_reported (test_combined_load.LoadIssuesTest.test_unprocessed_or_unsupported_loads_are_reported) (sentence='全長に等分布する横荷重の合計は100 Nです。自重も考慮してください')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 118, in test_unprocessed_or_unsupported_loads_are_reported
+    self.assertTrue(self.check(sentence))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unprocessed_or_unsupported_loads_are_reported (test_combined_load.LoadIssuesTest.test_unprocessed_or_unsupported_loads_are_reported) (sentence='全長に等分布する横荷重の合計は100 Nです。自重も考慮しないといけません')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 118, in test_unprocessed_or_unsupported_loads_are_reported
+    self.assertTrue(self.check(sentence))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unprocessed_or_unsupported_loads_are_reported (test_combined_load.LoadIssuesTest.test_unprocessed_or_unsupported_loads_are_reported) (sentence='全長に等分布する横荷重の合計は100 Nです。軸方向荷重も受けます')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 118, in test_unprocessed_or_unsupported_loads_are_reported
+    self.assertTrue(self.check(sentence))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unprocessed_or_unsupported_loads_are_reported (test_combined_load.LoadIssuesTest.test_unprocessed_or_unsupported_loads_are_reported) (sentence='全長に等分布する横荷重の合計は100 Nです。さらに左半分に100 Nの等分布荷重がかかります')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 118, in test_unprocessed_or_unsupported_loads_are_reported
+    self.assertTrue(self.check(sentence))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unprocessed_or_unsupported_loads_are_reported (test_combined_load.LoadIssuesTest.test_unprocessed_or_unsupported_loads_are_reported) (sentence='全長に等分布する横荷重の合計は50〜100 Nです')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 118, in test_unprocessed_or_unsupported_loads_are_reported
+    self.assertTrue(self.check(sentence))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unprocessed_or_unsupported_loads_are_reported (test_combined_load.LoadIssuesTest.test_unprocessed_or_unsupported_loads_are_reported) (sentence='全長に三角形分布の荷重がかかり、合計は100 Nです')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_combined_load.py", line 118, in test_unprocessed_or_unsupported_loads_are_reported
+    self.assertTrue(self.check(sentence))
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_accepting_sends_only_the_redacted_order (test_redaction.ConfirmBeforeSendTest.test_accepting_sends_only_the_redacted_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1897, in _inner
+    return f(*args, **kw)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 129, in test_accepting_sends_only_the_redacted_order
+    self.assertEqual(json.loads(output)["redaction"], {
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "applied": True, "removed_count": len(redact_order(CUSTOMER_ORDER)[1]), "lost_conditions": [],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        "human_confirmation": "accepted",
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    })
+    ^^
+AssertionError: {'app[26 chars]t': 8} != {'app[26 chars]t': 8, 'lost_conditions': [], 'human_confirmation': 'accepted'}
+- {'applied': True, 'removed_count': 8}
++ {'applied': True,
++  'human_confirmation': 'accepted',
++  'lost_conditions': [],
++  'removed_count': 8}
+
+======================================================================
+FAIL: test_shown_text_is_exactly_the_text_sent (test_redaction.ConfirmBeforeSendTest.test_shown_text_is_exactly_the_text_sent) (flags=())
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 151, in test_shown_text_is_exactly_the_text_sent
+    self.assertEqual(json.loads(call.args[0].data)["messages"][1]["content"], displayed)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '［会社名[186 chars]ください。' != '［会社名[186 chars]ください。\n\n=== Pythonが除いたもの ===\n- サンプル精機株式会社 設計[216 chars]/N] '
+  ［会社名］向けに、長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。
++ 
++ === Pythonが除いたもの ===
++ - サンプル精機株式会社 設計部 山田太郎様
++ - 案件番号：SK-2026-0412
++ - テスト重工株式会社
++ - （ダミー化学の搬送装置XR-500）
++ - 架空工業株式会社 佐藤花子
++ - TEL 03-1234-5678
++ - hanako.sato@example.com
++ - 納入先：〒100-0001 東京都千代田区架空町1-2-3
++ 
++ 顧客名・担当者名・連絡先などが残っていないか確認してください。
++ この内容をGroqへ送りますか？ [y/N] 
+
+
+======================================================================
+FAIL: test_shown_text_is_exactly_the_text_sent (test_redaction.ConfirmBeforeSendTest.test_shown_text_is_exactly_the_text_sent) (flags=('--no-redact',))
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 151, in test_shown_text_is_exactly_the_text_sent
+    self.assertEqual(json.loads(call.args[0].data)["messages"][1]["content"], displayed)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'サンプル[340 chars]2-3\n' != 'サンプル[340 chars]2-3\n\n\n（--no-redact: 顧客情報を除かずに注文全文を送ります）\n\n[52 chars]/N] '
+  サンプル精機株式会社 設計部 山田太郎様
+  案件番号：SK-2026-0412
+  テスト重工株式会社向けに、長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で（ダミー化学の搬送装置XR-500）、ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。
+  架空工業株式会社 佐藤花子
+  TEL 03-1234-5678
+  hanako.sato@example.com
+  納入先：〒100-0001 東京都千代田区架空町1-2-3
+  
++ 
++ （--no-redact: 顧客情報を除かずに注文全文を送ります）
++ 
++ 顧客名・担当者名・連絡先などが残っていないか確認してください。
++ この内容をGroqへ送りますか？ [y/N] 
+
+
+======================================================================
+FAIL: test_support_condition_removed_by_redaction_is_checked_in_the_original (test_redaction.ConfirmBeforeSendTest.test_support_condition_removed_by_redaction_is_checked_in_the_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/unittest/mock.py", line 1897, in _inner
+    return f(*args, **kw)
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 176, in test_support_condition_removed_by_redaction_is_checked_in_the_original
+    self.assertEqual(code, 4)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 2 != 4
+
+======================================================================
+FAIL: test_design_conditions_survive (test_redaction.RedactOrderTest.test_design_conditions_survive) (order='片持ち梁（長さ200 mm、中実矩形断面）の断面寸法を決めてください。許容たわみ（先端）は0.20 mm、許容曲げ応力（固定端）は43 MPaとします。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 64, in test_design_conditions_survive
+    self.assertEqual(redact_order(order), (order, [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('片持ち梁の断面寸法を決めてください。許容たわみは0.20 mm、許容曲げ応力は43 MPa[42 chars]端）']) != ('片持ち梁（長さ200 mm、中実矩形断面）の断面寸法を決めてください。許容たわみ（先端）は[36 chars], [])
+
+First differing element 0:
+'片持ち梁の断面寸法を決めてください。許容たわみは0.20 mm、許容曲げ応力は43 MPaとします。'
+'片持ち梁（長さ200 mm、中実矩形断面）の断面寸法を決めてください。許容たわみ（先端）は0.20 mm、許容曲げ応力（固定端）は43 MPaとします。'
+
+Second tuple contains 1 additional elements.
+First extra element 2:
+[]
+
+- ('片持ち梁の断面寸法を決めてください。許容たわみは0.20 mm、許容曲げ応力は43 MPaとします。',
++ ('片持ち梁（長さ200 mm、中実矩形断面）の断面寸法を決めてください。許容たわみ（先端）は0.20 mm、許容曲げ応力（固定端）は43 MPaとします。',
+?       +++++++++++++++++                   ++++               +++++
+
+-  ['（長さ200 mm、中実矩形断面）', '（先端）', '（固定端）'])
++  [],
++  [])
+
+======================================================================
+FAIL: test_design_conditions_survive (test_redaction.RedactOrderTest.test_design_conditions_survive) (order='・荷重：全長に等分布、合計100 N（横荷重）\n・材料：SS400（ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³）')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 64, in test_design_conditions_survive
+    self.assertEqual(redact_order(order), (order, [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('・荷重：全長に等分布、合計100 N\n・材料：SS400', ['（横荷重）', '（ヤング率205 GPa、ポアソ[18 chars]³）']) != ('・荷重：全長に等分布、合計100 N（横荷重）\n・材料：SS400（ヤング率205 GPa、ポアソン比0.30、密度[16 chars], [])
+
+First differing element 0:
+'・荷重：全長に等分布、合計100 N\n・材料：SS400'
+'・荷重：全長に等分布、合計100 N（横荷重）\n・材料：SS400（ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³）'
+
+Second tuple contains 1 additional elements.
+First extra element 2:
+[]
+
+- ('・荷重：全長に等分布、合計100 N\n・材料：SS400',
+-  ['（横荷重）', '（ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³）'])
++ ('・荷重：全長に等分布、合計100 N（横荷重）\n・材料：SS400（ヤング率205 GPa、ポアソン比0.30、密度7850 kg/m³）',
++  [],
++  [])
+
+======================================================================
+FAIL: test_design_conditions_survive (test_redaction.RedactOrderTest.test_design_conditions_survive) (order='荷重はUDL（全長等分布）で合計 W = 100 N。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 64, in test_design_conditions_survive
+    self.assertEqual(redact_order(order), (order, [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('荷重はUDLで合計 W = 100 N。', ['（全長等分布）']) != ('荷重はUDL（全長等分布）で合計 W = 100 N。', [], [])
+
+First differing element 0:
+'荷重はUDLで合計 W = 100 N。'
+'荷重はUDL（全長等分布）で合計 W = 100 N。'
+
+Second tuple contains 1 additional elements.
+First extra element 2:
+[]
+
+- ('荷重はUDLで合計 W = 100 N。', ['（全長等分布）'])
++ ('荷重はUDL（全長等分布）で合計 W = 100 N。', [], [])
+
+======================================================================
+FAIL: test_design_conditions_survive (test_redaction.RedactOrderTest.test_design_conditions_survive) (order='幅の範囲｜5〜50 mm（1 mm刻み）\n高さの範囲｜5〜50 mm（1 mm刻み）')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 64, in test_design_conditions_survive
+    self.assertEqual(redact_order(order), (order, [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('幅の範囲｜5〜50 mm\n高さの範囲｜5〜50 mm', ['（1 mm刻み）', '（1 mm刻み）']) != ('幅の範囲｜5〜50 mm（1 mm刻み）\n高さの範囲｜5〜50 mm（1 mm刻み）', [], [])
+
+First differing element 0:
+'幅の範囲｜5〜50 mm\n高さの範囲｜5〜50 mm'
+'幅の範囲｜5〜50 mm（1 mm刻み）\n高さの範囲｜5〜50 mm（1 mm刻み）'
+
+Second tuple contains 1 additional elements.
+First extra element 2:
+[]
+
+- ('幅の範囲｜5〜50 mm\n高さの範囲｜5〜50 mm', ['（1 mm刻み）', '（1 mm刻み）'])
+?                              -----           ^^^^^^^^^^
+
++ ('幅の範囲｜5〜50 mm（1 mm刻み）\n高さの範囲｜5〜50 mm（1 mm刻み）', [], [])
+?               ++++++++                          ^^^^^
+
+
+======================================================================
+FAIL: test_design_conditions_survive (test_redaction.RedactOrderTest.test_design_conditions_survive) (order='全長に一様な荷重をかける。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 64, in test_design_conditions_survive
+    self.assertEqual(redact_order(order), (order, [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('［氏名］な荷重をかける。', ['全長に一様']) != ('全長に一様な荷重をかける。', [], [])
+
+First differing element 0:
+'［氏名］な荷重をかける。'
+'全長に一様な荷重をかける。'
+
+Second tuple contains 1 additional elements.
+First extra element 2:
+[]
+
+- ('［氏名］な荷重をかける。', ['全長に一様'])
++ ('全長に一様な荷重をかける。', [], [])
+
+======================================================================
+FAIL: test_design_conditions_survive (test_redaction.RedactOrderTest.test_design_conditions_survive) (order='全長一様分布の荷重とします。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 64, in test_design_conditions_survive
+    self.assertEqual(redact_order(order), (order, [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('［氏名］分布の荷重とします。', ['全長一様']) != ('全長一様分布の荷重とします。', [], [])
+
+First differing element 0:
+'［氏名］分布の荷重とします。'
+'全長一様分布の荷重とします。'
+
+Second tuple contains 1 additional elements.
+First extra element 2:
+[]
+
+- ('［氏名］分布の荷重とします。', ['全長一様'])
++ ('全長一様分布の荷重とします。', [], [])
+
+======================================================================
+FAIL: test_design_conditions_survive (test_redaction.RedactOrderTest.test_design_conditions_survive) (order='荷重は全長に一様。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 64, in test_design_conditions_survive
+    self.assertEqual(redact_order(order), (order, [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('［氏名］。', ['荷重は全長に一様']) != ('荷重は全長に一様。', [], [])
+
+First differing element 0:
+'［氏名］。'
+'荷重は全長に一様。'
+
+Second tuple contains 1 additional elements.
+First extra element 2:
+[]
+
+- ('［氏名］。', ['荷重は全長に一様'])
++ ('荷重は全長に一様。', [], [])
+
+======================================================================
+FAIL: test_design_conditions_survive (test_redaction.RedactOrderTest.test_design_conditions_survive) (order='長さ200 mmの梁（両端支持）。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 64, in test_design_conditions_survive
+    self.assertEqual(redact_order(order), (order, [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('長さ200 mmの梁。', ['（両端支持）']) != ('長さ200 mmの梁（両端支持）。', [], [])
+
+First differing element 0:
+'長さ200 mmの梁。'
+'長さ200 mmの梁（両端支持）。'
+
+Second tuple contains 1 additional elements.
+First extra element 2:
+[]
+
+- ('長さ200 mmの梁。', ['（両端支持）'])
+?             ------
+
++ ('長さ200 mmの梁（両端支持）。', [], [])
+?                   + +++++++
+
+
+======================================================================
+FAIL: test_design_conditions_survive (test_redaction.RedactOrderTest.test_design_conditions_survive) (order='仕様：長さ200 mm、同様の断面で多様な幅を検討。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 64, in test_design_conditions_survive
+    self.assertEqual(redact_order(order), (order, [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('［氏名］：長さ200 mm、［氏名］な幅を検討。', ['仕様', '同様の断面で多様']) != ('仕様：長さ200 mm、同様の断面で多様な幅を検討。', [], [])
+
+First differing element 0:
+'［氏名］：長さ200 mm、［氏名］な幅を検討。'
+'仕様：長さ200 mm、同様の断面で多様な幅を検討。'
+
+Second tuple contains 1 additional elements.
+First extra element 2:
+[]
+
+- ('［氏名］：長さ200 mm、［氏名］な幅を検討。', ['仕様', '同様の断面で多様'])
++ ('仕様：長さ200 mm、同様の断面で多様な幅を検討。', [], [])
+
+======================================================================
+FAIL: test_design_conditions_survive (test_redaction.RedactOrderTest.test_design_conditions_survive) (order='梁の長さは100-2000 mmの範囲です。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 64, in test_design_conditions_survive
+    self.assertEqual(redact_order(order), (order, [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('梁の長さは［郵便番号］ mmの範囲です。', ['100-2000']) != ('梁の長さは100-2000 mmの範囲です。', [], [])
+
+First differing element 0:
+'梁の長さは［郵便番号］ mmの範囲です。'
+'梁の長さは100-2000 mmの範囲です。'
+
+Second tuple contains 1 additional elements.
+First extra element 2:
+[]
+
+- ('梁の長さは［郵便番号］ mmの範囲です。', ['100-2000'])
++ ('梁の長さは100-2000 mmの範囲です。', [], [])
+
+======================================================================
+FAIL: test_design_conditions_survive (test_redaction.RedactOrderTest.test_design_conditions_survive) (order='反対側の端は自由です。')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 64, in test_design_conditions_survive
+    self.assertEqual(redact_order(order), (order, [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('', ['反対側の端は自由です。']) != ('反対側の端は自由です。', [], [])
+
+First differing element 0:
+''
+'反対側の端は自由です。'
+
+Second tuple contains 1 additional elements.
+First extra element 2:
+[]
+
+- ('', ['反対側の端は自由です。'])
++ ('反対側の端は自由です。', [], [])
+
+======================================================================
+FAIL: test_order_without_customer_information_is_unchanged (test_redaction.RedactOrderTest.test_order_without_customer_information_is_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/user/atomukoyanagi/kotoba-cad-portfolio/language_to_cad/tests/test_redaction.py", line 27, in test_order_without_customer_information_is_unchanged
+    self.assertEqual(redact_order(ORDER), (DEMO, [], []))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Tuples differ: ('長さ2[130 chars]たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。', []) != ('長さ2[130 chars]たわみは0.20 mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。', [], [])
+
+Second tuple contains 1 additional elements.
+First extra element 2:
+[]
+
+  ('長さ200 mmの中実矩形断面の片持ち梁を設計してください。全長に等分布する横荷重の合計は100 Nです。材料はSS400で、ヤング率205 '
+   'GPa、ポアソン比0.30、密度7850 kg/m³です。幅と高さはそれぞれ5〜50 mmの範囲で1 mm刻みとします。先端たわみは0.20 '
+   'mm以下、固定端の曲げ応力は43 MPa以下とし、条件を満たす中で最軽量にしてください。',
++  [],
+   [])
+
+----------------------------------------------------------------------
+Ran 182 tests in 1.285s
+
+FAILED (failures=33, errors=22, skipped=10)

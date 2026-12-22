@@ -114,11 +114,59 @@ class ProgramTests(unittest.TestCase):
             adapter._boolean(first, tool, "difference")
 
 
+# 三角関数の丸めは実行環境のC数学ライブラリで変わり、座標（数百mm）の倍精度の刻み（約1e-13 mm）程度ずれる
+# （Windows・Python 3.13で最大約2.84e-14）。1e-9 mm はその丸めより十分大きく、DWGの計測で使う許容差
+# 0.01 mm より7桁小さいため、寸法の変更は見逃さない。
+COORDINATE_TOLERANCE_MM = 1e-9
+
+
+def assert_same_program(test, actual, expected, path="program"):
+    """構造・ID・操作順・要素数・型・整数は厳密に、浮動小数点の値だけ許容誤差つきで比べる。"""
+    test.assertIs(type(actual), type(expected), path)
+    if isinstance(expected, dict):
+        test.assertEqual(list(actual), list(expected), path)
+        for key in expected:
+            assert_same_program(test, actual[key], expected[key], f"{path}.{key}")
+    elif isinstance(expected, list):
+        test.assertEqual(len(actual), len(expected), path)
+        for index, pair in enumerate(zip(actual, expected)):
+            assert_same_program(test, *pair, f"{path}[{index}]")
+    elif isinstance(expected, float):
+        test.assertAlmostEqual(actual, expected, delta=COORDINATE_TOLERANCE_MM, msg=path)
+    else:
+        test.assertEqual(actual, expected, path)
+
+
 class RobotTests(unittest.TestCase):
+    def test_program_comparison_accepts_only_rounding_differences(self):
+        def edited(change):
+            program = fixture("robot_arm.json")
+            change(program)
+            return program
+
+        def shift(amount):
+            def change(program):
+                operation = next(item for item in program["operations"] if isinstance(item.get("center"), list))
+                operation["center"][0] = float(operation["center"][0]) + amount
+            return change
+
+        original = edited(shift(0.0))
+        assert_same_program(self, edited(shift(2.84e-14)), original)
+        changes = (
+            shift(1e-6),
+            lambda program: program["operations"].reverse(),
+            lambda program: program["operations"][0].update(id="renamed"),
+            lambda program: program["operations"].pop(),
+            lambda program: program["outputs"].pop(),
+        )
+        for index, change in enumerate(changes):
+            with self.subTest(index=index), self.assertRaises(AssertionError):
+                assert_same_program(self, edited(change), original)
+
     def test_parameterized_arm_positions_are_reproducible(self):
         spec = ArmSpec.load(fixture("robot_arm_parameters.json"))
         data = build_arm(spec)
-        self.assertEqual(data.program, fixture("robot_arm.json"))
+        assert_same_program(self, data.program, fixture("robot_arm.json"))
         self.assertEqual(len(data.program["outputs"]), 31)
         self.assertAlmostEqual(math.dist(data.report["joints"]["shoulder"], data.report["joints"]["elbow"]), spec.upper_length)
         self.assertAlmostEqual(math.dist(data.report["joints"]["elbow"], data.report["joints"]["wrist"]), spec.forearm_length)

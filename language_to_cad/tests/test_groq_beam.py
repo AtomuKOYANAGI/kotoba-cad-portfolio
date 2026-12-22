@@ -149,6 +149,18 @@ class GroqBeamTest(unittest.TestCase):
         self.assertEqual(report["status"], "review_required")
         self.assertIn("支持条件が片持ち（片端固定・他端自由）か確認してください。", report["questions"])
 
+    def test_support_at_the_second_end_is_found_in_other_wordings(self):
+        from cad_order.groq_beam import _support_issues
+        for text in ("左端は壁に固定し、右端は支柱に載せます。", "一端は固定、他端は支持されています。",
+                     "壁に固定し、反対側も柱で支えます。", "先端を受け台で支えます。", "中間に支点があります。"):
+            with self.subTest(text=text):
+                self.assertTrue(_support_issues(text))
+        for text in ("一端を完全に固定し、もう一端は自由にした長さ200 mmの梁", "先端は何にも支えられていません。",
+                     "左端は壁に固定し、右端は自由です。", "他端は固定しないでください。", "先端にセンサーを固定します。",
+                     "反対側の端は支持されていない。", "壁側の端だけを完全に固定します。"):
+            with self.subTest(text=text):
+                self.assertEqual(_support_issues(text), [])
+
     def test_section_choice_order_selects_and_exports_hollow(self):
         order_path = EXAMPLES / "ss400_section_choice_order.txt"
         clauses = order_path.read_text(encoding="utf-8").split("。")

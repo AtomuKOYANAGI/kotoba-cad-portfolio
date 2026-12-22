@@ -1,0 +1,74 @@
+{
+ "V01": {
+  "width_mm": 4.0,
+  "height_mm": 26.0,
+  "mass_kg": 0.083616,
+  "tip_deflection_mm": 0.4976385379413486,
+  "root_nominal_bending_stress_mpa": 19.97041420118343,
+  "counts": {
+   "pass": 363,
+   "fail": 208,
+   "outside_policy": 158
+  }
+ },
+ "V02": {
+  "width_mm": 8.5,
+  "height_mm": 15.0,
+  "mass_kg": 0.15166125,
+  "tip_deflection_mm": 0.1965439804937519,
+  "root_nominal_bending_stress_mpa": 37.64705882352941,
+  "counts": {
+   "pass": 51,
+   "fail": 322,
+   "outside_policy": 252
+  }
+ },
+ "V03": {
+  "width_mm": 5.0,
+  "height_mm": 36.0,
+  "mass_kg": 0.7065,
+  "tip_deflection_mm": 0.7882977014955335,
+  "root_nominal_bending_stress_mpa": 46.2962962962963,
+  "counts": {
+   "pass": 1320,
+   "fail": 457,
+   "outside_policy": 339
+  }
+ },
+ "V04": {
+  "width_mm": 10.0,
+  "height_mm": 52.0,
+  "mass_kg": 4.8984,
+  "tip_deflection_mm": 1.3448691397360037,
+  "root_nominal_bending_stress_mpa": 19.97041420118343,
+  "counts": {
+   "pass": 363,
+   "fail": 84,
+   "outside_policy": 4
+  }
+ },
+ "V05": {
+  "width_mm": 4.0,
+  "height_mm": 24.0,
+  "mass_kg": 0.204,
+  "tip_deflection_mm": 0.276343660104279,
+  "root_nominal_bending_stress_mpa": 16.276041666666668,
+  "counts": {
+   "pass": 207,
+   "fail": 180,
+   "outside_policy": 97
+  }
+ },
+ "V06": {
+  "width_mm": 6.0,
+  "height_mm": 52.0,
+  "mass_kg": 1.95936,
+  "tip_deflection_mm": 0.8919564372703354,
+  "root_nominal_bending_stress_mpa": 29.585798816568047,
+  "counts": {
+   "pass": 1000,
+   "fail": 269,
+   "outside_policy": 175
+  }
+ }
+}
